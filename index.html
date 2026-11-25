@@ -85,7 +85,7 @@ input{user-select:text;-webkit-user-select:text;font:inherit;color:var(--t1)}
 .vid .msg{z-index:1;position:absolute;color:var(--t2);font-size:13px;text-align:center;padding:20px}
 .ctl{display:flex;gap:6px;margin:8px 0 0;align-items:center;overflow-x:auto;scrollbar-width:none}.ctl b{background:var(--s1);border-radius:14px;padding:7px 12px;font-weight:500;font-size:13px;white-space:nowrap;flex:none}.ctl b.on{background:var(--ac)}
 .ctl .fr{margin-left:auto;color:var(--t2);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.dt{margin:12px 4px 4px}.dt h2{margin:0;font-size:20px;letter-spacing:-.4px;user-select:text}.dt p{margin:2px 0 0;color:var(--t2);font-size:13px}
+#det>.ctl{flex:none}.dt{margin:12px 4px 4px}.dt h2{margin:0;overflow-wrap:anywhere;font-size:20px;letter-spacing:-.4px;user-select:text}.dt p{margin:2px 0 0;color:var(--t2);font-size:13px}
 .dtags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 2px}.ann{color:var(--t2);font-size:13px;white-space:pre-wrap;margin:4px 6px}
 .memo{display:flex;gap:6px;margin:6px 0}.memo input{flex:1;height:38px;background:var(--s1);border:0;border-radius:14px;padding:0 12px;outline:0}
 .rail{width:210px;flex:none;padding:8px 12px 0 0;overflow-y:auto}.rail h5{margin:2px 4px 10px;font-size:12px;color:var(--t2);font-weight:400}
@@ -242,7 +242,7 @@ function applyLocal(a,sign){const add=(a.type=='pf_add')==(sign>0);
  if(a.type=='verify')a.items.forEach(id=>{if(sign>0)D.verify[id]=[a.result,a.reason];else delete D.verify[id]});
  if(a.type=='memo'&&D.by[a.item]){const it=D.by[a.item],l=a.frame+'f '+a.text;if(sign>0)it.ann=(it.ann?it.ann+'\n':'')+l;else it.ann=it.ann.split('\n').filter(x=>x!=l).join('\n')}}
 // 새 버전 자동 적용: 켤 때·앱으로 돌아올 때·5분마다 확인 → 목록 화면에서 손 뗀 뒤 바로 새로 열림
-const BUILD=33;document.addEventListener('touchstart',()=>V._lt=Date.now(),{passive:true,capture:true});
+const BUILD=34;document.addEventListener('touchstart',()=>V._lt=Date.now(),{passive:true,capture:true});
 function updReady(){return V._upd&&V.view=='grid'&&!V.selm&&!V.stat&&!V.drawer&&!V.pop&&!$('.sheet')&&document.activeElement.id!='q'&&Date.now()-(V._lt||0)>1200}
 async function checkUpd(){if(V._upd||!('caches' in window))return;try{await fetch('./?chk='+Date.now(),{cache:'no-store'}).catch(()=>{});await new Promise(r=>setTimeout(r,2500));
  const r=await (await caches.open('eg-shell-v2')).match('./');if(!r)return;const m=(await r.text()).match(/const BUILD=(\d+)/);if(m&&+m[1]>BUILD){V._upd=1;const t=setInterval(()=>{if(updReady()){clearInterval(t);location.reload()}},700)}}catch(e){}}
