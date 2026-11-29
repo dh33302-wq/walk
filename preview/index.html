@@ -279,7 +279,7 @@ function applyLocal(a,sign){const add=(a.type=='pf_add')==(sign>0);
  if(a.type=='memo'&&D.by[a.item]){const it=D.by[a.item],l=a.frame+'f '+a.text;if(sign>0)it.ann=(it.ann?it.ann+'\n':'')+l;else it.ann=it.ann.split('\n').filter(x=>x!=l).join('\n')}
  if(a.type=='extract_order')applyOrderTo(D.status,sign>0?a.order:a.prev)}
 // 새 버전 자동 적용: 켤 때·앱으로 돌아올 때·5분마다 확인 → 목록 화면에서 손 뗀 뒤 바로 새로 열림
-const BUILD=38,SHC=location.pathname.includes('/preview/')?'eg-preview-v1':'eg-shell-v2';document.addEventListener('touchstart',()=>V._lt=Date.now(),{passive:true,capture:true});
+const BUILD=39,SHC=location.pathname.includes('/preview/')?'eg-preview-v1':'eg-shell-v2';document.addEventListener('touchstart',()=>V._lt=Date.now(),{passive:true,capture:true});
 function updReady(){return V._upd&&V.view=='grid'&&!V.selm&&!V.stat&&!V.drawer&&!V.pop&&!$('.sheet')&&document.activeElement.id!='q'&&Date.now()-(V._lt||0)>1200}
 async function checkUpd(){if(V._upd||!('caches' in window))return;try{await fetch('./?chk='+Date.now(),{cache:'no-store'}).catch(()=>{});await new Promise(r=>setTimeout(r,2500));
  const r=await (await caches.open(SHC)).match('./');if(!r)return;const m=(await r.text()).match(/const BUILD=(\d+)/);if(m&&+m[1]>BUILD){V._upd=1;const t=setInterval(()=>{if(updReady()){clearInterval(t);location.reload()}},700)}}catch(e){}}
@@ -548,7 +548,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a],[data-
  if(d.rsend!=null){return rvSend(targets,rvReason())}
  if(d.v){V.rvSel=new Set();V.rvCat='';V.rvText='';V.pop='';act({type:'verify',items:targets.map(t=>t.id),result:d.v,reason:d.r||''},'검수: '+(d.r?'틀림('+d.r+')':'맞음')+(targets.length>1?' · '+targets.length+'개':''));autoNext();return}
  if(d.qup!=null||d.qdn!=null||d.qtop!=null){if(!V.qDraft)return;const i=+(d.qup??d.qdn??d.qtop),j=d.qtop!=null?0:d.qup!=null?i-1:i+1;if(j<0||j>=V.qDraft.length||i===j)return;const [it]=V.qDraft.splice(i,1);V.qDraft.splice(j,0,it);return statView()}
- if(d.qsel!=null&&!V.qEdit){V.qSel=d.qsel;statView();const c2=$('#statTarget');if(c2)c2.scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(d.qsel!=null&&!V.qEdit){V.qSel=d.qsel;statView();const stEl=$('#stat'),c2=$('#statTarget');if(stEl&&c2)stEl.scrollTo({top:Math.max(0,c2.offsetTop-10),behavior:'smooth'});return}
  const a=d.a;if(a=='side'||a=='menux'){V.drawer=false;return render()}
  if(a=='menu'){V.drawer=true;return render()}
  if(a=='selon'){V.selm=true;V.sel=new Set();V.dragOn=true;V.pop='';return render()}
