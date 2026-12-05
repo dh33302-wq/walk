@@ -321,7 +321,53 @@ input{user-select:text;-webkit-user-select:text;font:inherit;color:var(--t1)}
 .hb-list-strip:has(#hb-road-slot:empty):has(.hb-sample-entry){display:flex}
 .drawer .hb-sample-entry{width:100%;min-height:44px;margin-bottom:6px}
 #hb-samples{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;gap:6px;box-sizing:border-box;outline:0;background:#101010;color:var(--t1);overflow:hidden;padding:calc(7px + env(safe-area-inset-top)) clamp(8px,2vw,22px) calc(8px + env(safe-area-inset-bottom))}
-.sample-header,.sample-summary,.sample-controls,.sample-verdict,#sample-rows{width:min(100%,1120px);margin-inline:auto}
+.sample-workspace{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1.3fr) minmax(0,1fr);gap:8px}
+.sample-media{min-width:0;min-height:0;display:flex;flex-direction:column;gap:5px;overflow:hidden}
+.sample-chat{min-width:0;min-height:0;display:flex;flex-direction:column;padding:6px 8px;gap:4px;border:1px solid #373333;border-radius:13px;background:#1b1917;overflow:hidden}
+.sample-chat-log{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:5px}
+.sample-chat-log [data-sample-notes]{display:flex;flex-direction:column;gap:5px}
+.sample-bubble{flex:none;border-radius:12px 12px 3px 12px;align-self:flex-end;max-width:96%;padding:5px 7px;background:#352c1e;overflow-wrap:anywhere}
+.sample-bubble p{white-space:pre-wrap;margin:4px 0 0;font-size:13px}.sample-bubble small{color:#dbd0be;font-size:11px}
+#hb-samples .sample-bubble button,#hb-samples .sample-cues button{min-height:34px;padding:3px 7px;color:#ffe09a}
+.sample-compose{flex:none;display:grid;gap:4px}.sample-compose-row,.sample-context{display:flex;align-items:center;gap:4px;min-width:0}
+.sample-context{flex-wrap:wrap}.sample-context label{color:#ded0b5;font-size:12px}.sample-context select,.sample-search{min-height:36px;color:#fff;background:#302a23;border:1px solid #665947;border-radius:9px;padding:3px 5px}
+.sample-context button,.sample-compose-row button,#hb-samples .sample-send button{min-height:40px;padding:3px 7px;white-space:nowrap}
+.sample-stamp{font-size:11px;color:#f4d67c;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sample-compose-input{flex:1;min-width:0}.sample-compose-input textarea{display:block;width:100%;min-height:42px;max-height:76px;resize:none;background:#302a23;color:#fff;border:1px solid #665947;border-radius:9px;padding:5px 7px;font:inherit}
+.sample-send{display:flex;gap:4px;align-items:center;justify-content:flex-end}.sample-send .sample-options{flex:1}.sample-send [hidden]{display:none}
+#hb-samples .sample-send .sample-submit{background:var(--ac);color:#111;font-weight:750}
+.sample-review-send{display:flex;gap:4px}.sample-recent-notes{display:flex;gap:4px;overflow:auto}.sample-recent-notes button{flex:none;min-height:34px;max-width:160px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.sample-chat-note{margin:0;font-size:11px;color:#e7c071}.sample-reason-details{flex:none;color:#f3e1bf;font-size:12px}.sample-reason-filter{display:flex;gap:4px;margin-top:3px}.sample-search{width:100%;font-size:16px}
+.sample-reason-picks{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0}.sample-reason-picks button{min-height:36px;padding:4px 7px}.sample-cues p{margin:3px 0}
+@media(orientation:landscape) and (min-width:560px){
+ .sample-workspace{grid-template-columns:minmax(0,1.45fr) minmax(220px,1fr);grid-template-rows:minmax(0,1fr)}
+}
+html.hb-keyboard-open #hb-samples .sample-summary{display:none}
+html.hb-keyboard-open #hb-samples .sample-header,html.hb-keyboard-open #hb-samples .sample-header button{min-height:30px}
+@media(orientation:portrait), (max-width:559px){
+ html.hb-keyboard-open .sample-workspace{grid-template-rows:minmax(90px,1fr) auto}
+ html.hb-keyboard-open .sample-chat-log{max-height:42px}
+ html.hb-keyboard-open .sample-keyboard-search .sample-chat-log{max-height:102px}
+ html.hb-keyboard-open .sample-keyboard-search .sample-compose{display:none}
+ html.hb-keyboard-open .sample-media .sample-controls{gap:1px;grid-template-columns:minmax(0,1fr) auto}
+ html.hb-keyboard-open .sample-timeline{grid-column:1/-1;grid-row:2;min-height:23px}
+ html.hb-keyboard-open .sample-transport{grid-column:2;grid-row:1}
+ html.hb-keyboard-open .sample-media :is(.sample-modes,.sample-transport){gap:2px}
+ html.hb-keyboard-open .sample-media :is(.sample-modes,.sample-transport) button{min-height:27px;padding:1px 4px}
+ html.hb-keyboard-open .sample-media .sample-modes button{white-space:nowrap}
+ html.hb-keyboard-open .sample-stage[data-mode=together]{grid-template-columns:repeat(var(--sample-columns,3),minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
+ html.hb-keyboard-open .sample-stage[data-mode=together][data-count="3"] figure:last-of-type{grid-column:auto}
+ html.hb-keyboard-open .sample-keyboard-compact .sample-send{display:none}
+ html.hb-keyboard-open .sample-keyboard-compact .sample-workspace{gap:5px}
+ html.hb-keyboard-open .sample-keyboard-compact .sample-chat{padding-block:4px}
+ html.hb-keyboard-open .sample-keyboard-compact .sample-context :is(select,button){min-height:31px}
+ html.hb-keyboard-open .sample-keyboard-compact .sample-stage video{height:calc(100% - 16px)}
+ html.hb-keyboard-open .sample-keyboard-compact .sample-stage figcaption{height:16px;display:flex;align-items:center;gap:4px;font-size:9px}
+ html.hb-keyboard-open .sample-keyboard-compact .sample-stage figcaption::before{content:attr(data-clip)}
+ html.hb-keyboard-open .sample-keyboard-compact .sample-stage figcaption span{display:none}
+ html.hb-keyboard-open .sample-keyboard-tight .sample-timeline{display:none}
+}
+.sample-header,.sample-summary,.sample-controls,#sample-rows{width:min(100%,1120px);margin-inline:auto}
 .sample-header{display:flex;align-items:center;gap:8px;flex:none;min-height:40px}
 .sample-header strong{font-size:17px}.sample-header span{margin-left:auto;color:var(--ac);font-size:11px}
 #hb-samples button{font:inherit;font-size:12px;color:#eee;border:1px solid #ffffff20;border-radius:12px;background:#262626;cursor:pointer}
@@ -338,13 +384,15 @@ input{user-select:text;-webkit-user-select:text;font:inherit;color:var(--t1)}
 .sample-summary details{font-size:11px;color:#d2cbb9}.sample-summary details[open]{max-height:70px;overflow:auto}.sample-summary p,.sample-summary ul{margin:4px 0}
 .sample-stage{align-self:center;width:min(100%,1120px);display:grid;grid-auto-rows:minmax(0,1fr);position:relative;flex:1;min-height:0;gap:5px;background:#151515;border-radius:14px;overflow:hidden}
 .sample-stage figure{position:relative;min-height:0;margin:0;overflow:hidden;background:#141414;border:1px solid #ffffff17;border-radius:12px}
-.sample-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.sample-stage figcaption{position:absolute;z-index:1;top:5px;left:6px;padding:3px 6px;border-radius:7px;background:#101010e8;color:#ebe2cd;font-size:11px;line-height:1.2;pointer-events:none}
+.sample-stage video{position:absolute;inset:0 0 auto;width:100%;height:calc(100% - 28px);object-fit:contain}
+.sample-stage figcaption{position:absolute;z-index:1;bottom:0;left:0;right:0;height:28px;padding:1px 5px;background:#151515;color:#ebe2cd;font-size:10px;line-height:12px;pointer-events:none}
+.sample-stage figcaption span,.sample-frame{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sample-frame{color:#ffe0a1;font-variant-numeric:tabular-nums}
 #hb-samples .sample-stage [data-sample-toggle]{position:absolute;inset:0;background:none;border:0;width:100%;padding:0;border-radius:12px;z-index:2}
 #hb-samples .sample-stage [data-sample-toggle]:focus-visible{outline:2px solid #f7d771;outline-offset:-3px}
 .sample-stage[data-mode=single] figure:not(.selected),.sample-stage[data-mode=overlay] figure:not(.selected){display:none}
 .sample-stage[data-mode=overlay] figure{grid-area:1/1}.sample-stage[data-mode=overlay] .over{background:transparent;z-index:1;pointer-events:none}
-.sample-stage[data-mode=overlay] .over video{opacity:.5}.sample-stage[data-mode=overlay] .over figcaption{left:auto;right:6px}
+.sample-stage[data-mode=overlay] .over video{opacity:.5}.sample-stage[data-mode=overlay] figcaption{right:50%}.sample-stage[data-mode=overlay] .over figcaption{left:50%;right:0;text-align:right}
 #sample-loading{position:absolute;z-index:2;inset:0;display:grid;place-content:center;gap:8px;text-align:center;background:#171717;color:#ddd;font-size:13px}
 #sample-loading[hidden]{display:none}#sample-loading button{height:44px}
 .sample-controls{flex:none;display:grid;gap:3px}.sample-modes,.sample-transport,.sample-timeline{display:flex;align-items:center;gap:5px}
@@ -360,11 +408,11 @@ body:has(#hb-samples) #hb-action-confirm{display:none}
 .sample-timeline output{flex:none;min-width:51px;text-align:right;font-size:11px;color:#d9d3c7;font-variant-numeric:tabular-nums}
 #sample-markers{position:absolute;left:4px;right:59px;top:0;height:12px;pointer-events:none}
 #hb-samples #sample-markers button{box-sizing:content-box;position:absolute;width:6px;height:6px;padding:0;border:3px solid transparent;background:#f5cc5b;background-clip:padding-box;transform:translateX(-50%);pointer-events:auto}
-.sample-verdict{flex:none;display:grid;gap:4px}.sample-verdict details{font-size:12px;color:#ddd}.sample-verdict textarea{width:100%;margin-top:4px;background:#242424;color:#fff;border:1px solid #555;border-radius:9px;padding:5px 7px;font:inherit;resize:vertical}
 .sample-options{display:grid;grid-template-columns:repeat(var(--choices),minmax(0,1fr));gap:5px}
 #hb-samples .sample-options button{min-height:46px;padding:4px 3px;background:#292315;color:#ffe6a0;font-weight:700;overflow-wrap:anywhere}
 #hb-samples .sample-options button:disabled{color:#999;background:#242424}
-@media(min-width:620px){.sample-stage[data-mode=together]{grid-template-columns:repeat(var(--sample-columns,3),minmax(0,1fr));grid-template-rows:minmax(0,1fr)}.sample-stage[data-count="2"]{--sample-columns:2}.sample-controls{max-width:720px}}
+.sample-stage[data-count="2"]{--sample-columns:2}
+@media(min-width:620px){.sample-stage[data-mode=together]{grid-template-columns:repeat(var(--sample-columns,3),minmax(0,1fr));grid-template-rows:minmax(0,1fr)}.sample-controls{max-width:720px}}
 @media(min-width:620px) and (max-width:999px){
  .sample-stage[data-mode=together][data-count="3"]{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
  .sample-stage[data-mode=together][data-count="3"] figure:last-of-type{grid-column:1/-1}
@@ -439,22 +487,6 @@ body:has(#hb-samples) #hb-action-confirm{display:none}
 .hb-lap-line>b{color:var(--ac)}.hb-lap-line>span{color:#c9c2b4}.hb-lap-line ul{margin:0;padding:0;list-style:none}.hb-lap-line li+li{margin-top:3px}
 .hb-lap-note{margin:7px 0 0;color:#b9b5ab;font-size:11px;overflow-wrap:anywhere}
 
-/* 표본검사 수정 이유 */
-#sample-reason{position:absolute;inset:0;z-index:7}
-#hb-samples #sample-reason>.hb-reason-shade{position:absolute;inset:0;z-index:auto;background:#0008;border:0;border-radius:0}
-.sample-reason-sheet{position:absolute;inset:auto 0 0;width:min(100%,740px);box-sizing:border-box;margin:auto;background:#202020;border-radius:25px 25px 0 0;padding:7px 12px calc(8px + env(safe-area-inset-bottom));max-height:50dvh;overflow:hidden}
-.sample-reason-sheet form{display:flex;flex-direction:column;gap:5px;max-height:calc(50dvh - 15px - env(safe-area-inset-bottom));overflow:hidden}
-.sample-reason-videos{display:flex;flex:none;gap:5px}.sample-reason-videos button{min-height:38px;padding:4px 6px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sample-reason-videos button.has-answer::after{content:' ✓'}
-.sample-reason-sheet #sample-reason-fields textarea{width:100%;padding:7px 8px;border:1px solid #666;border-radius:8px;background:#303030;color:#fff;font:inherit}
-.sample-reason-sheet #sample-reason-preview{margin:5px 0;color:#f0d57f;font-size:12px;overflow-wrap:anywhere}
-.sample-reason-sheet #sample-reason-preview:has(+ #sample-reason-fields:not([hidden])){display:none}
-#hb-samples .sample-reason-sheet .hb-submit{min-width:132px;min-height:46px;margin:0 0 0 auto;border-radius:24px;background:var(--ac);color:#111;font-weight:750}
-#hb-samples:has(#sample-reason) .sample-verdict{visibility:hidden}
-#hb-samples:has(#sample-reason) .sample-stage{max-height:max(110px,calc(50dvh - 130px))}
-#hb-samples:has(#sample-reason) .sample-controls{visibility:hidden}
-
-
 .studio-links{display:flex;gap:6px;padding:0 14px 6px}.studio-links button,.studio-combo-link{padding:5px 10px;min-height:32px;border:1px solid #ffffff23;border-radius:10px;background:#24221c;color:#f3dfa2;font:inherit;font-size:12px}
 .studio-links button{flex:1}.studio-combo-link{margin:4px 0}
 #hb-studio-lib{position:fixed;inset:0;z-index:62;display:flex;flex-direction:column;background:#111;color:var(--t1);padding:calc(9px + env(safe-area-inset-top)) 12px calc(8px + env(safe-area-inset-bottom));outline:none}
@@ -505,10 +537,9 @@ body:has(#hb-samples) #hb-action-confirm{display:none}
 .pop.rv .rvb:has(.hb-keyboard-hint){flex-wrap:wrap}.pop.rv .rvb .hb-keyboard-hint{flex-basis:100%;margin:0}
 .memo:has(.hb-keyboard-hint){flex-wrap:wrap}.memo .hb-keyboard-hint{flex-basis:100%}
 html.hb-keyboard-open #hb-reason-panel{bottom:var(--hb-keyboard-bottom)}
-html.hb-keyboard-open :is(#hb-reason-panel,.sample-reason-sheet){max-height:var(--hb-keyboard-height);padding-bottom:8px}
-html.hb-keyboard-open :is(#hb-reason-panel,.sample-reason-sheet) form{max-height:calc(var(--hb-keyboard-height) - 15px)}
+html.hb-keyboard-open #hb-reason-panel{max-height:var(--hb-keyboard-height);padding-bottom:8px}
+html.hb-keyboard-open #hb-reason-panel form{max-height:calc(var(--hb-keyboard-height) - 15px)}
 html.hb-keyboard-open :is(#hb-samples,#hb-studio-lib){top:var(--hb-keyboard-top);bottom:var(--hb-keyboard-bottom);padding-block:8px}
-html.hb-keyboard-open #hb-samples:not(:has(#sample-reason)) :is(.sample-summary,.sample-controls){display:none}
 html.hb-keyboard-open #studio-request{max-height:calc(var(--hb-keyboard-height) - 24px)}
 html.hb-keyboard-open .pop.rv{position:fixed;bottom:calc(var(--hb-keyboard-bottom) + 8px);max-height:calc(var(--hb-keyboard-height) - 16px);animation:none}
 html.hb-keyboard-open .pop.rv .rvb{flex:none}
@@ -663,8 +694,14 @@ function hbMemoViewport(){
    root.style.setProperty('--hb-keyboard-height',`${view.height}px`);
   }
   root.classList.toggle('hb-keyboard-open',!!open);
+  const samples=$('#hb-samples');
+  if(samples){
+   samples.classList.toggle('sample-keyboard-compact',!!open&&view.height<385);
+   samples.classList.toggle('sample-keyboard-tight',!!open&&view.height<325);
+   if(!open||editing)samples.classList.toggle('sample-keyboard-search',!!open&&field.id==='sample-chat-search');
+  }
   if(!editing)return;
-  const box=field.closest('.hb-reason-entry,#studio-request,.studio-scroll,#det');if(!box)return;
+  const box=field.closest('.sample-chat-log,.hb-reason-entry,#studio-request,.studio-scroll,#det');if(!box)return;
   const frame=box.getBoundingClientRect(),input=field.getBoundingClientRect();
   const hint=field.previousElementSibling?.classList.contains('hb-keyboard-hint')?field.previousElementSibling:null;
   const start=hint?.getBoundingClientRect().top??input.top;
@@ -1115,7 +1152,7 @@ document.addEventListener('click',e=>{
 
 document.addEventListener('keydown',e=>{
  const it=V.list[V.cur];
- if($('#hb-studio-lib')||V.view!=='detail'||!it?.hb||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(document.querySelector('#hb-studio-lib,#hb-samples')||V.view!=='detail'||!it?.hb||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
  const sheet=$('#hb-reason-panel');if(sheet&&!sheet.hidden){hbReasonKey(e,sheet,it);return}
  if(e.target?.matches('input,textarea,select,[contenteditable]'))return;
  const steps={1:'통과',2:'수정',3:'보류'};
@@ -1130,99 +1167,197 @@ function sampleNeedsReason(row,choice){
  return choice==='revise'||choice==='needs_fix'||row.choices.some(key=>key.id===choice&&key.label==='수정');
 }
 
-function sampleReasonOpen(state,choice,opener){
- const existing=$('#sample-reason');if(existing)return;
- const choices=state.row.reason_chips||sampleDefaultReasons;
- const recent=[...new Set([...hbRecentNotes(),...hbPhrases])].slice(0,5);
- const box=document.createElement('div');box.id='sample-reason';
- box.innerHTML=`<button type="button" class="hb-reason-shade" data-sample-reason-tool="close" aria-hidden="true" tabindex="-1"></button>
- <section class="sample-reason-sheet" role="dialog" aria-modal="true" aria-labelledby="sample-reason-title">
- <form data-sample-reason-form><span class="hb-reason-grip" aria-hidden="true"></span>
- <header class="hb-reason-head"><strong id="sample-reason-title">수정 이유</strong><button type="button" data-sample-reason-tool="close" aria-label="수정 이유 닫기">✕</button></header>
- <div class="sample-reason-videos" role="group" aria-label="수정할 비교 영상">${state.row.clips.map((clip,index)=>`<button type="button" data-sample-reason-video="${index}" aria-pressed="false" title="${esc(clip.label)}">${'ABC'[index]} · ${esc(clip.label)}</button>`).join('')}</div>
- <div class="hb-reason-entry"><div class="hb-reason-chips">${choices.map(reason=>`<label><input type="checkbox" name="sample-why" value="${esc(reason)}"><span>${esc(reason)}</span></label>`).join('')}</div>
- <div class="hb-note-tools"><button type="button" data-sample-reason-tool="edit" aria-controls="sample-reason-fields" aria-expanded="false">직접 입력</button>
- ${hbKeyboardButton('hb-sample-video-memo')}</div>
- <div class="hb-recent-notes" aria-label="최근 메모·자주 쓰는 문구">${recent.map(note=>`<button type="button" data-sample-reason-note="${esc(note)}">${esc(note)}</button>`).join('')}</div>
- <p id="sample-reason-preview" aria-live="polite" hidden></p>
- <div id="sample-reason-fields" data-hb-memo-fields tabindex="-1" aria-label="메모 입력" hidden><textarea id="hb-sample-video-memo" name="sample-memo" ${hbMemoAttrs} maxlength="4000" rows="2" aria-label="수정 메모"></textarea></div></div>
- <footer class="hb-reason-actions"><p role="status" id="sample-reason-error" hidden></p><button type="submit" class="hb-submit">수정 보내기</button></footer></form></section>`;
- box.opener=opener;box.choice=choice;box.mode=state.mode;box.selected=state.selected;box.over=state.over;
- box.videoReviews=state.row.clips.map(clip=>({sha256:clip.sha256,reasons:[],memo:''}));
- $('#hb-samples').append(box);
- $('.sample-verdict').inert=true;
- sampleReasonSelect(box,state.mode==='single'?state.selected:0);
- box.querySelector('.hb-reason-head button').focus({preventScroll:true});
+const sampleChatState=()=>({target:'all',notes:[],reasons:new Map(),draft:null,drafts:[],range:null,choice:null});
+const sampleDrafts=new Map();
+
+function sampleKeepDraft(state){
+ if(state.readOnly||state.submitted)return;
+ const {row,chat}=state;
+ chat.text=$('#sample-memo').value;
+ chat.query=$('#sample-chat-search').value;
+ chat.reasonsOpen=$('.sample-reason-details').open;
+ if(chat.text||chat.query||chat.notes.length||chat.choice||chat.range||[...chat.reasons.values()].some(codes=>codes.size)){
+  sampleDrafts.set(row.id,{revision:row.revision,chat});
+ }else sampleDrafts.delete(row.id);
 }
 
-function sampleReasonPreview(){
- const memo=$('#sample-reason textarea'),preview=$('#sample-reason-preview');
- preview.textContent=memo.value;preview.hidden=!memo.value;
+function sampleAnswerData(row){
+ const pending=samplePending(row),answer=pending||row.answer;
+ if(!answer)return {};
+ const history=D.status?.review_history?.find(item=>item.kind==='sample'&&item.item===row.id&&item.revision===row.revision&&item.id===answer.request_id);
+ return {pending,answer,history,memo:answer.memo??history?.memo??'',reasons:answer.reasons?.join(' · ')??history?.reason??'',
+  time:answer.decided_at_ms||answer.t||history?.time||(answer.received_at||0)*1000};
 }
 
-function sampleReasonNote(text){
- const memo=$('#sample-reason textarea');if(!memo)return;
- memo.value=[memo.value.trim(),text.trim()].filter(Boolean).join(' · ').slice(0,memo.maxLength);
- sampleReasonPreview();$('#sample-reason-error').hidden=true;
+function samplePastNotes(data){
+ const reviews=data.answer?.video_reviews||[],structured=reviews.flatMap(review=>review.notes||[]);
+ if(structured.length)return structured.sort((a,b)=>a.written_at_ms-b.written_at_ms);
+ const legacy=reviews.map((review,index)=>({clip:'ABC'[index],text:review.memo})).filter(note=>note.text);
+ const perClip=legacy.map(note=>note.text);
+ const joined=perClip.length&&[' · ','\n'].some(separator=>data.memo===perClip.join(separator));
+ return [...(data.memo&&!joined&&!perClip.includes(data.memo)?[{clip:'all',text:data.memo}]:[]),...legacy];
 }
 
-function sampleReasonSave(box){
- if(box.active===undefined)return;
- const data=new FormData(box.querySelector('form'));
- Object.assign(box.videoReviews[box.active],{reasons:data.getAll('sample-why'),memo:String(data.get('sample-memo')||'').trim()});
+function sampleFrameNumber(seconds,fps){return 1+Math.floor(Math.max(0,seconds)*fps+.001)}
+
+function sampleStamp(state,index){
+ const video=state.videos[index],fps=sampleFps(state,index);
+ const presented=state.presented[index];
+ const tolerance=(state.playing?2:1)/fps+0.001;
+ const seconds=!video.seeking&&Math.abs(video.currentTime-presented)<=tolerance?presented:video.currentTime;
+ const frame=Math.min(Math.max(1,Math.round(video.duration*fps)),sampleFrameNumber(seconds,fps));
+ return {anchor:'ABC'[index],frame,fps,seconds};
 }
 
-function sampleReasonSelect(box,index){
- sampleReasonSave(box);box.active=index;
- const review=box.videoReviews[index];
- box.querySelectorAll('input[name=sample-why]').forEach(input=>input.checked=review.reasons.includes(input.value));
- box.querySelector('textarea').value=review.memo;sampleReasonPreview();
- box.querySelectorAll('[data-sample-reason-video]').forEach((button,position)=>{
-  const row=box.videoReviews[position];button.setAttribute('aria-pressed',position===index);
-  button.classList.toggle('has-answer',!!(row.reasons.length||row.memo));
- });
- const fields=$('#sample-reason-fields');fields.hidden=true;
- box.querySelector('[data-sample-reason-tool=edit]').setAttribute('aria-expanded','false');
- box.querySelector('.hb-reason-entry').scrollTop=0;sampleMode(sampleSession,'single',index);
+function sampleAnchor(state){
+ const {target}=state.chat;
+ return target==='all'?(state.mode==='single'?state.selected:state.lastTile??state.selected):'ABC'.indexOf(target);
 }
 
-function sampleReasonClose(){
- const box=$('#sample-reason');if(!box)return;
- box.remove();$('.sample-verdict').inert=false;hbMemoViewport();
- sampleMode(sampleSession,box.mode,box.mode==='overlay'?box.over:box.selected);
- box.opener?.focus({preventScroll:true});
+function sampleDraft(state,lines){
+ const {chat}=state;
+ chat.drafts=lines.map((line,index)=>line?(chat.drafts[index]||{...sampleStamp(state,sampleAnchor(state)),written_at_ms:Date.now()}):null);
+ chat.draft=chat.drafts.findLast(Boolean)||null;
+ return chat.drafts;
 }
 
-function sampleReasonTool(button){
- if(button.dataset.sampleReasonNote)return sampleReasonNote(button.dataset.sampleReasonNote);
- if(button.dataset.sampleReasonVideo!==undefined)return sampleReasonSelect($('#sample-reason'),Number(button.dataset.sampleReasonVideo));
- const tool=button.dataset.sampleReasonTool;
- if(tool==='close')return sampleReasonClose();
- const fields=$('#sample-reason-fields');fields.hidden=!fields.hidden;
- button.setAttribute('aria-expanded',!fields.hidden);
- if(!fields.hidden)fields.focus({preventScroll:true});
+const sampleMemoLines=value=>value.split(/\r?\n/u).map(line=>line.trim());
+
+function sampleFrameLabel(start,end){return `f${start}${start===end?'':`~f${end}`}`}
+
+function sampleNoteLabel(note){
+ const label=note.clip==='all'?'전체':note.clip;
+ if(!note.anchor)return label;
+ const times=sampleTimeText(note.start_seconds)+(note.start_frame===note.end_frame?'':`~${sampleTimeText(note.end_seconds)}`);
+ return `${label}${note.clip==='all'?` (${note.anchor})`:''} · ${sampleFrameLabel(note.start_frame,note.end_frame)} · ${times}`;
 }
 
-function sampleReasonSubmit(event){
- if(!event.target.matches('[data-sample-reason-form]'))return;
- event.preventDefault();
- const box=$('#sample-reason');sampleReasonSave(box);
- const reviews=box.videoReviews,reasons=[...new Set(reviews.flatMap(review=>review.reasons))];
- const common=$('#sample-memo').value.trim();
- if(!reasons.length&&!reviews.some(review=>review.memo)&&!common){
-  const error=$('#sample-reason-error');error.hidden=false;error.textContent='영상별 이유를 골라 주세요.';return;
+function sampleNoteLine(note){return `${sampleNoteLabel(note)} ${note.text}`}
+
+function sampleBubble(note,index,readOnly){
+ return `<article class="sample-bubble">${note.anchor?`<button type="button" data-sample-jump-note="${index}" aria-label="${esc(sampleNoteLabel(note))}로 이동">${esc(sampleNoteLabel(note))}</button>`:`<small>${esc(sampleNoteLabel(note))}</small>`}
+ ${readOnly?'':`<button type="button" data-sample-remove-note="${index}" aria-label="메모 삭제">×</button>`}<p>${esc(note.text)}</p></article>`;
+}
+
+function sampleChatHTML(row,readOnly){
+ const data=readOnly?sampleAnswerData(row):{};
+ return `<aside class="sample-chat" aria-label="표본 메모"><div class="sample-chat-note" data-sample-chat-result>
+ ${readOnly&&data.answer?sampleResult(row):''}</div>
+ <div class="sample-chat-log">${readOnly?'':`<details class="sample-reason-details"><summary>수정 이유 검색</summary>
+ <div class="sample-reason-filter"><div class="sample-compose-input"><input class="sample-search" id="sample-chat-search" data-hb-keyboard-input inputmode="text" enterkeyhint="search" lang="ko" aria-label="수정 이유 검색" placeholder="예: 무기, 카메라" maxlength="120"></div>${hbKeyboardButton('sample-chat-search',true)}</div>
+ <div class="sample-reason-picks"></div><div class="sample-reason-selected sample-chat-note"></div>
+ ${hbRecentNotes().length?`<div class="sample-recent-notes" aria-label="최근 문구">${hbRecentNotes().slice(0,3).map(note=>`<button type="button" data-sample-recent="${esc(note)}" title="${esc(note)}" data-sample-chat-ready disabled>${esc(note)}</button>`).join('')}</div>`:''}</details>`}<div data-sample-notes></div></div>
+ ${readOnly?'':`<div class="sample-compose"><div class="sample-context"><label>대상 <select id="sample-chat-target" aria-label="메모 대상" data-sample-chat-ready disabled>
+ <option value="all">전체</option>${row.clips.map((clip,i)=>`<option value="${'ABC'[i]}">${'ABC'[i]}</option>`).join('')}</select></label>
+ <button type="button" data-sample-action="range-start" data-sample-chat-ready disabled>구간 시작</button><button type="button" data-sample-action="range-end" data-sample-chat-ready disabled>구간 끝</button><span class="sample-stamp" aria-live="polite"></span></div>
+ <div class="sample-compose-row"><div class="sample-compose-input"><textarea id="sample-memo" ${hbMemoAttrs} rows="1" maxlength="4000" aria-label="표본 메모" placeholder="영상 보면서 메모" data-sample-chat-ready disabled></textarea></div>
+ ${hbKeyboardButton('sample-memo',true)}<button type="button" data-sample-action="note-add" data-sample-chat-ready disabled>추가</button></div>
+ <p id="sample-chat-error" class="sample-chat-note" role="status" hidden></p>
+ <div class="sample-send"><div class="sample-options" style="--choices:${row.choices.length}">${row.choices.map(choice=>`<button type="button" data-sample-choice="${esc(choice.id)}" disabled>${esc(choice.label)}</button>`).join('')}</div>
+ <div class="sample-review-send" hidden><button type="button" data-sample-action="revision-cancel">취소</button> <button type="button" class="sample-submit" data-sample-action="revision-send">수정 보내기</button></div></div></div>`}</aside>`;
+}
+
+function sampleChatError(text=''){
+ const error=$('#sample-chat-error');if(error){error.textContent=text;error.hidden=!text}
+}
+
+function sampleRenderChat(state,scroll=false){
+ const panel=$('#hb-samples'),log=panel.querySelector('.sample-chat-log'),notes=state.readOnly?samplePastNotes(sampleAnswerData(state.row)):state.chat.notes;
+ state.shownNotes=notes;
+ const slot=panel.querySelector('[data-sample-notes]'),html=notes.map((note,index)=>sampleBubble(note,index,state.readOnly)).join('');
+ if(slot.lastHTML!==html){
+  slot.innerHTML=html;slot.lastHTML=html;
+  if(scroll&&slot.lastElementChild){
+   const top=slot.lastElementChild.getBoundingClientRect().top-log.getBoundingClientRect().top;
+   if(top>0)log.scrollTop+=top;
+  }
  }
- const choice=box.choice;
- sampleReasonClose();sampleSubmit(sampleSession,choice,reasons,common,reviews);
+ if(state.readOnly)return;
+ const {range,draft,choice}=state.chat;
+ $('#sample-chat-target').value=state.chat.target;
+ const stamp=$('.sample-stamp');stamp.textContent=range?`${range.anchor} ${sampleFrameLabel(range.frame,range.end?.frame??range.frame)}`:draft?`${draft.anchor} f${draft.frame}`:'';
+ $('.sample-options').hidden=!!choice;$('.sample-review-send').hidden=!choice;
+ $('[data-sample-action=revision-send]').disabled=!state.ready||!hbActive();
+ sampleDrawReasons(state);
 }
 
-function sampleReasonKey(event){
- if(event.key==='Escape'){event.preventDefault();event.stopPropagation();sampleReasonClose();return}
- if(event.key!=='Tab')return;
- const buttons=[...$('#sample-reason form').querySelectorAll('button,input,textarea')].filter(el=>!el.disabled&&el.getClientRects().length);
- const first=buttons[0],last=buttons.at(-1);
- if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}
- else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}
+function sampleWatchTimes(point){
+ const units=/(\d+(?:\.\d+)?)(?:\s*[~–—-]\s*(\d+(?:\.\d+)?))?\s*(?:초|s\b)/giu;
+ return [...String(point).matchAll(units)].map(([,first,last])=>[Number(first),last===undefined?null:Number(last)]);
+}
+
+function sampleRenderCues(state){
+ const {row,videos}=state;
+ const cueGroups=[...(row.markers||[]).map(mark=>[mark.label,[[mark.seconds,null]]]),
+  ...(row.watch_points||[]).map(point=>[point,sampleWatchTimes(point)]).filter(([,times])=>times.length)];
+ $('[data-sample-cues]').innerHTML=cueGroups.map(([label,times])=>{
+  const buttons=times.flatMap(([start,end])=>videos.flatMap((video,index)=>{
+   const offset=row.clips[index].offset||0,fps=sampleFps(state,index),anchor='ABC'[index];
+   const seconds=start+offset;if(!Number.isFinite(seconds)||seconds<0||seconds>=video.duration)return [];
+   const limit=Math.max(1,Math.round(video.duration*fps)),first=Math.min(limit,sampleFrameNumber(seconds,fps));
+   const last=end===null?first:Math.min(limit,Math.max(first,sampleFrameNumber(end+offset,fps)));
+   const button=frame=>`<button type="button" data-sample-cue="${anchor}" data-sample-seconds="${(frame-1)/fps}">${anchor} f${frame} · ${sampleTimeText((frame-1)/fps)}</button>`;
+   return first===last?[button(first)]:[button(first),button(last)];
+  }));
+  return buttons.length?`<p>${esc(label)}</p><div>${buttons.join(' ')}</div>`:'';
+ }).join('');
+}
+
+function sampleDrawReasons(state){
+ const search=$('#sample-chat-search');if(!search)return;
+ const selected=state.chat.reasons.get(state.chat.target)||new Set(),tokens=hbReasonWords(search.value);
+ const codes=state.row.reason_chips||sampleDefaultReasons;
+ const matches=tokens.length?codes.map(label=>({label,score:hbReasonScore({label,category:''},tokens)}))
+  .filter(row=>row.score>0).sort((a,b)=>b.score-a.score).slice(0,5).map(row=>row.label):codes.slice(0,3);
+ const html=matches.length?matches.map(reason=>`<button type="button" data-sample-why="${esc(reason)}" aria-pressed="${selected.has(reason)}">${esc(reason)}</button>`).join(''):'<span>맞는 이유가 없습니다.</span>';
+ const list=$('.sample-reason-picks');if(list.lastHTML!==html){list.lastHTML=html;list.innerHTML=html}
+ $('.sample-reason-selected').textContent=selected.size?`선택 · ${[...selected].join(' · ')}`:'';
+}
+
+function sampleAddMemo(state){
+ if(!state?.ready||state.readOnly)return false;
+ const field=$('#sample-memo'),lines=sampleMemoLines(field.value),count=lines.filter(Boolean).length;
+ if(!count)return true;
+ if(state.chat.notes.length+count>40||lines.some(line=>line.length>1000)){
+  sampleChatError('메모는 한 줄에 1,000자, 표본 하나에 40줄까지 보낼 수 있습니다.');return false;
+ }
+ const chat=state.chat,drafts=sampleDraft(state,lines);
+ for(const [index,text] of lines.entries()){
+  if(!text)continue;
+  const draft=drafts[index],ref=chat.range||draft,last=chat.range?.end||ref;
+  const first=Math.min(ref.frame,last.frame),end=Math.max(ref.frame,last.frame);
+  chat.notes.push({text,clip:chat.target,anchor:ref.anchor,start_frame:first,end_frame:end,
+   start_seconds:Number(((first-1)/ref.fps).toFixed(6)),end_seconds:Number(((end-1)/ref.fps).toFixed(6)),written_at_ms:draft.written_at_ms});
+ }
+ field.value='';chat.draft=null;chat.drafts=[];chat.range=null;
+ sampleChatError();sampleRenderChat(state,true);return true;
+}
+
+function sampleMarkRange(state,end){
+ if(!state?.ready||state.readOnly)return;
+ const chat=state.chat;
+ if(end&&!chat.range){sampleChatError('먼저 구간 시작을 누르세요.');return}
+ if(end)chat.range.end=sampleStamp(state,'ABC'.indexOf(chat.range.anchor));
+ else chat.range=sampleStamp(state,sampleAnchor(state));
+ sampleChatError();sampleRenderChat(state);
+}
+
+function sampleJump(state,anchor,seconds){
+ const index='ABC'.indexOf(anchor);
+ if(!state?.ready||index<0||index>=state.videos.length||!Number.isFinite(seconds))return;
+ samplePause(state);sampleMode(state,'single',index);sampleSeek(state,seconds);
+}
+
+function sampleReviewPayload(state,revision){
+ const chat=state.chat,allIndex=sampleAnchor(state);
+ const reviews=state.row.clips.map((clip,index)=>{
+  const key='ABC'[index],notes=chat.notes.filter(note=>note.anchor===key);
+  const reasons=revision?[...new Set([...(chat.reasons.get(key)||[]),...(index===allIndex?chat.reasons.get('all')||[]:[])])]:[];
+  const row={sha256:clip.sha256,memo:notes.map(sampleNoteLine).join('\n'),reasons};
+  if(state.row.memo_version===1)row.notes=notes;
+  return row;
+ });
+ return {memo:chat.notes.map(sampleNoteLine).join('\n'),reviews,reasons:[...new Set(reviews.flatMap(row=>row.reasons))]};
 }
 
 let sampleSession=null,sampleUndo=null,sampleNotice='';
@@ -1245,7 +1380,7 @@ function samplePanel(){
  panel=document.createElement('section');panel.id='hb-samples';panel.setAttribute('role','dialog');
  panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label','표본검사');panel.tabIndex=-1;
  panel.addEventListener('click',sampleClick);panel.addEventListener('input',sampleInput);
- panel.addEventListener('keydown',sampleKey);panel.addEventListener('submit',sampleReasonSubmit);
+ panel.addEventListener('keydown',sampleKey);
  panel.addEventListener('pointerdown',sampleHoldStart);
  for(const type of ['pointerup','pointercancel','lostpointercapture'])panel.addEventListener(type,sampleHoldEnd);
  panel.addEventListener('contextmenu',event=>{if(event.target.closest('[data-sample-step]'))event.preventDefault()});
@@ -1254,18 +1389,21 @@ function samplePanel(){
 }
 
 function sampleDispose(){
- if($('#sample-reason'))sampleReasonClose();
  const state=sampleSession;
  if(!state)return;
+ sampleKeepDraft(state);
  sampleStopHold(state);
  cancelAnimationFrame(state.animation);
- for(const video of state.videos){video.pause();video.removeAttribute('src');video.load()}
+ for(const [index,video] of state.videos.entries()){
+  if(state.frameCallbacks[index]!==undefined)video.cancelVideoFrameCallback(state.frameCallbacks[index]);
+  video.pause();video.removeAttribute('src');video.load();
+ }
  for(const url of state.urls)URL.revokeObjectURL(url);
  sampleSession=null;
 }
 
 function sampleClose(){
- sampleDispose();$('#hb-samples')?.remove();$('#app').inert=false;
+ sampleDispose();$('#hb-samples')?.remove();$('#app').inert=false;hbMemoViewport();
  $('.hb-sample-entry')?.focus({preventScroll:true});
 }
 
@@ -1302,17 +1440,11 @@ function sampleCard(row){
 }
 
 function sampleResult(row){
- const pending=samplePending(row),answer=pending||row.answer;
+ const {pending,answer,time,reasons}=sampleAnswerData(row);
  if(!answer)return '<p>판정 기록을 확인할 수 없습니다.</p>';
- const history=D.status?.review_history?.find(item=>item.kind==='sample'&&item.item===row.id&&item.revision===row.revision&&item.id===answer.request_id);
- const label=sampleChoice(row,answer.choice),memo=answer.memo??history?.memo??'',reasons=answer.reasons?.join(' · ')??history?.reason??'';
- const time=answer.decided_at_ms||answer.t||history?.time||(answer.received_at||0)*1000;
- const reviews=answer.video_reviews||[];
- return `<details><summary>${pending?'PC 반영 대기':'끝남'} · 내 판정 ${esc(label)}</summary>
- ${time?`<p>${esc(new Date(time).toLocaleString('ko-KR'))}</p>`:''}
- ${reasons?`<p>이유 · ${esc(reasons)}</p>`:''}${memo?`<p>메모 · ${esc(memo)}</p>`:''}
- ${reviews.map((entry,index)=>entry.memo||entry.reasons?.length?`<p><b>${esc(row.clips[index]?.label||'영상 '+(index+1))}</b> · ${esc([...(entry.reasons||[]),entry.memo].filter(Boolean).join(' · '))}</p>`:'').join('')}
- ${!reasons&&!memo&&!reviews.some(entry=>entry.memo||entry.reasons?.length)?'<p>남긴 메모가 없습니다.</p>':''}</details>`;
+ return `<div class="sample-result"><strong>${pending?'PC 반영 대기':'끝남'} · 내 판정 ${esc(sampleChoice(row,answer.choice))}</strong>
+ ${time?`<p>${esc(new Date(time).toLocaleString('ko-KR'))}</p>`:''}${reasons?`<p>이유 · ${esc(reasons)}</p>`:''}
+ ${(answer.video_reviews||[]).map((review,index)=>review.reasons?.length?`<p>${'ABC'[index]} · ${esc(review.reasons.join(' · '))}</p>`:'').join('')}</div>`;
 }
 
 function sampleRelated(row){
@@ -1324,15 +1456,19 @@ function sampleRelated(row){
   `<button type="button" data-sample-id="${esc(candidate.id)}">${esc(candidate.question)} · ${esc(sampleChoice(candidate,candidate.answer?.choice))}</button>`).join('')}</details>`:'';
 }
 
-function sampleOpen(row,readOnly=false){
+function sampleOpen(row,readOnly=false,chat=null){
  if(!row||!['ready','answered'].includes(row.state)||!row.clips?.length)return sampleList();
  readOnly=readOnly||row.state==='answered'||!!samplePending(row);
  sampleDispose();const panel=samplePanel();panel.className='sample-detail';
+ const saved=sampleDrafts.get(row.id);
+ if(saved&&saved.revision!==row.revision)sampleDrafts.delete(row.id);
+ if(!chat&&!readOnly&&saved?.revision===row.revision)chat=saved.chat;
+ chat??=sampleChatState();
  panel.innerHTML=sampleHeader('표본검사',true)+`<div class="sample-summary"><h2>${esc(row.question)}</h2>
  <details><summary>보는 포인트 · ${esc(row.work_item)}</summary><p>${esc(row.requested_by)} · 마감 ${esc(new Date(row.deadline).toLocaleString('ko-KR'))}</p>
- <ul>${row.watch_points.map(point=>`<li>${esc(point)}</li>`).join('')}</ul></details>${sampleRelated(row)}</div>
- <div class="sample-stage" data-mode="together" data-count="${row.clips.length}">
- ${row.clips.map((clip,index)=>`<figure data-sample-video="${index}"><video muted playsinline preload="auto" aria-label="${esc(clip.label)}"></video><figcaption>${'ABC'[index]} · ${esc(clip.label)} <span data-sample-duration></span></figcaption><button type="button" data-sample-toggle="${index}" aria-label="${esc(clip.label)} 재생·멈춤" disabled></button></figure>`).join('')}
+ <ul>${(row.watch_points||[]).map(point=>`<li>${esc(point)}</li>`).join('')}</ul><div class="sample-cues" data-sample-cues></div></details>${sampleRelated(row)}</div>
+ <div class="sample-workspace"><section class="sample-media" aria-label="비교 영상"><div class="sample-stage" data-mode="together" data-count="${row.clips.length}">
+ ${row.clips.map((clip,index)=>`<figure data-sample-video="${index}"><video muted playsinline preload="auto" aria-label="${esc(clip.label)}"></video><figcaption data-clip="${'ABC'[index]}"><span>${'ABC'[index]} · ${esc(clip.label)}</span><output class="sample-frame" data-sample-frame aria-live="off"></output></figcaption><button type="button" data-sample-toggle="${index}" aria-label="${esc(clip.label)} 재생·멈춤" disabled></button></figure>`).join('')}
  <div id="sample-loading" aria-live="polite">비공개 영상 불러오는 중…</div></div>
  <div class="sample-controls">
  <div class="sample-modes"><button type="button" data-sample-action="together" aria-pressed="true">나란히</button>
@@ -1341,20 +1477,24 @@ function sampleOpen(row,readOnly=false){
  <div class="sample-timeline" hidden><div id="sample-markers"></div><input id="sample-seek" type="range" min="0" value="0" step="any" disabled><output id="sample-timing"></output></div>
  <div class="sample-transport" hidden><button type="button" data-sample-step="-1" aria-label="이전 프레임">−1f</button>
  <button type="button" data-sample-step="1" aria-label="다음 프레임">+1f</button><button type="button" data-sample-action="slow" aria-pressed="false">0.5×</button></div></div>
- <footer class="sample-verdict">${readOnly?`<div class="sample-result">${sampleResult(row)}</div>`:
-  `<div class="hb-memo-group"><details><summary>메모</summary><textarea id="sample-memo" ${hbMemoAttrs} rows="2" maxlength="4000" aria-label="표본 판정 메모"></textarea></details>${hbKeyboardButton('sample-memo')}</div>
- <div class="sample-options" style="--choices:${row.choices.length}">${row.choices.map(choice=>`<button type="button" data-sample-choice="${esc(choice.id)}" disabled>${esc(choice.label)}</button>`).join('')}</div>`}</footer>`;
- const state={row,urls:[],videos:[...panel.querySelectorAll('video')],animation:0,time:0,length:0,master:0,
+ </section>${sampleChatHTML(row,readOnly)}</div>`;
+ const state={row,chat,urls:[],presented:[],frameCallbacks:[],videos:[...panel.querySelectorAll('video')],animation:0,time:0,length:0,master:0,
               playing:false,mode:'together',selected:0,over:1,ready:false,readOnly,rates:{together:1,overlay:1},playVersion:0};
- sampleSession=state;
+ if(!readOnly){
+  $('#sample-memo').value=chat.text||'';$('#sample-chat-search').value=chat.query||'';
+  $('.sample-reason-details').open=!!(chat.reasonsOpen||chat.choice);
+ }
+ sampleSession=state;sampleRenderChat(state);
+
  Promise.all(row.clips.map((clip,index)=>sampleLoad(state,clip,index))).then(()=>{
   if(sampleSession!==state)return;
   const remaining=state.videos.map((video,index)=>video.duration-row.clips[index].offset);
   if(remaining.some(seconds=>!Number.isFinite(seconds)||seconds<=0))throw new Error('시작점 또는 영상 길이 확인 필요');
   state.ready=true;
   $('#sample-seek').disabled=false;$('#sample-loading').hidden=true;
-  panel.querySelectorAll('[data-sample-choice],[data-sample-toggle]').forEach(button=>button.disabled=button.hasAttribute('data-sample-choice')&&!hbActive());
-  panel.querySelectorAll('[data-sample-duration]').forEach((label,index)=>label.textContent=' · '+sampleTimeText(state.videos[index].duration));
+  panel.querySelectorAll('[data-sample-choice],[data-sample-toggle],[data-sample-chat-ready]').forEach(el=>el.disabled=el.hasAttribute('data-sample-choice')&&!hbActive());
+  state.frameLabels=[...panel.querySelectorAll('[data-sample-frame]')];
+  sampleRenderCues(state);sampleRenderChat(state);
   sampleMode(state,state.mode,state.mode==='single'?state.selected:state.over);
   samplePlay(state);
  }).catch(()=>{
@@ -1368,6 +1508,16 @@ async function sampleLoad(state,clip,index){
  if(sampleSession!==state){URL.revokeObjectURL(url);return}
  state.urls.push(url);
  const video=state.videos[index];
+ video.addEventListener('seeked',()=>{if(sampleSession===state&&state.ready)sampleRenderTime(state)});
+ if(video.requestVideoFrameCallback){
+  const presented=(_,frame)=>{
+   if(sampleSession!==state)return;
+   state.presented[index]=frame.mediaTime;
+   if(state.ready&&!state.playing)sampleRenderTime(state);
+   state.frameCallbacks[index]=video.requestVideoFrameCallback(presented);
+  };
+  state.frameCallbacks[index]=video.requestVideoFrameCallback(presented);
+ }
  await new Promise((resolve,reject)=>{
   video.addEventListener('loadeddata',resolve,{once:true});
   video.addEventListener('error',reject,{once:true});video.src=url;
@@ -1380,12 +1530,20 @@ const sampleRate=state=>state.rates[sampleRateKey(state)]||1;
 const sampleFps=(state,index)=>state.row.clips[index]?.fps||state.row.fps||30;
 const sampleOffset=(state,index)=>state.mode==='overlay'?(state.row.clips[index].offset||0):0;
 
+// Chrome truncates seek targets to microseconds. Seek slightly inside the intended frame.
+function sampleSeekVideo(video,seconds){video.currentTime=Math.min(video.duration,seconds+0.0002)}
+
 function sampleTimeText(time){
  const ticks=Math.round(time*100),minutes=Math.floor(ticks/6000),seconds=(ticks%6000/100).toFixed(2).padStart(5,'0');
  return `${minutes}:${seconds}`;
 }
 
 function sampleRenderTime(state){
+ for(const index of sampleIndexes(state)){
+  const {frame,fps,seconds}=sampleStamp(state,index),video=state.videos[index];
+  const text=`f${frame} / ${Math.max(1,Math.round(video.duration*fps))} · ${sampleTimeText(seconds)}`;
+  if(state.frameLabels[index].value!==text)state.frameLabels[index].value=text;
+ }
  if(state.mode==='together')return;
  const time=state.mode==='single'?state.videos[state.selected].currentTime:state.time;
  const fps=sampleFps(state,state.master),total=Math.max(1,Math.round(state.length*fps));
@@ -1399,7 +1557,7 @@ function sampleSeek(state,time){
  for(const index of sampleIndexes(state)){
   const video=state.videos[index],position=Math.min(video.duration,sampleOffset(state,index)+state.time);
   if(position>=video.duration&&state.mode==='overlay')video.pause();
-  video.currentTime=position;
+  sampleSeekVideo(video,position);
  }
  sampleRenderTime(state);
 }
@@ -1456,7 +1614,7 @@ function samplePlay(state){
  sampleStopHold(state);
  if(state.mode==='overlay'&&state.time>=state.length)sampleSeek(state,0);
  state.playing=true;state.playVersion++;samplePlaybackControls(state);sampleStartVideos(state);
- if(state.mode!=='together')state.animation=requestAnimationFrame(()=>sampleClock(state));
+ state.animation=requestAnimationFrame(()=>sampleClock(state));
 }
 
 function sampleMode(state,mode,selected){
@@ -1484,11 +1642,11 @@ function sampleMode(state,mode,selected){
   state.length=duration(state.master);const shift=mode==='single'?state.row.clips[state.selected].offset||0:0;
   const seek=$('#sample-seek');seek.max=state.length;
   seek.setAttribute('aria-label',mode==='single'?`${'ABC'[state.selected]} 영상 재생 위치`:'겹쳐 보기 재생 위치');
-  $('#sample-markers').innerHTML=state.row.markers.filter(mark=>mark.seconds+shift<=state.length).map(mark=>
+  $('#sample-markers').innerHTML=(state.row.markers||[]).filter(mark=>mark.seconds+shift<=state.length).map(mark=>
    `<button type="button" data-sample-marker="${mark.seconds+shift}" aria-label="${esc(mark.label)}로 이동" title="${esc(mark.label)}" style="left:${(mark.seconds+shift)/state.length*100}%"></button>`).join('');
-  if(mode==='overlay')sampleSeek(state,0);else sampleRenderTime(state);
+  if(mode==='overlay')sampleSeek(state,0);
  }
- samplePlaybackControls(state);if(wasPlaying)samplePlay(state);
+ sampleRenderTime(state);samplePlaybackControls(state);if(wasPlaying)samplePlay(state);
 }
 
 function sampleStepTime(time,length,fps,step){
@@ -1499,7 +1657,10 @@ function sampleStepTime(time,length,fps,step){
 function sampleStep(state,step){
  if(!state?.ready)return;
  if(state.playing)samplePause(state);
- if(state.mode==='together')state.videos.forEach((video,index)=>video.currentTime=sampleStepTime(video.currentTime,video.duration,sampleFps(state,index),step));
+ if(state.mode==='together'){
+  state.videos.forEach((video,index)=>sampleSeekVideo(video,sampleStepTime(video.currentTime,video.duration,sampleFps(state,index),step)));
+  sampleRenderTime(state);
+ }
  else{
   const time=state.mode==='single'?state.videos[state.selected].currentTime:state.time;
   sampleSeek(state,sampleStepTime(time,state.length,sampleFps(state,state.master),step));
@@ -1533,15 +1694,21 @@ function sampleHoldEnd(event){
 
 document.addEventListener('visibilitychange',()=>{if(document.hidden)sampleStopHold(sampleSession)});
 
-function sampleSubmit(state,choice,reasons=null,reviewMemo=null,videoReviews=null){
- if(!state?.ready||state.readOnly||!hbActive())return;
+function sampleSubmit(state,choice){
+ if(!state?.ready||state.readOnly||!hbActive()||!state.row.choices.some(item=>item.id===choice))return;
  const row=state.row,current=D.status?.samples?.[row.id];
  if(current?.revision!==row.revision||current.state!=='ready'||samplePending(row))return sampleList();
+ if(!sampleAddMemo(state))return;
+ const revision=sampleNeedsReason(row,choice),payload=sampleReviewPayload(state,revision);
+ if(revision&&!payload.memo&&!payload.reasons.length){sampleChatError('수정 이유나 메모를 남겨 주세요.');return}
+ if(payload.memo.length>4000){sampleChatError('프레임 표시를 포함한 메모를 4,000자 이내로 줄여 주세요.');return}
  const action={type:'hb_sample_answer',sample:row.id,revision:row.revision,choice,
-               memo:reviewMemo??$('#sample-memo').value.trim(),videos:row.clips.map(clip=>clip.sha256)};
- if(reasons!==null){action.reasons=reasons;hbRememberNote(action.memo)}
- if(videoReviews){action.video_reviews=videoReviews;videoReviews.forEach(review=>hbRememberNote(review.memo))}
- enqueue(action);sampleUndo={action};sampleNotice='판정을 PC 반영 대기열에 넣었습니다.';
+               memo:payload.memo,videos:row.clips.map(clip=>clip.sha256)};
+ if(revision)action.reasons=payload.reasons;
+ if(revision||row.memo_version===1&&state.chat.notes.length)action.video_reviews=payload.reviews;
+ state.chat.notes.forEach(note=>hbRememberNote(note.text));
+ state.submitted=true;state.chat.text='';sampleDrafts.delete(row.id);
+ enqueue(action);sampleUndo={action,chat:state.chat};sampleNotice='판정을 PC 반영 대기열에 넣었습니다.';
  const waiting=sampleWaiting();sampleOpen(waiting[0]);renderTop();
  setTimeout(()=>{
   if(sampleUndo?.action===action){sampleUndo=null;$('[data-sample-action=undo]')?.remove()}
@@ -1550,28 +1717,49 @@ function sampleSubmit(state,choice,reasons=null,reviewMemo=null,videoReviews=nul
 }
 
 function sampleRestore(){
- const action=sampleUndo?.action;
+ const {action,chat}=sampleUndo||{};
  if(!action||action.sent||hbPosting.has(action.id)||Date.now()-action.t>=hbUndoMillis)return;
  action.canceled=true;PEND=PEND.filter(row=>row!==action);LS.set('pend',PEND);sampleUndo=null;historyUndo(action);
- sampleNotice='판정을 되돌렸습니다.';sampleOpen(D.status?.samples?.[action.sample]);renderTop();
+ sampleNotice='판정을 되돌렸습니다.';sampleOpen(D.status?.samples?.[action.sample],false,chat);renderTop();
 }
 
 function sampleClick(event){
  const button=event.target.closest('button');if(!button||button.disabled)return;
  const key=button.dataset.sampleAction,state=sampleSession;
  if(button.dataset.sampleId){sampleNotice='';return sampleOpen(D.status.samples[button.dataset.sampleId])}
- if(button.dataset.sampleReasonTool||button.dataset.sampleReasonNote||button.dataset.sampleReasonVideo!==undefined)return sampleReasonTool(button);
- if(button.dataset.sampleChoice&&!state.readOnly){const choice=button.dataset.sampleChoice;
-  return sampleNeedsReason(state.row,choice)?sampleReasonOpen(state,choice,button):sampleSubmit(state,choice);
+ if(button.dataset.sampleChoice&&!state.readOnly){
+  const choice=button.dataset.sampleChoice;
+  if(!sampleNeedsReason(state.row,choice))return sampleSubmit(state,choice);
+  state.chat.choice=choice;$('.sample-reason-details').open=true;$('.sample-chat-log').scrollTop=0;sampleRenderChat(state);return;
  }
+ if(button.dataset.sampleJumpNote!==undefined){
+  const note=state.shownNotes[Number(button.dataset.sampleJumpNote)];
+  if(note?.anchor)sampleJump(state,note.anchor,(note.start_frame-1)/sampleFps(state,'ABC'.indexOf(note.anchor)));
+  return;
+ }
+ if(button.dataset.sampleCue!==undefined)return sampleJump(state,button.dataset.sampleCue,Number(button.dataset.sampleSeconds));
+ if(button.dataset.sampleRemoveNote!==undefined){state.chat.notes.splice(Number(button.dataset.sampleRemoveNote),1);sampleRenderChat(state);return}
+ if(button.dataset.sampleWhy){
+  const {target,reasons}=state.chat,reason=button.dataset.sampleWhy,selected=reasons.get(target)||new Set();
+  if(selected.has(reason))selected.delete(reason);else selected.add(reason);
+  reasons.set(target,selected);sampleChatError();sampleDrawReasons(state);return;
+ }
+ if(button.dataset.sampleRecent){
+  const field=$('#sample-memo');field.value=[field.value.trim(),button.dataset.sampleRecent].filter(Boolean).join('\n');
+  return sampleAddMemo(state);
+ }
+ if(key==='range-start'||key==='range-end')return sampleMarkRange(state,key==='range-end');
+ if(key==='note-add')return sampleAddMemo(state);
+ if(key==='revision-cancel'){state.chat.choice=null;sampleChatError();sampleRenderChat(state);return}
+ if(key==='revision-send')return sampleSubmit(state,state.chat.choice);
  if(button.dataset.sampleMarker!==undefined)return sampleSeek(state,Number(button.dataset.sampleMarker));
  if(button.dataset.sampleClip!==undefined)return sampleMode(state,'single',Number(button.dataset.sampleClip));
- if(button.hasAttribute('data-sample-toggle'))return samplePlay(state);
+ if(button.hasAttribute('data-sample-toggle')){state.lastTile=Number(button.dataset.sampleToggle);return samplePlay(state)}
  if(button.hasAttribute('data-sample-step')){if(event.detail===0)sampleStep(state,Number(button.dataset.sampleStep));return}
  if(key==='undo')return sampleRestore();
  if(key==='close')return sampleClose();
  if(key==='list')return sampleList();
- if(key==='retry')return sampleOpen(D.status.samples[state.row.id],state.readOnly);
+ if(key==='retry')return sampleOpen(D.status.samples[state.row.id],state.readOnly,state.chat);
  if(key==='together'||key==='overlay')return sampleMode(state,key,state.mode==='single'?state.selected:undefined);
  if(key==='slow'){
   const rate=sampleRate(state)===1?.5:1;state.rates[sampleRateKey(state)]=rate;
@@ -1581,21 +1769,29 @@ function sampleClick(event){
 }
 
 function sampleInput(event){
- if(event.target.id==='sample-seek')sampleSeek(sampleSession,Number(event.target.value));
- const box=event.target.closest('#sample-reason');
- if(box){
-  $('#sample-reason-error').hidden=true;
-  if(event.target.matches('textarea')){
-   sampleReasonPreview();
-   const selected=box.querySelector('[data-sample-reason-video][aria-pressed=true]');
-   selected?.classList.toggle('has-answer',!!(event.target.value.trim()||box.querySelector('[name=sample-why]:checked')));
-  }
+ const state=sampleSession;if(!state?.ready)return;
+ const input=event.target;
+ if(input.id==='sample-seek')return sampleSeek(state,Number(input.value));
+ if(input.id==='sample-chat-search')return sampleDrawReasons(state);
+ if(input.id==='sample-chat-target'){
+  state.chat.target=input.value;state.chat.drafts=[];state.chat.range=null;
+  sampleDraft(state,sampleMemoLines($('#sample-memo').value));
+  return sampleRenderChat(state);
+ }
+ if(input.id==='sample-memo'){
+  const previous=state.chat.draft;
+  sampleDraft(state,sampleMemoLines(input.value));
+  sampleChatError();if(previous!==state.chat.draft)sampleRenderChat(state);
  }
 }
+
 function sampleKey(event){
- if($('#sample-reason'))return sampleReasonKey(event);
+ if(event.isComposing||event.keyCode===229)return;
  if(event.key==='Escape'){event.preventDefault();event.stopPropagation();sampleClose();return}
- if(event.target.matches('textarea,input,button'))return;
+ if(event.key==='Enter'&&event.target.id==='sample-memo'&&!event.shiftKey){
+  event.preventDefault();if(!event.repeat)sampleAddMemo(sampleSession);return;
+ }
+ if(event.target.matches('textarea,input,button,select,summary'))return;
  if(['ArrowLeft','ArrowRight',' '].includes(event.key)){event.preventDefault();event.stopPropagation();
   if(event.key===' ')samplePlay(sampleSession);else sampleStep(sampleSession,event.key==='ArrowLeft'?-1:1);
  }
@@ -1620,12 +1816,10 @@ function sampleRefresh(){
  if(!state.readOnly&&(updated.state==='answered'||samplePending(updated)))return sampleOpen(updated,true);
  if(updated.state!=='answered'&&(updated.state!=='ready'||state.readOnly&&!samplePending(updated)))return sampleList();
  state.row=updated;
- const result=panel.querySelector('.sample-result');if(result){
-  const html=sampleResult(updated);if(result.lastHTML!==html){
-   const open=result.querySelector('details')?.open;result.innerHTML=html;result.lastHTML=html;
-   if(open&&result.querySelector('details'))result.querySelector('details').open=true;
-  }
+ const result=panel.querySelector('[data-sample-chat-result]');if(state.readOnly){
+  const html=sampleResult(updated);if(result.lastHTML!==html){result.innerHTML=html;result.lastHTML=html}
  }
+ sampleRenderChat(state);
  panel.querySelectorAll('[data-sample-choice]').forEach(button=>button.disabled=state.readOnly||!state.ready||!hbActive());
  const pending=PEND.filter(a=>a.type==='hb_sample_answer').length,notice=$('#sample-notice');
  $('#sample-pending').textContent=pending?'PC 반영 대기 '+pending+'건':'';
@@ -2353,7 +2547,7 @@ function applyLocal(a,sign){const add=(a.type=='pf_add')==(sign>0);
  if(a.type=='memo'&&D.by[a.item]){const it=D.by[a.item],l=a.frame+'f '+a.text;if(sign>0)it.ann=(it.ann?it.ann+'\n':'')+l;else it.ann=it.ann.split('\n').filter(x=>x!=l).join('\n')}
  }
 // 새 버전 자동 적용: 켤 때·앱으로 돌아올 때·5분마다 확인 → 목록 화면에서 손 뗀 뒤 바로 새로 열림
-const BUILD=49,SHC=location.pathname.includes('/preview/')?'hb-preview-v3':'hb-shell-v3';
+const BUILD=50,SHC=location.pathname.includes('/preview/')?'hb-preview-v3':'hb-shell-v3';
 document.addEventListener('pointerdown',()=>V._lt=Date.now(),{passive:true,capture:true});
 function updReady(){return V._upd&&!document.hidden&&V.view=='grid'&&!V.selm&&!V.drawer&&!V.pop&&!$('.sheet')
  &&!hbMemoEditorOpen()&&!$('#stat input:checked')&&!document.activeElement?.matches('input,textarea,select,[contenteditable]')&&Date.now()-(V._lt||0)>1800}
@@ -2657,7 +2851,7 @@ function closeDetail(){hbHintClear();const d=$('#det'),fin=()=>{V._closing=0;V.v
   const a=pg.animate([{transform:'none'},{transform:f2.from}],{duration:270,easing:'cubic-bezier(.3,.7,.2,1)',fill:'forwards'});let done=false;const go=()=>{if(!done){done=true;fin()}};a.onfinish=go;setTimeout(go,330)}
  else{d.classList.add('out');setTimeout(fin,160)}}
 // 뒤로 가기(갤럭시 뒤로 제스처): 열린 것부터 하나씩 닫고, 닫을 게 없으면 앱 종료
-function backOnce(){if($('#hb-studio-lib')){if(!studioDismiss())studioClose();return true}if($('#sample-reason')){sampleReasonClose();return true}if($('#hb-samples')){sampleClose();return true}if($('#app').classList.contains('hb-sheet-open')){hbCloseReason(V.list[V.cur]);return true}if(hbHintFocus){hbHintClear();return true}if($('.sheet')){document.querySelectorAll('.sheet,.dim:not(.dd)').forEach(x=>x.remove());return true}if(V.pop){V.pop='';V._kept=V.shown;render();return true}if(V.drawer){V.drawer=false;V._kept=V.shown;render();return true}if(V.stat){V.stat=false;V._kept=V.shown;render();return true}
+function backOnce(){if($('#hb-studio-lib')){if(!studioDismiss())studioClose();return true}if($('#hb-samples')){sampleClose();return true}if($('#app').classList.contains('hb-sheet-open')){hbCloseReason(V.list[V.cur]);return true}if(hbHintFocus){hbHintClear();return true}if($('.sheet')){document.querySelectorAll('.sheet,.dim:not(.dd)').forEach(x=>x.remove());return true}if(V.pop){V.pop='';V._kept=V.shown;render();return true}if(V.drawer){V.drawer=false;V._kept=V.shown;render();return true}if(V.stat){V.stat=false;V._kept=V.shown;render();return true}
  if(V.view=='detail'){closeDetail();return true}if(V.selm){V.selm=false;V.sel.clear();V._kept=V.shown;render();return true}return false}
 if(!GAS){try{history.replaceState({eg:0},'');history.pushState({eg:1},'')}catch(e){}addEventListener('popstate',()=>{if(backOnce()){try{history.pushState({eg:1},'')}catch(e){}}else history.back()})}
 // ---------- 누름 처리 ----------
