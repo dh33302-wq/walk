@@ -1,5 +1,5 @@
 // HB Library 앱 껍데기 저장: 저장본으로 바로 열고, 뒤에서 새 버전을 받음(?v= 로 서버 캐시 우회). 적용은 index.html 의 checkUpd
-// HB Library BUILD 41 — 이름·아이콘은 항상 새로 받음(옛 이글 캐시 정리)
+// HB Library BUILD 42 — 이름·아이콘은 항상 새로 받음(옛 이글 캐시 정리)
 const PREV = self.location.pathname.includes('/preview/');
 const C = PREV ? 'hb-preview-v3' : 'hb-shell-v3', BASE = new URL('./', self.location).pathname;
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'hbl-192.png', 'hbl-512.png', 'hbl-maskable-512.png'];
