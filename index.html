@@ -329,14 +329,19 @@ input{user-select:text;-webkit-user-select:text;font:inherit;color:var(--t1)}
 #sample-notice{margin:0 auto;width:min(100%,1120px);font-size:11px;color:#f5d777}
 #sample-rows{overflow:auto;min-height:0}#sample-rows p{color:var(--t2);font-size:14px}
 #hb-samples .sample-card{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;min-height:65px;margin:0 0 7px;padding:9px 10px;gap:8px;background:#1e1e1e}
+.sample-group h2{font-size:16px;margin:10px 0 6px}.sample-group[data-sample-group=new] h2{color:#f7d771}
+#hb-samples .sample-card[data-sample-state=ready]{border-color:#b68e38;background:#2b2315}.sample-card>span:first-child{min-width:0}
+.sample-group+.sample-group{margin-top:16px}
 .sample-card strong,.sample-card small{display:block}.sample-card strong{font-size:14px;overflow-wrap:anywhere}.sample-card small{margin-top:4px;color:#bdb8ad}
-.sample-status{flex:none;color:var(--ac);font-size:11px}.sample-status[data-state=answered]{color:var(--ok)}
+.sample-status{flex:0 0 auto;max-width:40%;text-align:right;color:var(--ac);font-size:11px;overflow-wrap:anywhere}.sample-status[data-state=answered]{color:var(--ok)}
 .sample-summary{position:relative;flex:none}.sample-summary h2{margin:0 0 4px;line-height:1.25;font-size:clamp(16px,3.2vw,23px)}
 .sample-summary details{font-size:11px;color:#d2cbb9}.sample-summary details[open]{max-height:70px;overflow:auto}.sample-summary p,.sample-summary ul{margin:4px 0}
 .sample-stage{align-self:center;width:min(100%,1120px);display:grid;grid-auto-rows:minmax(0,1fr);position:relative;flex:1;min-height:0;gap:5px;background:#151515;border-radius:14px;overflow:hidden}
 .sample-stage figure{position:relative;min-height:0;margin:0;overflow:hidden;background:#141414;border:1px solid #ffffff17;border-radius:12px}
 .sample-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .sample-stage figcaption{position:absolute;z-index:1;top:5px;left:6px;padding:3px 6px;border-radius:7px;background:#101010e8;color:#ebe2cd;font-size:11px;line-height:1.2;pointer-events:none}
+#hb-samples .sample-stage [data-sample-toggle]{position:absolute;inset:0;background:none;border:0;width:100%;padding:0;border-radius:12px;z-index:2}
+#hb-samples .sample-stage [data-sample-toggle]:focus-visible{outline:2px solid #f7d771;outline-offset:-3px}
 .sample-stage[data-mode=single] figure:not(.selected),.sample-stage[data-mode=overlay] figure:not(.selected){display:none}
 .sample-stage[data-mode=overlay] figure{grid-area:1/1}.sample-stage[data-mode=overlay] .over{background:transparent;z-index:1;pointer-events:none}
 .sample-stage[data-mode=overlay] .over video{opacity:.5}.sample-stage[data-mode=overlay] .over figcaption{left:auto;right:6px}
@@ -344,6 +349,12 @@ input{user-select:text;-webkit-user-select:text;font:inherit;color:var(--t1)}
 #sample-loading[hidden]{display:none}#sample-loading button{height:44px}
 .sample-controls{flex:none;display:grid;gap:3px}.sample-modes,.sample-transport,.sample-timeline{display:flex;align-items:center;gap:5px}
 .sample-modes button,.sample-transport button{min-height:34px;padding:3px 8px}.sample-modes button{flex:1}.sample-transport button{flex:1}
+.sample-controls :is(.sample-transport,.sample-timeline)[hidden]{display:none}
+.sample-transport{max-width:300px;margin-inline:auto;width:100%}.sample-transport [data-sample-step]{touch-action:none}
+.sample-result{min-height:0;max-height:28dvh;overflow:auto;font-size:13px;background:#242118;border-radius:10px;padding:7px 9px}
+.sample-result summary{cursor:pointer;color:#f4d67c}.sample-result p{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.sample-related{margin-top:4px}.sample-related button{display:block;width:100%;min-height:37px;text-align:left;padding:3px 6px;margin-top:4px}
+body:has(#hb-samples) #hb-action-confirm{display:none}
 #hb-samples button[aria-pressed=true]{background:var(--ac);color:#111;border-color:var(--ac);font-weight:700}
 .sample-timeline{min-height:30px;position:relative}.sample-timeline input{width:100%;min-width:0;margin:8px 0 0;accent-color:var(--ac)}
 .sample-timeline output{flex:none;min-width:51px;text-align:right;font-size:11px;color:#d9d3c7;font-variant-numeric:tabular-nums}
@@ -379,11 +390,20 @@ input{user-select:text;-webkit-user-select:text;font:inherit;color:var(--t1)}
 .hb-reason-entry{min-height:0;overflow:auto;overscroll-behavior:contain;position:relative;padding:2px 0 4px}
 .hb-reason-chips{gap:6px}.hb-reason-chips label,.hb-recent-notes button{display:flex;align-items:center;min-height:44px;border-radius:25px;background:#353535;border-color:#ffffff16;color:#fff;padding:4px 12px}
 .hb-reason-chips label:focus-within{outline:2px solid #e1c36a;outline-offset:1px}
+.hb-reason-search{display:flex;gap:6px;align-items:flex-start;margin:4px 0 7px}
+.hb-reason-search label{display:block;flex:1;min-width:0;color:var(--t2);font-size:12px}
+.hb-reason-search input{display:block;width:100%;min-height:44px;margin-top:2px;border:1px solid #666;border-radius:12px;padding:5px 9px;background:#303030;color:#fff;font-size:16px}
+.hb-reason-search button{align-self:flex-end;min-height:44px}
+.hb-reason-picked{margin-top:7px}.hb-reason-picked button[aria-pressed=true],.hb-reason-results button[aria-pressed=true]{background:var(--ac);color:#111}
+.hb-reason-results,.hb-reason-picked{display:flex;flex-wrap:wrap;gap:5px}.hb-reason-results:empty,.hb-reason-picked:empty{display:none}
+.hb-reason-results button,.hb-reason-picked button{min-height:44px;padding:5px 10px;border-radius:22px;overflow-wrap:anywhere}
+.hb-reason-caption{display:block;margin:5px 0;color:var(--t2);font-size:12px}
 .hb-recent-notes{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.hb-recent-notes button{font:inherit;max-width:100%;overflow-wrap:anywhere;text-align:left}
 .hb-note-tools{display:flex;flex-wrap:wrap;gap:6px}.hb-note-tools button{min-height:44px;padding:4px 10px;color:#fff;background:#393939;border:0;border-radius:22px;font:inherit}
 #hb-note-fields label{display:block;margin:6px 0;color:#d8d8d8;font-size:12px}
 #hb-note-fields :is(input,textarea){display:block;width:100%;padding:7px 8px;background:#303030;color:#fff;border:1px solid #666;border-radius:8px;font:inherit;font-size:16px}
 #hb-note-preview{margin:5px 0;color:#f0d57f;font-size:12px;overflow-wrap:anywhere}
+#hb-note-preview:has(+ #hb-note-fields:not([hidden])){display:none}
 .hb-reason-actions{flex:none;display:flex;justify-content:flex-end;align-items:center;gap:6px}.hb-reason-actions .hb-submit{width:auto;min-width:132px;min-height:46px;border-radius:24px;margin:0}
 .hb-reason-actions p{order:-1;margin-right:auto}
 
@@ -396,6 +416,8 @@ input{user-select:text;-webkit-user-select:text;font:inherit;color:var(--t1)}
 .hb-hint-chips button{flex:none;min-height:34px;padding:4px 8px;border-radius:14px;font-size:12px;white-space:nowrap}
 .hb-hint-chips button.is-suspect{background:#382517;border-color:#9f613b;color:#ffbe88}
 .hb-hint-chips button.is-unsure{background:#303030;border-color:#686868;color:#ececec}
+.hb-hint-chips button[data-hb-hint-state=problem]{background:#382517;border-color:#d58b57;color:#ffd2aa}
+.hb-hint-chips button[data-hb-hint-state=no_problem]{border-color:#546956;color:#d3e5d6}
 .hb-hint-chips button[aria-pressed=true]{outline:2px solid #efc075;outline-offset:-2px}
 .hb-hint-marks{position:absolute;left:0;right:0;bottom:5px;height:6px;pointer-events:none}
 .hb-hint-marks i{position:absolute;min-width:2px;height:4px;border-radius:3px;background:#a9a9a9;box-shadow:0 0 0 1px #171717}
@@ -665,15 +687,15 @@ function hbRememberNote(value){
  if(note&&note.length<=160)LS.set('hb_review_notes',[note,...hbRecentNotes().filter(old=>old!==note)].slice(0,5));
 }
 
-function hbReasonNotes(result){
+function hbReasonNotes(result,memo=''){
  const notes=hbRecentNotes();
- const quick=(notes.length||result!=='통과')?`<div class="hb-recent-notes" aria-label="최근 메모·자주 쓰는 문구">${
-  [...new Set([...notes,...(result==='통과'?[]:hbPhrases)])].slice(0,6).map(note=>
+ const quick=result==='통과'&&notes.length?`<div class="hb-recent-notes" aria-label="최근 메모">${
+  notes.slice(0,3).map(note=>
    `<button type="button" data-hb-note="${esc(note)}">${esc(note)}</button>`).join('')}</div>`:'';
  return `<div class="hb-note-tools"><button type="button" data-hb-edit-note aria-expanded="false" aria-controls="hb-note-fields">직접 입력</button>${hbKeyboardButton('hb-verdict-memo')}</div>${quick}
-  <p id="hb-note-preview" aria-live="polite" hidden></p>
+  <p id="hb-note-preview" aria-live="polite" ${memo?'':'hidden'}>${esc(memo)}</p>
   <div id="hb-note-fields" data-hb-memo-fields tabindex="-1" aria-label="이유와 메모 입력" hidden>${result==='통과'?'':'<label>기타 이유<input name="reason" data-hb-keyboard-input inputmode="text" enterkeyhint="done" lang="ko" maxlength="500"></label>'}
-  <label>메모<textarea id="hb-verdict-memo" name="memo" ${hbMemoAttrs} maxlength="4000" rows="2"></textarea></label></div>`;
+  <label>메모<textarea id="hb-verdict-memo" name="memo" ${hbMemoAttrs} maxlength="4000" rows="2">${esc(memo)}</textarea></label></div>`;
 }
 
 function hbWriteNote(text){
@@ -684,12 +706,21 @@ function hbWriteNote(text){
 
 function hbReasonTool(button){
  if(button.hasAttribute('data-hb-note'))return hbWriteNote(button.dataset.hbNote);
+ if(button.hasAttribute('data-hb-pick-reason')){
+  const form=button.closest('form'),code=button.dataset.hbPickReason,chosen=form.hbReasons;
+  if(chosen.has(code))chosen.delete(code);else chosen.add(code);
+  hbDrawReviewReasons(form);
+  const next=[...form.querySelectorAll('[data-hb-pick-reason]')].find(row=>row.dataset.hbPickReason===code);
+  (next||form.querySelector('[data-hb-keyboard=hb-reason-search]'))?.focus({preventScroll:true});
+  return;
+ }
  const fields=$('#hb-note-fields');fields.hidden=!fields.hidden;
  button.setAttribute('aria-expanded',!fields.hidden);
  if(!fields.hidden)fields.focus({preventScroll:true});
 }
 
 function hbReasonKey(event,panel,it){
+ if(event.isComposing||event.keyCode===229)return;
  if(event.key==='Escape'){event.preventDefault();hbCloseReason(it);return}
  if(event.key!=='Tab')return;
  const ordered=[...panel.querySelectorAll('button,input,textarea')].filter(el=>!el.disabled&&el.getClientRects().length);
@@ -699,6 +730,23 @@ function hbReasonKey(event,panel,it){
 }
 
 let hbHintFocus=null,hbHintUrl=null;
+
+const hbHintVoteKey=action=>JSON.stringify([action.item,action.view,action.sha256,action.hint_id]);
+
+function hbSavedHintTime(status,action){
+ const record=status?.hint_votes?.[action.item];
+ return record&&record.view===action.view&&record.sha256===action.sha256?record.decided_at_ms?.[action.hint_id]||0:0;
+}
+
+function hbPruneHintAnswers(status){
+ const receiptIds=new Set((status.applied||[]).filter(row=>row.ok).map(row=>row.id)),accepted=new Map();
+ for(const action of PEND){
+  if(action.type==='hb_hint_answer'&&receiptIds.has(action.id)){
+   const key=hbHintVoteKey(action);accepted.set(key,Math.max(accepted.get(key)||0,action.t));
+  }
+ }
+ PEND=PEND.filter(action=>action.type!=='hb_hint_answer'||action.t>Math.max(accepted.get(hbHintVoteKey(action))||0,hbSavedHintTime(status,action)));
+}
 
 function hbHintBundle(it){
  const bundle=it?.hb?.review_hints;if(!bundle||!Array.isArray(bundle.hints))return null;
@@ -711,7 +759,7 @@ function hbHintVotes(it,bundle=hbHintBundle(it)){
  const record=D.status?.hint_votes?.[it.id];
  const votes=record?.sha256===bundle.sha256&&record.view===bundle.view?{...record.votes}:{};
  for(const action of PEND)if(action.type==='hb_hint_answer'&&action.item===it.id&&action.sha256===bundle.sha256&&action.view===bundle.view){
-  votes[action.hint_id]=action.verdict;
+  if(action.t>hbSavedHintTime(D.status,action))votes[action.hint_id]=action.verdict;
  }
  return votes;
 }
@@ -720,8 +768,8 @@ function hbHintStrip(it){
  const bundle=hbHintBundle(it),votes=hbHintVotes(it,bundle);
  return `<div class="hb-hint-strip"><strong>AI가 본 곳</strong>${bundle?.hints.length?
   `<div class="hb-hint-chips" aria-label="AI 의심 구간">${bundle.hints.map(hint=>{
-   const label=votes[hint.id]==='problem'?' ✓':votes[hint.id]==='no_problem'?' 확인':'';
-   return `<button type="button" data-hb-hint="${esc(hint.id)}" class="is-${hint.status}" aria-pressed="${hbHintFocus?.item===it.id&&hbHintFocus?.id===hint.id}">${hint.status==='unsure'?'<span aria-hidden="true">?</span> ':''}${esc(hint.label+label)}</button>`;
+   const state=votes[hint.id]||'',label=state==='problem'?' · 문제 확인':state==='no_problem'?' · 이상 없음':'';
+   return `<button type="button" data-hb-hint="${esc(hint.id)}" data-hb-hint-state="${esc(state)}" class="is-${hint.status}" aria-pressed="${hbHintFocus?.item===it.id&&hbHintFocus?.id===hint.id}">${hint.status==='unsure'&&!state?'<span aria-hidden="true">?</span> ':''}${esc(hint.label+label)}</button>`;
   }).join('')}</div>`:`<span title="${bundle?'현재 검사 결과':'이 재생판에서 볼 수 있는 의심 항목 없음'}">AI 의심 없음</span>`}</div>`;
 }
 
@@ -799,9 +847,20 @@ function hbHintPick(it,hint,bundle){
  if(data.strip)hbHintShowStrip(data.strip,panel,focus);
 }
 
-function hbHintReasons(it){
+function hbConfirmedHintLabels(it){
  const bundle=hbHintBundle(it),votes=hbHintVotes(it,bundle);
- return bundle?.hints.filter(hint=>votes[hint.id]==='problem').map(hint=>hint.reason).join(' · ').slice(0,500)||'';
+ const labels=(bundle?.hints||[]).filter(hint=>votes[hint.id]==='problem').map(hint=>hint.label.trim().replace(/\s+확인$/u,''));
+ return [...new Set(labels.filter(Boolean))];
+}
+
+function hbFocusHintChip(id){
+ const chips=$('#hb-review .hb-hint-chips');
+ const chip=chips&&[...chips.children].find(button=>button.dataset.hbHint===id);
+ if(!chip)return;
+ const bounds=chips.getBoundingClientRect(),button=chip.getBoundingClientRect();
+ if(button.right>bounds.right)chips.scrollLeft+=button.right-bounds.right;
+ else if(button.left<bounds.left)chips.scrollLeft+=button.left-bounds.left;
+ chip.focus({preventScroll:true});
 }
 
 function hbHintAnswer(it,hint,bundle,verdict){
@@ -809,14 +868,23 @@ function hbHintAnswer(it,hint,bundle,verdict){
  const earlier=hbHintVotes(it,bundle)[hint.id];
  if(earlier!==verdict){
   const action={type:'hb_hint_answer',...hbSelection(it,bundle.view),hint_id:hint.id,kind:hint.kind,verdict};
+  const key=hbHintVoteKey(action);
+  PEND=PEND.filter(row=>{
+   if(row.type!=='hb_hint_answer'||row.sent||hbPosting.has(row.id)||hbHintVoteKey(row)!==key)return true;
+   row.canceled=true;return false;
+  });
   enqueue(action);setTimeout(flush,hbUndoMillis+20);
  }
+ const votes=hbHintVotes(it,bundle),index=bundle.hints.indexOf(hint);
+ const next=[...bundle.hints.slice(index+1),...bundle.hints.slice(0,index)].find(row=>!votes[row.id]);
+ if(next){hbHintPick(it,next,bundle);hbFocusHintChip(next.id);return}
  hbHintClear();hbHintRefresh(it);
- if(verdict==='problem')return hbOpenReason('수정',$('[data-hb-decision="수정"]'));
- if(bundle.hints.every(row=>hbHintVotes(it,bundle)[row.id]==='no_problem')){
+ if(bundle.hints.some(row=>votes[row.id]==='problem'))return hbOpenReason('수정',$('[data-hb-decision="수정"]'));
+ if(bundle.hints.every(row=>votes[row.id]==='no_problem')){
   const saved=D.status?.reviews?.[it.id],cleared=PEND.some(a=>a.type==='hb_verdict'&&a.item===it.id&&a.view===bundle.view&&a.sha256===bundle.sha256&&a.result==='통과');
   if(!cleared&&!(saved?.result==='통과'&&saved.view===bundle.view&&hbCurrentVerdict(it,saved))&&hbQueueVerdict(it,'통과','','',bundle.hints.map(row=>row.id)))return;
  }
+ hbFocusHintChip(hint.id);
  hbTaskMessage('의심 항목 답을 PC 반영 대기열에 넣었습니다.');
 }
 
@@ -839,7 +907,19 @@ const hbReviewReasons=[
  ['모션·포즈','발 미끄러짐·접지'],['무기','무기 위치·소켓'],['무기','손 잡기'],['구도·카메라','카메라·잘림'],
  ['외형','높이'],['태그','동작 이름·분류 틀림'],['모션·포즈','연결·콤보 끊김'],
  ['무기','무기 틀어짐'],['무기','무기가 몸 뚫음'],['무기','무기 파지 이상'],
- ['모션·포즈','발이 떠 있음'],['모션·포즈','무게감 없음'],['모션·포즈','충격 표현 없음']
+ ['모션·포즈','발이 떠 있음'],['모션·포즈','무게감 없음'],['모션·포즈','충격 표현 없음'],
+ ['무기','무기 바닥 관통'],['외형','재질·색'],['모션·포즈','발 바닥 관통']
+];
+
+const hbReasonSynonyms=[
+ ['발','발이','발목','발바닥','접지','foot'],['미끄','미끌','발밀림','skate'],
+ ['뜨','뜸','떠','떠요','공중','부양'],['칼','검','칼날','대검','무기','weapon'],
+ ['손','손잡이','잡기','파지','쥐기','그립','grip'],['뚫','뚫음','관통','겹침','penetration'],
+ ['바닥','지면','땅','ground'],['소켓','고정','부착','위치','socket'],
+ ['틀어짐','회전','기울기','방향','뒤집힘'],['카메라','구도','화각','시점','camera'],
+ ['잘림','잘려','화면밖','프레임밖'],['재질','텍스처','색','색감','단색','texture'],
+ ['콤보','연결','끊김','이음매','조합','combo'],['무게','무게감','중량'],['충격','임팩트','타격감','impact'],
+ ['태그','이름','분류','라벨']
 ];
 
 const hbReviewReadyList=()=>D.hbReviewItems||[];
@@ -888,23 +968,84 @@ function hbTaskMessage(text){
  const out=$('#hb-task-message');if(out){out.textContent=text;out.hidden=!text}
 }
 
-function hbReviewOptions(){
- const seen=new Map(hbReviewReasons.map(([c,s])=>[c+': '+s,s]));
- for(const {c,s} of D.status?.vreasons?.top||[])if(c&&s)seen.set(c+': '+s,s);
- return [...seen.entries()].slice(0,18);
+function hbReviewOptions(confirmed){
+ const rows=new Map(),recent=LS.get('hb_reason_recent',[]),frequency=new Map();
+ for(const code of recent)frequency.set(code,(frequency.get(code)||0)+1);
+ const add=(category,label,priority=0,isConfirmed=false)=>{
+  if(typeof category!=='string'||typeof label!=='string'||!label.trim()||label.length>64)return;
+  const code=category+': '+label,prior=rows.get(code);
+  rows.set(code,{code,category,label,priority:Math.max(prior?.priority||0,Math.min(priority,99)),confirmed:isConfirmed||!!prior?.confirmed});
+ };
+ for(const [category,label] of hbReviewReasons)add(category,label);
+ for(const {c,s,n} of D.status?.vreasons?.top||[]){
+  if(c==='기타'&&/^확인된 문제:|(?:기준|중앙값|측정)\s*-?\d|\d\s*(?:cm|mm|m\b|f\b|프레임|초|%|°)/u.test(s))continue;
+  add(c,s,Math.max(0,Number(n)||0));
+ }
+ for(const label of confirmed){
+  const existing=[...rows.values()].find(row=>row.label===label);
+  add(existing?.category||'AI 확인',label,existing?.priority||0,true);
+ }
+ return [...rows.values()].map(row=>({...row,priority:row.priority+(frequency.get(row.code)||0)*100}));
+}
+
+function hbReasonWords(value){return value.normalize('NFKC').toLowerCase().match(/[\p{L}\p{N}]+/gu)||[]}
+
+function hbReasonScore(row,tokens){
+ const label=hbReasonWords(row.label),category=hbReasonWords(row.category);
+ let score=0;
+ for(const token of tokens){
+  if(label.includes(token)){score+=8;continue}
+  if(label.some(word=>word.startsWith(token))){score+=6;continue}
+  if(label.some(word=>word.includes(token))){score+=4;continue}
+  if(category.some(word=>word.includes(token))){score+=3;continue}
+  const groups=hbReasonSynonyms.filter(group=>group.some(word=>word===token||word.length>=2&&token.startsWith(word)));
+  if(groups.some(group=>group.some(word=>label.some(value=>value.includes(word)))))score+=2;
+  else if(groups.some(group=>group.some(word=>category.includes(word))))score++;
+  else return 0;
+ }
+ return score;
+}
+
+function hbDrawReviewReasons(form){
+ const field=form.querySelector('#hb-reason-search');if(!field)return;
+ const options=form.hbReasonOptions,chosen=form.hbReasons,tokens=[...new Set(hbReasonWords(field.value))];
+ const recent=options.filter(row=>!row.confirmed).sort((a,b)=>b.priority-a.priority);
+ const suggestions=tokens.length?options.map(row=>({row,score:hbReasonScore(row,tokens)})).filter(entry=>entry.score>0)
+  .sort((a,b)=>b.score-a.score||Number(b.row.confirmed)-Number(a.row.confirmed)||b.row.priority-a.row.priority).slice(0,5).map(entry=>entry.row):
+  [...options.filter(row=>row.confirmed).slice(0,2),...recent].slice(0,3);
+ const chip=(row,selected,remove=false)=>`<button type="button" data-hb-pick-reason="${esc(row.code)}" aria-pressed="${selected}" ${remove?`aria-label="${esc(row.label)} 선택 해제"`:''}>${esc(row.label)}${remove?' ×':''}</button>`;
+ form.querySelector('#hb-reason-caption').textContent=tokens.length?(suggestions.length?'검색 결과':'맞는 이유가 없습니다. 다른 말로 찾아보거나 직접 입력하세요.'):'추천 이유';
+ form.querySelector('.hb-reason-results').innerHTML=suggestions.map(row=>chip(row,chosen.has(row.code))).join('');
+ form.querySelector('.hb-reason-picked').innerHTML=options.filter(row=>chosen.has(row.code)).map(row=>chip(row,true,true)).join('');
+}
+
+function hbReasonSearch(){
+ return `<div class="hb-reason-search hb-note-tools"><label>이유 검색<input type="search" id="hb-reason-search" form="" data-hb-keyboard-input inputmode="text" enterkeyhint="search" lang="ko" maxlength="120" autocomplete="off" placeholder="예: 발, 칼, 카메라"></label>${hbKeyboardButton('hb-reason-search',true)}</div>
+ <span id="hb-reason-caption" class="hb-reason-caption" role="status"></span><div class="hb-reason-results" aria-label="이유 추천과 검색 결과"></div><div class="hb-reason-picked" aria-label="내가 고른 이유"></div>`;
 }
 
 function hbOpenReason(result,opener){
  const wrap=$('#hb-reason-panel');
  if(!wrap)return;
- const choices=result==='통과'?[]:hbReviewOptions();
+ const labels=result==='수정'?hbConfirmedHintLabels(V.list[V.cur]):[];
+ const memo=labels.length?'확인된 문제: '+labels.join(' · '):'';
+ hbHintClear();
  wrap.innerHTML=`<form id="hb-verdict" data-result="${result}"><span class="hb-reason-grip" aria-hidden="true"></span>
  <div class="hb-reason-head"><strong id="hb-reason-title">${result==='통과'?'통과 메모':result+' 이유'}</strong><button type="button" data-hb-reason-close aria-label="이유 닫기">✕</button></div>
  <div class="hb-reason-entry">
- ${choices.length?`<div class="hb-reason-chips">${choices.map(([code,label])=>`<label><input type="checkbox" name="reasons" value="${esc(code)}"><span>${esc(label)}</span></label>`).join('')}</div>`:''}
- ${hbReasonNotes(result)}</div>
+ ${result==='통과'?'':hbReasonSearch()}
+ ${hbReasonNotes(result,memo)}</div>
  <div class="hb-reason-actions"><button type="submit" class="hb-submit">${result} 보내기</button><p role="status" id="hb-form-msg" hidden></p></div></form>`;
- if(result==='수정'){const suggested=hbHintReasons(V.list[V.cur]);if(suggested)hbWriteNote(suggested)}
+ const form=wrap.querySelector('form');form.hbReasons=new Set();
+ form.querySelector('#hb-verdict-memo').addEventListener('input',event=>{
+  const preview=form.querySelector('#hb-note-preview');preview.textContent=event.target.value;preview.hidden=!event.target.value;
+ });
+ if(result!=='통과'){
+  form.hbReasonOptions=hbReviewOptions(labels);hbDrawReviewReasons(form);
+  const search=form.querySelector('#hb-reason-search');
+  search.addEventListener('input',()=>hbDrawReviewReasons(form));
+  search.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.isComposing&&event.keyCode!==229)event.preventDefault()});
+ }
  wrap.hidden=false;$('.hb-reason-shade').hidden=false;$('#app').classList.add('hb-sheet-open');
  document.querySelectorAll('[data-hb-decision],[data-hb-memo]').forEach(button=>button.disabled=true);
  wrap.opener=opener;wrap.querySelector('[data-hb-reason-close]').focus({preventScroll:true});
@@ -959,13 +1100,13 @@ function hbUndoVerdict(){
 }
 
 document.addEventListener('click',e=>{
- const el=e.target.closest('[data-hb-decision],[data-hb-memo],[data-hb-undo],[data-hb-reason-close],[data-hb-note],[data-hb-edit-note]');
+ const el=e.target.closest('[data-hb-decision],[data-hb-memo],[data-hb-undo],[data-hb-reason-close],[data-hb-note],[data-hb-edit-note],[data-hb-pick-reason]');
  if(!el||el.disabled)return;
  const it=V.list[V.cur];
  if(!it?.hb||V.view!=='detail')return;
  if(el.hasAttribute('data-hb-undo'))return hbUndoVerdict();
  if(el.hasAttribute('data-hb-reason-close'))return hbCloseReason(it);
- if(el.matches('[data-hb-note],[data-hb-edit-note]'))return hbReasonTool(el);
+ if(el.matches('[data-hb-note],[data-hb-edit-note],[data-hb-pick-reason]'))return hbReasonTool(el);
  if(el.hasAttribute('data-hb-memo'))return hbOpenReason('통과',el);
  const result=el.dataset.hbDecision;
  if(result==='통과')hbQueueVerdict(it,result);
@@ -1086,14 +1227,15 @@ function sampleReasonKey(event){
 
 let sampleSession=null,sampleUndo=null,sampleNotice='';
 const sampleRows=()=>Object.values(D.status?.samples||{}).sort((a,b)=>(Date.parse(a.deadline)||Infinity)-(Date.parse(b.deadline)||Infinity));
-const samplePending=row=>PEND.some(a=>a.type==='hb_sample_answer'&&a.sample===row.id&&a.revision===row.revision);
+const samplePending=row=>PEND.find(a=>a.type==='hb_sample_answer'&&a.sample===row.id&&a.revision===row.revision);
 const sampleWaiting=()=>sampleRows().filter(row=>row.state==='ready'&&!samplePending(row));
+const sampleChoice=(row,id)=>row.choices?.find(choice=>choice.id===id)?.label||'판정 기록';
 const sampleBadgeTitle=()=>`표본검사 ${sampleWaiting().length}건`;
 function sampleBadge(){return `<button type="button" class="hb-sample-entry" data-a="samples">${sampleBadgeTitle()}</button>`}
 
 function sampleText(row){
  if(samplePending(row))return 'PC 반영 대기';
- if(row.state==='answered')return row.choices.find(key=>key.id===row.answer.choice)?.label||'판정 기록 완료';
+ if(row.state==='answered')return '끝남 · 내 판정 '+sampleChoice(row,row.answer?.choice);
  return ({ready:'판정 대기',preparing:'영상 준비 중',invalid:'요청 형식 확인 필요',superseded:'답 기록 있음 · 새 요청 필요'})[row.state]||'확인 필요';
 }
 
@@ -1104,6 +1246,9 @@ function samplePanel(){
  panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label','표본검사');panel.tabIndex=-1;
  panel.addEventListener('click',sampleClick);panel.addEventListener('input',sampleInput);
  panel.addEventListener('keydown',sampleKey);panel.addEventListener('submit',sampleReasonSubmit);
+ panel.addEventListener('pointerdown',sampleHoldStart);
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])panel.addEventListener(type,sampleHoldEnd);
+ panel.addEventListener('contextmenu',event=>{if(event.target.closest('[data-sample-step]'))event.preventDefault()});
  $('#app').inert=true;document.body.append(panel);panel.focus({preventScroll:true});
  return panel;
 }
@@ -1112,6 +1257,7 @@ function sampleDispose(){
  if($('#sample-reason'))sampleReasonClose();
  const state=sampleSession;
  if(!state)return;
+ sampleStopHold(state);
  cancelAnimationFrame(state.animation);
  for(const video of state.videos){video.pause();video.removeAttribute('src');video.load()}
  for(const url of state.urls)URL.revokeObjectURL(url);
@@ -1135,43 +1281,82 @@ function sampleHeader(title,back){
 function sampleList(){
  sampleDispose();const panel=samplePanel();panel.className='sample-list';
  const rows=sampleRows();
- panel.innerHTML=sampleHeader('표본검사',false)+`<div id="sample-rows">${rows.length?rows.map(row=>`<button type="button" class="sample-card" data-sample-id="${esc(row.id)}" ${row.state!=='ready'||samplePending(row)?'disabled':''}>
+ const ready=rows.filter(row=>row.state==='ready'&&!samplePending(row)),waiting=rows.filter(row=>samplePending(row));
+ const past=rows.filter(row=>!samplePending(row)&&['answered','superseded'].includes(row.state))
+  .sort((a,b)=>(b.answer?.received_at||0)-(a.answer?.received_at||0));
+ const preparing=rows.filter(row=>['preparing','invalid'].includes(row.state));
+ const section=(key,label,items)=>items.length?`<section class="sample-group" data-sample-group="${key}"><h2>${label} ${items.length}건</h2>${items.map(sampleCard).join('')}</section>`:'';
+ const html=sampleHeader('표본검사',false)+`<div id="sample-rows">${section('new','새 표본',ready)||'<p>판정할 새 표본이 없습니다.</p>'}
+ ${section('pending','PC 반영 대기',waiting)}${section('preparing','준비 중인 표본',preparing)}${section('past','지난 표본',past)}</div>`;
+ const old=panel.querySelector('#sample-rows');if(old&&panel.sampleListHTML===html)return;
+ const scroll=old?.scrollTop||0,focused=document.activeElement?.dataset.sampleId;
+ panel.sampleListHTML=html;panel.innerHTML=html;$('#sample-rows').scrollTop=scroll;
+ if(focused)[...panel.querySelectorAll('[data-sample-id]')].find(button=>button.dataset.sampleId===focused)?.focus({preventScroll:true});
+}
+
+function sampleCard(row){
+ const enabled=['ready','answered'].includes(row.state)&&row.clips?.length;
+ return `<button type="button" class="sample-card" data-sample-id="${esc(row.id)}" data-sample-state="${samplePending(row)?'pending':esc(row.state)}" ${enabled?'':'disabled'}>
  <span><strong>${esc(row.question)}</strong><small>${esc([row.work_item,row.requested_by].filter(Boolean).join(' · '))}</small></span>
- <span class="sample-status" data-state="${esc(row.state)}">${esc(sampleText(row))}</span></button>`).join(''):'<p>대기 중인 표본이 없습니다.</p>'}</div>`;
+ <span class="sample-status" data-state="${esc(row.state)}">${esc(sampleText(row))}</span></button>`;
+}
+
+function sampleResult(row){
+ const pending=samplePending(row),answer=pending||row.answer;
+ if(!answer)return '<p>판정 기록을 확인할 수 없습니다.</p>';
+ const history=D.status?.review_history?.find(item=>item.kind==='sample'&&item.item===row.id&&item.revision===row.revision&&item.id===answer.request_id);
+ const label=sampleChoice(row,answer.choice),memo=answer.memo??history?.memo??'',reasons=answer.reasons?.join(' · ')??history?.reason??'';
+ const time=answer.decided_at_ms||answer.t||history?.time||(answer.received_at||0)*1000;
+ const reviews=answer.video_reviews||[];
+ return `<details><summary>${pending?'PC 반영 대기':'끝남'} · 내 판정 ${esc(label)}</summary>
+ ${time?`<p>${esc(new Date(time).toLocaleString('ko-KR'))}</p>`:''}
+ ${reasons?`<p>이유 · ${esc(reasons)}</p>`:''}${memo?`<p>메모 · ${esc(memo)}</p>`:''}
+ ${reviews.map((entry,index)=>entry.memo||entry.reasons?.length?`<p><b>${esc(row.clips[index]?.label||'영상 '+(index+1))}</b> · ${esc([...(entry.reasons||[]),entry.memo].filter(Boolean).join(' · '))}</p>`:'').join('')}
+ ${!reasons&&!memo&&!reviews.some(entry=>entry.memo||entry.reasons?.length)?'<p>남긴 메모가 없습니다.</p>':''}</details>`;
+}
+
+function sampleRelated(row){
+ const family=id=>id.replace(/_(?:(?:[a-z][a-z0-9]*_)?[rv]\d+|approval)$/i,'');
+ const related=sampleRows().filter(candidate=>candidate.id!==row.id&&candidate.state==='answered'&&
+  ((row.work_item&&row.work_item===candidate.work_item)||family(row.id)===family(candidate.id)))
+  .sort((a,b)=>(b.answer?.received_at||0)-(a.answer?.received_at||0));
+ return related.length?`<details class="sample-related"><summary>같은 작업의 지난 표본 ${related.length}건</summary>${related.map(candidate=>
+  `<button type="button" data-sample-id="${esc(candidate.id)}">${esc(candidate.question)} · ${esc(sampleChoice(candidate,candidate.answer?.choice))}</button>`).join('')}</details>`:'';
 }
 
 function sampleOpen(row,readOnly=false){
- if(!row||!readOnly&&(row.state!=='ready'||samplePending(row)))return sampleList();
+ if(!row||!['ready','answered'].includes(row.state)||!row.clips?.length)return sampleList();
+ readOnly=readOnly||row.state==='answered'||!!samplePending(row);
  sampleDispose();const panel=samplePanel();panel.className='sample-detail';
  panel.innerHTML=sampleHeader('표본검사',true)+`<div class="sample-summary"><h2>${esc(row.question)}</h2>
  <details><summary>보는 포인트 · ${esc(row.work_item)}</summary><p>${esc(row.requested_by)} · 마감 ${esc(new Date(row.deadline).toLocaleString('ko-KR'))}</p>
- <ul>${row.watch_points.map(point=>`<li>${esc(point)}</li>`).join('')}</ul></details></div>
+ <ul>${row.watch_points.map(point=>`<li>${esc(point)}</li>`).join('')}</ul></details>${sampleRelated(row)}</div>
  <div class="sample-stage" data-mode="together" data-count="${row.clips.length}">
- ${row.clips.map((clip,index)=>`<figure data-sample-video="${index}"><video muted playsinline preload="auto" aria-label="${esc(clip.label)}"></video><figcaption>${'ABC'[index]} · ${esc(clip.label)}</figcaption></figure>`).join('')}
+ ${row.clips.map((clip,index)=>`<figure data-sample-video="${index}"><video muted playsinline preload="auto" aria-label="${esc(clip.label)}"></video><figcaption>${'ABC'[index]} · ${esc(clip.label)} <span data-sample-duration></span></figcaption><button type="button" data-sample-toggle="${index}" aria-label="${esc(clip.label)} 재생·멈춤" disabled></button></figure>`).join('')}
  <div id="sample-loading" aria-live="polite">비공개 영상 불러오는 중…</div></div>
  <div class="sample-controls">
  <div class="sample-modes"><button type="button" data-sample-action="together" aria-pressed="true">나란히</button>
  ${row.clips.map((clip,index)=>`<button type="button" data-sample-clip="${index}" aria-label="${esc(clip.label)} 영상만 보기" aria-pressed="false">${'ABC'[index]}</button>`).join('')}
  <button type="button" data-sample-action="overlay" aria-pressed="false">겹쳐 보기</button></div>
- <div class="sample-timeline"><div id="sample-markers"></div><input id="sample-seek" type="range" min="0" value="0" step="any" aria-label="공통 재생 위치" disabled><output id="sample-timing">0:00.00</output></div>
- <div class="sample-transport"><button type="button" data-sample-action="prev" disabled aria-label="이전 프레임">−1f</button><button type="button" data-sample-action="play" disabled>재생</button>
- <button type="button" data-sample-action="next" disabled aria-label="다음 프레임">+1f</button><button type="button" data-sample-action="slow" aria-pressed="false" disabled>0.5×</button></div></div>
- <footer class="sample-verdict">${readOnly?'':`<div class="hb-memo-group"><details><summary>메모</summary><textarea id="sample-memo" ${hbMemoAttrs} rows="2" maxlength="4000" aria-label="표본 판정 메모"></textarea></details>${hbKeyboardButton('sample-memo')}</div>`}
- <div class="sample-options" style="--choices:${row.choices.length}">${row.choices.map(choice=>`<button type="button" data-sample-choice="${esc(choice.id)}" disabled>${esc(choice.label)}</button>`).join('')}</div></footer>`;
+ <div class="sample-timeline" hidden><div id="sample-markers"></div><input id="sample-seek" type="range" min="0" value="0" step="any" disabled><output id="sample-timing"></output></div>
+ <div class="sample-transport" hidden><button type="button" data-sample-step="-1" aria-label="이전 프레임">−1f</button>
+ <button type="button" data-sample-step="1" aria-label="다음 프레임">+1f</button><button type="button" data-sample-action="slow" aria-pressed="false">0.5×</button></div></div>
+ <footer class="sample-verdict">${readOnly?`<div class="sample-result">${sampleResult(row)}</div>`:
+  `<div class="hb-memo-group"><details><summary>메모</summary><textarea id="sample-memo" ${hbMemoAttrs} rows="2" maxlength="4000" aria-label="표본 판정 메모"></textarea></details>${hbKeyboardButton('sample-memo')}</div>
+ <div class="sample-options" style="--choices:${row.choices.length}">${row.choices.map(choice=>`<button type="button" data-sample-choice="${esc(choice.id)}" disabled>${esc(choice.label)}</button>`).join('')}</div>`}</footer>`;
  const state={row,urls:[],videos:[...panel.querySelectorAll('video')],animation:0,time:0,length:0,master:0,
-              playing:false,rate:1,mode:'together',selected:0,over:1,ready:false,finished:new Set(),readOnly};
+              playing:false,mode:'together',selected:0,over:1,ready:false,readOnly,rates:{together:1,overlay:1},playVersion:0};
  sampleSession=state;
  Promise.all(row.clips.map((clip,index)=>sampleLoad(state,clip,index))).then(()=>{
   if(sampleSession!==state)return;
   const remaining=state.videos.map((video,index)=>video.duration-row.clips[index].offset);
   if(remaining.some(seconds=>!Number.isFinite(seconds)||seconds<=0))throw new Error('시작점 또는 영상 길이 확인 필요');
-  state.length=Math.max(...remaining);state.master=remaining.indexOf(state.length);state.ready=true;
-  const seek=$('#sample-seek');seek.max=state.length;seek.disabled=false;
-  $('#sample-markers').innerHTML=row.markers.filter(mark=>mark.seconds<=state.length).map(mark=>
-   `<button type="button" data-sample-marker="${mark.seconds}" aria-label="${esc(mark.label)}로 이동" title="${esc(mark.label)}" style="left:${mark.seconds/state.length*100}%"></button>`).join('');
-  $('#sample-loading').hidden=true;panel.querySelectorAll('.sample-transport button').forEach(button=>button.disabled=false);
-  panel.querySelectorAll('[data-sample-choice]').forEach(button=>button.disabled=readOnly||!hbActive());
-  sampleSeek(state,0);
+  state.ready=true;
+  $('#sample-seek').disabled=false;$('#sample-loading').hidden=true;
+  panel.querySelectorAll('[data-sample-choice],[data-sample-toggle]').forEach(button=>button.disabled=button.hasAttribute('data-sample-choice')&&!hbActive());
+  panel.querySelectorAll('[data-sample-duration]').forEach((label,index)=>label.textContent=' · '+sampleTimeText(state.videos[index].duration));
+  sampleMode(state,state.mode,state.mode==='single'?state.selected:state.over);
+  samplePlay(state);
  }).catch(()=>{
   if(sampleSession!==state)return;
   $('#sample-loading').innerHTML='영상 준비 또는 동기화 확인 필요 <button type="button" data-sample-action="retry">다시 불러오기</button>';
@@ -1189,78 +1374,164 @@ async function sampleLoad(state,clip,index){
  });
 }
 
+const sampleIndexes=state=>state.mode==='single'?[state.selected]:state.mode==='overlay'?[0,state.over]:state.videos.map((_,index)=>index);
+const sampleRateKey=state=>state.mode==='single'?state.selected:state.mode;
+const sampleRate=state=>state.rates[sampleRateKey(state)]||1;
+const sampleFps=(state,index)=>state.row.clips[index]?.fps||state.row.fps||30;
+const sampleOffset=(state,index)=>state.mode==='overlay'?(state.row.clips[index].offset||0):0;
+
+function sampleTimeText(time){
+ const ticks=Math.round(time*100),minutes=Math.floor(ticks/6000),seconds=(ticks%6000/100).toFixed(2).padStart(5,'0');
+ return `${minutes}:${seconds}`;
+}
+
 function sampleRenderTime(state){
- const minutes=Math.floor(state.time/60), seconds=(state.time%60).toFixed(2).padStart(5,'0');
- $('#sample-seek').value=state.time;$('#sample-timing').value=`${minutes}:${seconds}`;
+ if(state.mode==='together')return;
+ const time=state.mode==='single'?state.videos[state.selected].currentTime:state.time;
+ const fps=sampleFps(state,state.master),total=Math.max(1,Math.round(state.length*fps));
+ const frame=Math.min(total,1+Math.floor(time*fps+0.001));
+ $('#sample-seek').value=time;$('#sample-timing').value=`${sampleTimeText(time)} / ${sampleTimeText(state.length)} · ${frame}/${total}f`;
 }
 
 function sampleSeek(state,time){
- if(!state?.ready)return;
+ if(!state?.ready||state.mode==='together')return;
  state.time=Math.min(state.length,Math.max(0,time));
- state.finished.clear();
- state.videos.forEach((video,index)=>{
-  const position=Math.min(video.duration,state.row.clips[index].offset+state.time);
-  if(position>=video.duration){video.pause();state.finished.add(index)}
+ for(const index of sampleIndexes(state)){
+  const video=state.videos[index],position=Math.min(video.duration,sampleOffset(state,index)+state.time);
+  if(position>=video.duration&&state.mode==='overlay')video.pause();
   video.currentTime=position;
- });
+ }
  sampleRenderTime(state);
+}
+
+function samplePlaybackControls(state){
+ $('.sample-transport').hidden=!state.ready||state.playing;
+ const mode=state.mode;
+ $('.sample-stage').dataset.playing=state.playing;
+ for(const button of document.querySelectorAll('[data-sample-toggle]')){
+  const label=mode==='together'?'나란히 보기 영상':mode==='overlay'?'겹쳐 보는 영상':state.row.clips[state.selected].label;
+  button.setAttribute('aria-label',`${label} ${state.playing?'멈춤':'재생'}`);
+ }
+ $('[data-sample-action=slow]').setAttribute('aria-pressed',sampleRate(state)===.5);
 }
 
 function samplePause(state){
  if(!state?.ready)return;
- state.playing=false;cancelAnimationFrame(state.animation);
- state.videos.forEach(video=>video.pause());$('[data-sample-action=play]').textContent='재생';
+ state.playing=false;state.playVersion++;cancelAnimationFrame(state.animation);
+ state.videos.forEach(video=>video.pause());samplePlaybackControls(state);
+}
+
+function sampleStartVideos(state){
+ const version=state.playVersion,indexes=sampleIndexes(state);
+ for(const index of indexes){
+  const video=state.videos[index];video.playbackRate=sampleRate(state);
+  if(state.mode==='overlay'&&state.time+sampleOffset(state,index)>=video.duration)continue;
+  if(video.ended&&state.mode!=='overlay')video.currentTime=0;
+  video.play().catch(()=>{
+   if(sampleSession===state&&state.playVersion===version&&indexes.every(key=>state.videos[key].paused))samplePause(state);
+  });
+ }
 }
 
 function sampleClock(state){
  if(sampleSession!==state||!state.playing)return;
- const master=state.videos[state.master];
- state.time=Math.max(0,Math.min(state.length,master.currentTime-state.row.clips[state.master].offset));
- state.videos.forEach((video,index)=>{
-  if(index===state.master)return;
-  const aim=Math.min(video.duration,state.time+state.row.clips[index].offset);
-  if(aim>=video.duration){
-   if(!state.finished.has(index)){state.finished.add(index);video.pause();if(!video.ended)video.currentTime=video.duration}
-   return;
+ if(state.mode==='overlay'){
+  const master=state.videos[state.master];
+  state.time=Math.max(0,Math.min(state.length,master.currentTime-sampleOffset(state,state.master)));
+  if(master.ended){sampleSeek(state,0);sampleStartVideos(state)}
+  else for(const index of sampleIndexes(state)){
+   if(index===state.master)continue;
+   const video=state.videos[index],aim=Math.min(video.duration,state.time+sampleOffset(state,index));
+   if(aim>=video.duration){if(!video.paused)video.pause();if(!video.seeking&&video.currentTime<aim)video.currentTime=aim;continue}
+   if(!video.seeking&&Math.abs(video.currentTime-aim)>2/sampleFps(state,index))video.currentTime=aim;
+   if(video.paused)video.play().catch(()=>{});
   }
-  if(!video.seeking&&Math.abs(video.currentTime-aim)>2/state.row.fps)video.currentTime=aim;
-  if(aim<video.duration&&video.paused)video.play().catch(()=>{});
- });
- sampleRenderTime(state);
- if(master.ended)samplePause(state);else state.animation=requestAnimationFrame(()=>sampleClock(state));
+ }
+ sampleRenderTime(state);state.animation=requestAnimationFrame(()=>sampleClock(state));
 }
 
 function samplePlay(state){
  if(!state?.ready)return;
  if(state.playing){samplePause(state);return}
- if(state.time>=state.length)sampleSeek(state,0);
- state.playing=true;$('[data-sample-action=play]').textContent='일시정지';
- state.videos.forEach((video,index)=>{
-  if(state.time+state.row.clips[index].offset>=video.duration)return;
-  video.play().catch(()=>{if(sampleSession===state&&index===state.master)samplePause(state)});
- });
- state.animation=requestAnimationFrame(()=>sampleClock(state));
+ sampleStopHold(state);
+ if(state.mode==='overlay'&&state.time>=state.length)sampleSeek(state,0);
+ state.playing=true;state.playVersion++;samplePlaybackControls(state);sampleStartVideos(state);
+ if(state.mode!=='together')state.animation=requestAnimationFrame(()=>sampleClock(state));
 }
 
 function sampleMode(state,mode,selected){
+ if(!state)return;
+ const wasPlaying=state.playing;sampleStopHold(state);
+ if(wasPlaying)samplePause(state);
  state.mode=mode;
  if(mode==='overlay'&&Number.isInteger(selected))state.over=selected===0?1:selected;
- if(mode==='single')state.selected=selected;
+ if(mode==='single'&&Number.isInteger(selected))state.selected=selected;
  const stage=$('.sample-stage');stage.dataset.mode=mode;
  stage.querySelectorAll('figure').forEach((el,index)=>{
   el.classList.toggle('selected',mode==='single'?index===state.selected:index===0||index===state.over);
   el.classList.toggle('over',mode==='overlay'&&index===state.over);
  });
  $('.sample-modes').querySelectorAll('button').forEach(button=>{
-  const on=button.dataset.sampleAction===mode||(mode==='single'&&Number(button.dataset.sampleClip)===selected);
+  const on=button.dataset.sampleAction===mode||(mode==='single'&&Number(button.dataset.sampleClip)===state.selected);
   button.setAttribute('aria-pressed',on);
  });
+ if(!state.ready)return;
+ const timeline=$('.sample-timeline');timeline.hidden=mode==='together';
+ state.videos.forEach(video=>video.loop=mode!=='overlay');
+ if(mode!=='together'){
+  const indexes=sampleIndexes(state),duration=index=>state.videos[index].duration-sampleOffset(state,index);
+  state.master=indexes.reduce((best,index)=>duration(index)>duration(best)?index:best);
+  state.length=duration(state.master);const shift=mode==='single'?state.row.clips[state.selected].offset||0:0;
+  const seek=$('#sample-seek');seek.max=state.length;
+  seek.setAttribute('aria-label',mode==='single'?`${'ABC'[state.selected]} 영상 재생 위치`:'겹쳐 보기 재생 위치');
+  $('#sample-markers').innerHTML=state.row.markers.filter(mark=>mark.seconds+shift<=state.length).map(mark=>
+   `<button type="button" data-sample-marker="${mark.seconds+shift}" aria-label="${esc(mark.label)}로 이동" title="${esc(mark.label)}" style="left:${(mark.seconds+shift)/state.length*100}%"></button>`).join('');
+  if(mode==='overlay')sampleSeek(state,0);else sampleRenderTime(state);
+ }
+ samplePlaybackControls(state);if(wasPlaying)samplePlay(state);
+}
+
+function sampleStepTime(time,length,fps,step){
+ const frames=Math.max(1,Math.round(length*fps)),frame=Math.min(frames-1,Math.floor(time*fps+0.001));
+ return ((frame+step+frames)%frames)/fps;
 }
 
 function sampleStep(state,step){
  if(!state?.ready)return;
- samplePause(state);sampleSeek(state,(Math.round(state.time*state.row.fps)+step)/state.row.fps);
+ if(state.playing)samplePause(state);
+ if(state.mode==='together')state.videos.forEach((video,index)=>video.currentTime=sampleStepTime(video.currentTime,video.duration,sampleFps(state,index),step));
+ else{
+  const time=state.mode==='single'?state.videos[state.selected].currentTime:state.time;
+  sampleSeek(state,sampleStepTime(time,state.length,sampleFps(state,state.master),step));
+ }
 }
+
+function sampleStopHold(state){
+ if(!state?.hold)return;
+ clearTimeout(state.hold.timer);state.hold=null;
+}
+
+function sampleHoldStart(event){
+ const button=event.target.closest('[data-sample-step]'),state=sampleSession;
+ if(!button||!state?.ready||state.playing||!event.isPrimary||event.button!==0)return;
+ event.preventDefault();sampleStopHold(state);button.setPointerCapture(event.pointerId);
+ const hold={id:event.pointerId,step:Number(button.dataset.sampleStep),started:performance.now(),repeat:false};state.hold=hold;
+ const advance=()=>{
+  if(sampleSession!==state||state.hold!==hold)return;
+  hold.repeat=true;sampleStep(state,hold.step);
+  hold.timer=setTimeout(advance,performance.now()-hold.started>1100?55:90);
+ };
+ hold.timer=setTimeout(advance,300);
+}
+
+function sampleHoldEnd(event){
+ const state=sampleSession,hold=state?.hold;
+ if(!hold||hold.id!==event.pointerId)return;
+ sampleStopHold(state);
+ if(event.type==='pointerup'&&!hold.repeat)sampleStep(state,hold.step);
+}
+
+document.addEventListener('visibilitychange',()=>{if(document.hidden)sampleStopHold(sampleSession)});
 
 function sampleSubmit(state,choice,reasons=null,reviewMemo=null,videoReviews=null){
  if(!state?.ready||state.readOnly||!hbActive())return;
@@ -1294,17 +1565,18 @@ function sampleClick(event){
   return sampleNeedsReason(state.row,choice)?sampleReasonOpen(state,choice,button):sampleSubmit(state,choice);
  }
  if(button.dataset.sampleMarker!==undefined)return sampleSeek(state,Number(button.dataset.sampleMarker));
- if(button.dataset.sampleClip!==undefined)return sampleMode(state,state.mode==='overlay'?'overlay':'single',Number(button.dataset.sampleClip));
+ if(button.dataset.sampleClip!==undefined)return sampleMode(state,'single',Number(button.dataset.sampleClip));
+ if(button.hasAttribute('data-sample-toggle'))return samplePlay(state);
+ if(button.hasAttribute('data-sample-step')){if(event.detail===0)sampleStep(state,Number(button.dataset.sampleStep));return}
  if(key==='undo')return sampleRestore();
  if(key==='close')return sampleClose();
  if(key==='list')return sampleList();
  if(key==='retry')return sampleOpen(D.status.samples[state.row.id],state.readOnly);
- if(key==='together'||key==='overlay')return sampleMode(state,key);
- if(key==='play')return samplePlay(state);
- if(key==='prev'||key==='next')return sampleStep(state,key==='prev'?-1:1);
+ if(key==='together'||key==='overlay')return sampleMode(state,key,state.mode==='single'?state.selected:undefined);
  if(key==='slow'){
-  state.rate=state.rate===1?.5:1;state.videos.forEach(video=>video.playbackRate=state.rate);
-  button.setAttribute('aria-pressed',state.rate!==1);
+  const rate=sampleRate(state)===1?.5:1;state.rates[sampleRateKey(state)]=rate;
+  for(const index of sampleIndexes(state))state.videos[index].playbackRate=rate;
+  button.setAttribute('aria-pressed',rate!==1);
  }
 }
 
@@ -1341,11 +1613,20 @@ function sampleStored(status,action){
 
 function sampleRefresh(){
  const panel=$('#hb-samples');if(!panel)return;
- const current=sampleSession?.row;
+ const state=sampleSession,current=state?.row;
  if(!current)return sampleList();
  const updated=D.status?.samples?.[current.id];
- if(updated?.revision!==current.revision||(!sampleSession.readOnly&&updated.state!=='ready'))return sampleOpen(sampleWaiting()[0]);
- panel.querySelectorAll('[data-sample-choice]').forEach(button=>button.disabled=sampleSession.readOnly||!sampleSession.ready||!hbActive());
+ if(updated?.revision!==current.revision)return sampleList();
+ if(!state.readOnly&&(updated.state==='answered'||samplePending(updated)))return sampleOpen(updated,true);
+ if(updated.state!=='answered'&&(updated.state!=='ready'||state.readOnly&&!samplePending(updated)))return sampleList();
+ state.row=updated;
+ const result=panel.querySelector('.sample-result');if(result){
+  const html=sampleResult(updated);if(result.lastHTML!==html){
+   const open=result.querySelector('details')?.open;result.innerHTML=html;result.lastHTML=html;
+   if(open&&result.querySelector('details'))result.querySelector('details').open=true;
+  }
+ }
+ panel.querySelectorAll('[data-sample-choice]').forEach(button=>button.disabled=state.readOnly||!state.ready||!hbActive());
  const pending=PEND.filter(a=>a.type==='hb_sample_answer').length,notice=$('#sample-notice');
  $('#sample-pending').textContent=pending?'PC 반영 대기 '+pending+'건':'';
  notice.textContent=sampleNotice;notice.hidden=!sampleNotice;
@@ -2013,16 +2294,20 @@ document.addEventListener('submit',e=>{
  if(!form.matches('#hb-verdict,.hb-approval'))return;
  e.preventDefault();
  if(!hbActive())return;
- const msg=form.querySelector('[role=status]');
+ const msg=form.querySelector(form.id==='hb-verdict'?'#hb-form-msg':'[role=status]');
  if(form.id==='hb-verdict'){
+  if(!e.submitter?.classList.contains('hb-submit'))return;
   const it=V.list[V.cur],data=new FormData(form),result=form.dataset.result;
-  const reasons=data.getAll('reasons'),extra=String(data.get('reason')||'').trim(),memo=String(data.get('memo')||'').trim();
+  const chosen=[...form.hbReasons],reasons=chosen.slice(),extra=String(data.get('reason')||'').trim(),memo=String(data.get('memo')||'').trim();
   if(extra)reasons.push('기타: '+extra);
   if(result!=='통과'&&!reasons.length&&memo)reasons.push('기타: '+memo.slice(0,3996));
   if(result!=='통과'&&!reasons.length){msg.textContent='이유를 하나 이상 선택해 주세요.';msg.hidden=false;return}
   const reason=reasons.join(' / ');
   if(reason.length>4000){msg.textContent='이유는 4,000자까지 기록할 수 있습니다.';msg.hidden=false;return}
-  if(hbQueueVerdict(it,result,reason,memo)&&extra)hbRememberNote(extra);
+  if(hbQueueVerdict(it,result,reason,memo)){
+   if(extra)hbRememberNote(extra);
+   if(chosen.length)LS.set('hb_reason_recent',[...chosen,...LS.get('hb_reason_recent',[])].slice(0,24));
+  }
  }else{
   const selected=new FormData(form).getAll('clips');
   if(selected.length!==3){msg.textContent='서로 다른 클립 3개를 선택해 주세요.';return}
@@ -2068,7 +2353,7 @@ function applyLocal(a,sign){const add=(a.type=='pf_add')==(sign>0);
  if(a.type=='memo'&&D.by[a.item]){const it=D.by[a.item],l=a.frame+'f '+a.text;if(sign>0)it.ann=(it.ann?it.ann+'\n':'')+l;else it.ann=it.ann.split('\n').filter(x=>x!=l).join('\n')}
  }
 // 새 버전 자동 적용: 켤 때·앱으로 돌아올 때·5분마다 확인 → 목록 화면에서 손 뗀 뒤 바로 새로 열림
-const BUILD=48,SHC=location.pathname.includes('/preview/')?'hb-preview-v3':'hb-shell-v3';
+const BUILD=49,SHC=location.pathname.includes('/preview/')?'hb-preview-v3':'hb-shell-v3';
 document.addEventListener('pointerdown',()=>V._lt=Date.now(),{passive:true,capture:true});
 function updReady(){return V._upd&&!document.hidden&&V.view=='grid'&&!V.selm&&!V.drawer&&!V.pop&&!$('.sheet')
  &&!hbMemoEditorOpen()&&!$('#stat input:checked')&&!document.activeElement?.matches('input,textarea,select,[contenteditable]')&&Date.now()-(V._lt||0)>1800}
@@ -2450,7 +2735,7 @@ function combineStatus(pc,relay){
 async function liveStatus(st){try{if(!DRV||!B.ids.root)return st;if(B.liveRoot!==B.ids.root||B.liveId===undefined||(!B.liveId&&Date.now()-(B.liveT||0)>120e3)){B.liveRoot=B.ids.root;B.liveT=Date.now();const f=await B.list(B.ids.root,"name='status_live.json'");B.liveId=f.length===1?f[0].id:''}
  if(B.liveId)return combineStatus(st,await B.get(B.liveId,'json'))}catch(e){B.liveId=undefined}return st}
 async function refresh(first){try{const st=await liveStatus(await B.get(B.ids.status,'json').catch(()=>null));const newer=st&&(!D.status||st.time!=D.status.time);
-  if(st){D.status=st;const dn=doneIds();sampleStatus(st);historyReceipt(st);studioReceipt(st);PEND=PEND.filter(a=>hbValid(a)&&!(dn.has(a.id)&&a.type.startsWith('hb_'))&&!sampleStored(st,a));LS.set('pend',PEND);D.live=true;if(WEB)LS.set('status',st)}
+  if(st){D.status=st;const dn=doneIds();sampleStatus(st);historyReceipt(st);studioReceipt(st);hbPruneHintAnswers(st);PEND=PEND.filter(a=>hbValid(a)&&!(dn.has(a.id)&&a.type.startsWith('hb_'))&&!sampleStored(st,a));LS.set('pend',PEND);D.live=true;if(WEB)LS.set('status',st)}
   D.unresponsive=!st;
   const quiet=V.view=='grid'&&!V.selm&&!V.pop&&!V.stat&&!$('#hb-samples')&&!$('#hb-studio-lib')&&document.activeElement!==$('#q');
   if(first||!D.cfg||(newer&&st.scan_time&&st.scan_time*1>D.time-600&&quiet)){const ix=await B.get(B.ids.index,'json');if(!D.cfg||ix.time!=D.time){if(WEB)CS.put('index',ix);
