@@ -1,6 +1,6 @@
 {
-  "name": "이글 모바일 뷰어",
-  "short_name": "이글",
+  "name": "HB Library",
+  "short_name": "HB Library",
   "id": "./",
   "start_url": "./",
   "scope": "./",

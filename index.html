@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><base target="_top"><title>이글</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><base target="_top"><title>HB Library</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
@@ -279,7 +279,7 @@ function applyLocal(a,sign){const add=(a.type=='pf_add')==(sign>0);
  if(a.type=='memo'&&D.by[a.item]){const it=D.by[a.item],l=a.frame+'f '+a.text;if(sign>0)it.ann=(it.ann?it.ann+'\n':'')+l;else it.ann=it.ann.split('\n').filter(x=>x!=l).join('\n')}
  if(a.type=='extract_order')applyOrderTo(D.status,sign>0?a.order:a.prev)}
 // 새 버전 자동 적용: 켤 때·앱으로 돌아올 때·5분마다 확인 → 목록 화면에서 손 뗀 뒤 바로 새로 열림
-const BUILD=39,SHC=location.pathname.includes('/preview/')?'eg-preview-v1':'eg-shell-v2';document.addEventListener('touchstart',()=>V._lt=Date.now(),{passive:true,capture:true});
+const BUILD=40,SHC=location.pathname.includes('/preview/')?'eg-preview-v1':'eg-shell-v2';document.addEventListener('touchstart',()=>V._lt=Date.now(),{passive:true,capture:true});
 function updReady(){return V._upd&&V.view=='grid'&&!V.selm&&!V.stat&&!V.drawer&&!V.pop&&!$('.sheet')&&document.activeElement.id!='q'&&Date.now()-(V._lt||0)>1200}
 async function checkUpd(){if(V._upd||!('caches' in window))return;try{await fetch('./?chk='+Date.now(),{cache:'no-store'}).catch(()=>{});await new Promise(r=>setTimeout(r,2500));
  const r=await (await caches.open(SHC)).match('./');if(!r)return;const m=(await r.text()).match(/const BUILD=(\d+)/);if(m&&+m[1]>BUILD){V._upd=1;const t=setInterval(()=>{if(updReady()){clearInterval(t);location.reload()}},700)}}catch(e){}}
@@ -323,7 +323,7 @@ function pfInfo(){const root=D.folders.find(f=>!f.parent&&f.name.startsWith('�
 const emo=n=>{const m=n.match(/^(\p{Extended_Pictographic}️?)/u);return m?[m[1],n.slice(m[1].length).trim()]:['📁',n]};
 function sideHTML(cls){const row=(f,d)=>{const open=S.open[f.id],k=f.kids.length;return `<div class="it${S.folder==f.id?' on':''}" data-f="${f.id}" style="padding-left:${6+d*14}px"><span class="tw" data-tw="${f.id}">${k?(open?'⌄':'›'):''}</span><span class="nm">${esc(f.name)}</span><span class="c">${f.n||''}</span></div>`+(open?f.kids.map(x=>row(x,d+1)).join(''):'')};
  const need=D.items.filter(it=>it.tags.some(t=>t.includes(NEED))).length;
- return `<div class="side ${cls||''}"><div class="hd"><b>이글 <small style="color:var(--t2);font-size:11px;font-weight:400">v${BUILD}</small></b><span class="ib" data-a="side">‹</span></div>
+ return `<div class="side ${cls||''}"><div class="hd"><b>HB Library <small style="color:var(--t2);font-size:11px;font-weight:400">v${BUILD}</small></b><span class="ib" data-a="side">‹</span></div>
  <div class="it${S.folder=='all'?' on':''}" data-f="all"><span class="tw">🗃️</span><span class="nm">전체</span><span class="c">${D.items.length.toLocaleString()}</span></div>
  <div class="it${S.folder=='recent'?' on':''}" data-f="recent"><span class="tw">🕘</span><span class="nm">최근 본 클립</span><span class="c">${S.recent.length||''}</span></div>
  <div class="it" data-a="stat"><span class="tw">⛏️</span><span class="nm">추출 현황 · 순서</span></div>
@@ -568,7 +568,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a],[data-
  if(a=='conn'){B.connect();return}
  if(a=='tbshow'){S.tbHide=false;save();const tb=$('.tb');if(tb)tb.classList.remove('hide');tick(6);return}
  if(a=='savesearch'){S.saved.push({name:S.tags.concat(S.not.map(t=>'−'+t),S.text?[S.text]:[]).join(' + '),tags:S.tags.slice(),not:S.not.slice(),mode:S.mode,text:S.text});save();return render()}
- if(a=='ext'){const it=targets[0],q=(D.status&&D.status.queue||[]).filter(r=>r['상태']=='요청').length;const s=document.createElement('div');s.innerHTML=`<div class="dim in"></div><div class="sheet in"><h3>모션 추출을 요청할까요?</h3><p>${esc(it.name)} · ${esc(gameOf(it))}<br>무인 작업이 지금 하던 캐릭터를 끝낸 뒤 이 캐릭터를 먼저 처리합니다. 지금 대기 중인 요청 ${q}건.</p><div class="bt"><b data-n>취소</b><b class="go" data-y>요청</b></div></div>`;$('#app').appendChild(s);
+ if(a=='ext'){const it=targets[0],q=(D.status&&D.status.queue||[]).filter(r=>r['상태']=='요청').length;const s=document.createElement('div');s.innerHTML=`<div class="dim in"></div><div class="sheet in"><h3>모션 추출을 요청할까요?</h3><p>${esc(it.name)} · ${esc(gameOf(it))}<br>${D.status&&D.status.agent==='hb-library'?'HB 작업판에 추출 대기 작업을 등록합니다.':`무인 작업이 지금 하던 캐릭터를 끝낸 뒤 이 캐릭터를 먼저 처리합니다. 지금 대기 중인 요청 ${q}건.`}</p><div class="bt"><b data-n>취소</b><b class="go" data-y>요청</b></div></div>`;$('#app').appendChild(s);
    s.onclick=ev=>{if(ev.target.closest('[data-y]'))act({type:'extract',item:it.id},'추출 요청: '+it.name);if(ev.target.closest('[data-y],[data-n],.dim'))s.remove();ev.stopPropagation()};return}
  const v=document.querySelector('#vid video'),it=V.list[V.cur],step=it&&it.fps?1/it.fps:1/30;
  if(a=='rate'){V.rate=V.rate==1?0.5:V.rate==0.5?0.25:1;if(v)v.playbackRate=V.rate;el.textContent=V.rate+'×';return}
@@ -617,8 +617,14 @@ async function pipeLoad(){try{let id='';if(DRV){if(B.pipeId===undefined||(!B.pip
  if(!id)return;const p=await B.get(id,'json');if(p&&p.stages){D.pipe=p;if(WEB)LS.set('pipe',p)}}catch(e){B.pipeId=undefined}}
 function pbar(lbl,done,tot,col,sub){const ok=done!=null&&tot>0,p=ok?Math.max(0,Math.min(100,Math.round(done/tot*100))):0;
  return `<div class="gb"><div class="gbn"><b>${lbl}</b><span>${ok?`${done.toLocaleString()} / ${tot.toLocaleString()} (${p}%)`:'집계 중'}${sub?' · '+sub:''}</span></div><div class="gbt"><u style="width:${p}%;background:${col||'#3e91ff'}"></u></div></div>`}
-function statView(){const st=D.status;const old=$('#stat');const y0=old?old.scrollTop:0;if(old)old.remove();const el=document.createElement('div');el.id='stat';if(!old)el.className='in';let h=`<div class="selh" style="padding:0"><span class="ib" data-a="statx">✕</span><b>⛏️ 실시간 추출 · 순서 관리</b></div>`;
+function statView(){const st=D.status;const old=$('#stat');const y0=old?old.scrollTop:0;if(old)old.remove();const el=document.createElement('div');el.id='stat';if(!old)el.className='in';let h=`<div class="selh" style="padding:0"><span class="ib" data-a="statx">✕</span><b>${st&&st.agent==='hb-library'?'HB Library 현황':'⛏️ 실시간 추출 · 순서 관리'}</b></div>`;
  if(!st)h+='<div class="card">현황 파일이 아직 없습니다.</div>'+`<div class="fbody">${pipeHTML(D.pipe||LS.get('pipe',null))}</div>`;
+ else if(st.agent==='hb-library'){
+  const stale=Date.now()/1000-st.time>300, pending=waitPend().length;
+  const receipts=(st.applied||[]).slice(-5).reverse();
+  h+=`<div class="card"><h4>${stale?'PC 연결 지연':'PC 연결됨'}</h4><div class="row"><b>목록</b><span>${(st.items||0).toLocaleString()}개</span></div><div class="row"><b>요청 대기</b><span>${pending}건</span></div>${(st.problems||[]).map(p=>`<p class="bad">${esc(p)}</p>`).join('')}</div>`;
+  if(receipts.length)h+=`<div class="card"><h4>최근 요청</h4>${receipts.map(r=>`<div class="row"><b>${r.ok?'완료':'확인 필요'}</b><span>${esc(r.msg||'')}</span></div>`).join('')}</div>`;
+ }
  else if(!st.ext){h+=`<div class="card">실시간 추출 데이터를 불러오는 중입니다.</div><div class="fbody">${pipeHTML(D.pipe||LS.get('pipe',null))}</div>`}
  else{const age=Math.max(0,Math.round((Date.now()/1000-st.time)/60)),stale=age>5,ex=st.ext,tg=ex.target||{},vc=ex.verify_counts||{};
   const vvals=Object.values(D.verify||{}),vOk=vvals.filter(v=>v&&v[0]=='맞음').length||vc.ok||0,vNg=vvals.filter(v=>v&&v[0]=='틀림').length||vc.ng||0,vDn=Object.keys(st.vdone||{}).length||vc.done||0;
@@ -653,7 +659,7 @@ async function refresh(first){try{const pl=pipeLoad();const st=await liveStatus(
     if(!D.cfg||quiet){ingest(ix);V._kept=V.shown;render()}else D.next=ix}}
   if(D.next&&quiet){ingest(D.next);D.next=null;V._kept=V.shown;render()}
   renderTop();if(V.stat)statView();if(WEB)setTimeout(()=>B.preload(),1500)}catch(e){if(first)throw e}flush()}
-function setupView(msg){$('#app').innerHTML=`<div id="load" style="display:block"><div id="setup"><img src="icon-192.png" alt=""><h1>이글 연결</h1><p>처음 한 번만 Apps Script 웹 앱 주소를 붙여 넣습니다. 주소는 이 폰에만 저장됩니다.</p><input id="gu" placeholder="https://script.google.com/macros/s/…/exec" inputmode="url" autocomplete="off"><button id="gb">저장하고 시작</button><p class="bad" style="margin-top:10px">${esc(msg||'')}</p></div></div>`;
+function setupView(msg){$('#app').innerHTML=`<div id="load" style="display:block"><div id="setup"><img src="icon-192.png" alt=""><h1>HB Library 연결</h1><p>처음 한 번만 Apps Script 웹 앱 주소를 붙여 넣습니다. 주소는 이 폰에만 저장됩니다.</p><input id="gu" placeholder="https://script.google.com/macros/s/…/exec" inputmode="url" autocomplete="off"><button id="gb">저장하고 시작</button><p class="bad" style="margin-top:10px">${esc(msg||'')}</p></div></div>`;
  $('#gu').value=gasUrl();$('#gb').onclick=()=>{const v=$('#gu').value.trim();if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec/.test(v))return setupView('script.google.com 으로 시작해 /exec 로 끝나는 주소를 넣어 주세요.');try{localStorage.setItem('walk_gas_url',v)}catch(e){}location.reload()}}
 window.onBridge=()=>{renderTop();refresh(!D.cfg).catch(()=>{})};
 addEventListener('message',e=>{const d=e.data;if(!d||d.walkBridge!==1)return;if(!TESTB&&!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin)&&e.origin!=='https://script.google.com')return;B.onMsg(d)});
