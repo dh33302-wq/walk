@@ -431,6 +431,50 @@ input{user-select:text;-webkit-user-select:text;font:inherit;color:var(--t1)}
 #hb-samples:has(#sample-reason) .sample-stage{max-height:max(110px,calc(50dvh - 130px))}
 #hb-samples:has(#sample-reason) .sample-controls{visibility:hidden}
 
+
+.studio-links{display:flex;gap:6px;padding:0 14px 6px}.studio-links button,.studio-combo-link{padding:5px 10px;min-height:32px;border:1px solid #ffffff23;border-radius:10px;background:#24221c;color:#f3dfa2;font:inherit;font-size:12px}
+.studio-links button{flex:1}.studio-combo-link{margin:4px 0}
+#hb-studio-lib{position:fixed;inset:0;z-index:62;display:flex;flex-direction:column;background:#111;color:var(--t1);padding:calc(9px + env(safe-area-inset-top)) 12px calc(8px + env(safe-area-inset-bottom));outline:none}
+.studio-top,.studio-scroll,.studio-notice{width:min(100%,1040px);margin-inline:auto}.studio-top{display:flex;align-items:center;gap:8px;margin-bottom:10px}.studio-top nav{display:flex;flex:1;gap:5px}.studio-top nav button{flex:1}
+#hb-studio-lib button{font:inherit;font-size:13px;min-height:40px;padding:6px 9px;border-radius:12px;border:1px solid #ffffff22;background:#262626;color:#f4f2ea;cursor:pointer}
+#hb-studio-lib button[aria-pressed=true],#hb-studio-lib button[type=submit]{background:var(--ac);color:#111;border-color:var(--ac);font-weight:700}
+#hb-studio-lib button:disabled{opacity:.5;cursor:default}.studio-notice{margin-block:0 7px;color:#f1d680;font-size:12px}.studio-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;flex:1}
+.studio-card-grid,.studio-designs{display:grid;gap:9px}.studio-character,.studio-design,.studio-combo{border:1px solid #ffffff16;border-radius:16px;background:#191919;padding:11px;min-width:0}
+.studio-character header,.studio-design header,.studio-combo header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.studio-character h2,.studio-design h2,.studio-combo h2{font-size:17px;margin:0 0 3px}.studio-character header small,.studio-design header small,.studio-combo header small{color:#b9b4aa;font-size:11px}
+.studio-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.studio-picture{margin:0;min-width:0;color:#ded9ca;font-size:11px}.studio-picture figcaption{margin-top:4px}
+#hb-studio-lib .studio-picture button{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:5/7;padding:0;overflow:hidden;background:#222}.studio-picture img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}
+.studio-photo img:not([src]){visibility:hidden}.studio-chips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.studio-memo{color:#ddd;font-size:12px;margin-top:5px}
+#hb-studio-lib :is(textarea,input,select){display:block;width:100%;min-height:37px;margin:5px 0;padding:6px 8px;box-sizing:border-box;border:1px solid #ffffff32;border-radius:8px;background:#262626;color:#fff;font:inherit;font-size:16px}
+.studio-bottom{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:6px 8px;background:#111;border-top:1px solid #ffffff22;color:#f3df9f;font-size:13px}
+#hb-studio-lib .studio-bottom button:enabled{background:var(--ac);color:#111;font-weight:750}.studio-empty{font-size:13px;color:#c8c4b9;padding:8px 3px}
+.studio-design>p{color:#cac5b9;font-size:12px;margin:8px 0}.studio-combo h3{font-size:13px;margin:8px 0 0}.studio-combo-video{position:relative;aspect-ratio:16/9;background:#202020;border-radius:12px;overflow:hidden;display:grid;place-items:center;color:#d7ceba;font-size:13px}
+.studio-combo-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.studio-combo-video span{z-index:1;pointer-events:none}
+#studio-lightbox,#studio-compose{position:absolute;inset:0;z-index:4;background:#000b;display:grid;place-items:center;padding:12px}
+#studio-lightbox img{width:100%;height:100%;object-fit:contain;min-height:0}#studio-lightbox button{position:absolute;top:12px;right:12px;z-index:1}
+#studio-request{width:min(100%,530px);max-height:90dvh;overflow:auto;background:#242424;padding:14px;border-radius:17px}#studio-request header,#studio-request footer{display:flex;align-items:center;justify-content:space-between;gap:7px}
+#studio-request h2{margin:0;font-size:19px}#studio-request label,#studio-request ul,#studio-request footer p{font-size:12px;color:#ddd}#studio-request footer button{margin-left:auto}
+@media(min-width:720px){.studio-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-designs .studio-photos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.studio-map-filter{display:flex;gap:5px;flex-wrap:wrap}.studio-map-summary{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 2px;font-size:12px}.studio-map-date{margin:0;font-size:11px;color:#ccc}
+.studio-map-summary span,.studio-game-state{display:inline-flex;align-items:center;gap:4px}.studio-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none;background:#8b8b8b}
+.studio-dot.done{background:#73d694}.studio-dot.doing{background:#ecc564}.studio-dot.missing{background:#f56e66}.studio-dot.unsupported{background:repeating-linear-gradient(135deg,#c5c5c5 0 2px,#434343 2px 4px)}
+.studio-goal{margin-top:12px;padding-top:9px;border-top:1px solid #ffffff1d}.studio-goal h3{margin:0;font-size:15px}.studio-goal header p{margin:3px 0 7px;font-size:11px;color:#c4c1b7}
+.studio-map-item{margin:3px 0;background:#202020;border-radius:9px;padding:7px 8px}.studio-map-item summary{cursor:pointer}.studio-map-item summary strong{font-size:13px}
+.studio-map-purpose{display:block;color:#c3beb0;font-size:11px;margin:3px 0}.studio-game-chips{display:flex;flex-wrap:wrap;gap:4px}.studio-game-state{padding:3px 5px;border:1px solid #ffffff19;border-radius:8px;color:#d4d1c7;font-size:10px}
+.studio-map-item dl{margin:8px 0 0;font-size:11px}.studio-map-item dt{font-weight:700;margin:4px 0}.studio-map-item dd{margin:0 0 5px;overflow-wrap:anywhere;color:#cec9b8}.studio-map-item dd span{display:block}
+.studio-lap-materials{display:grid;gap:6px;margin-top:7px}.studio-lap-materials section{border-top:1px solid #ffffff16;padding-top:5px}.studio-lap-materials h4{margin:0 0 4px;font-size:12px;color:#f0d494}
+.studio-lap-materials ul{list-style:none;margin:0;padding:0;font-size:11px}.studio-lap-materials li+li{margin-top:4px}.studio-lap-materials li span{display:block;color:#c9c3b6}.studio-lap-materials p{font-size:11px;margin:3px 0;color:#bbb}
+
+#hb-action-confirm{position:fixed;z-index:72;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);padding:7px 10px;border:1px solid #d4af375c;border-radius:11px;background:#232017;color:#f8e0a0;font-size:12px;text-align:center;pointer-events:none}
+.history-list{margin-bottom:8px}.history-row{width:100%;display:grid;grid-template-columns:62px 1fr auto;align-items:start;text-align:left;gap:7px}
+.history-row .th{width:62px;aspect-ratio:16/9;display:grid;place-items:center;background:#333;color:#ddd;border-radius:6px;font-size:10px}
+.history-row .th.hb-thumb-ready{color:transparent}.history-main,.history-state{display:grid;gap:2px;min-width:0}.history-main small,.history-state small{color:#b8b4a9;font-size:10px}.history-main span{font-size:11px;font-weight:400;overflow-wrap:anywhere}.history-state{text-align:right;white-space:nowrap}
+.history-badge{position:absolute;top:4px;left:4px;z-index:3;padding:2px 5px;border-radius:6px;background:#242424;color:#f5dab0;font-size:10px;white-space:nowrap}.history-badge.is-ok{background:#183829;color:#b6f0c8}.history-badge.is-fix{background:#683b2b;color:#fff}.history-badge.is-hold{background:#514333;color:#fff}
+.history-filter{min-height:32px;padding:3px 7px;border-radius:10px;background:#242424;border:1px solid #ffffff20;color:#efebe1;font:inherit;font-size:11px;white-space:nowrap}.history-filter[aria-pressed=true]{background:var(--ac);color:#111}
+.hb-voice-caption{display:block;flex-basis:100%;margin-top:3px;font-size:11px;color:#f5d782;white-space:normal}
+@media(max-width:400px){.studio-links{padding-inline:10px}.history-filter{white-space:normal;line-height:1.05;padding-inline:4px}}
+
 </style></head><body><div id="app"><div id="load"><img src="hbl-192.png" alt=""></div></div>
 <script>
 'use strict';
@@ -512,7 +556,7 @@ const hbView=it=>V.hbItem===it.id?V.hbView:it.hb.default;
 const hbActive=()=>D.status?.agent==='hb-library';
 const hbTime=seconds=>seconds?new Date(seconds*1000).toLocaleString('ko-KR'):'확인된 기록 없음';
 const hbRows=rows=>Object.entries(rows).map(([key,val])=>`<div class="row"><b>${esc(key)}</b><span>${esc(val??'확인 필요')}</span></div>`).join('');
-const hbTypes=new Set(['pf_add','pf_remove','verify','memo','extract','hb_verdict','hb_approve','hb_sample_answer','hb_hint_answer']);
+const hbTypes=new Set(['pf_add','pf_remove','verify','memo','extract','hb_verdict','hb_approve','hb_sample_answer','hb_hint_answer','hb_design_request','hb_voice_error']);
 const hbValid=action=>hbTypes.has(action.type);
 const hbDefault=it=>it.hb?.views[it.hb.default];
 const hbPlan=()=>[D.status?.roadmap,D.cfg?.roadmap].find(p=>p&&Array.isArray(p.games));
@@ -524,7 +568,7 @@ let hbSends=false,hbFlushAgain=false;
 function hbDetail(it){
  const c=it.hb,view=hbView(it);
  const clipNum=String(c.clip||'').match(/(?:^|_)(\d{3})(?:_|$)/)?.[1];
- return `<section class="hb-detail"><nav class="hb-buttons" aria-label="재생판">${Object.keys(hbLabels).filter(key=>c.views[key]).map(key=>`<button data-hb-view="${key}" aria-pressed="${key===view}">${hbLabels[key]}</button>`).join('')}</nav>
+ return `<section class="hb-detail"><nav class="hb-buttons" aria-label="재생판">${Object.keys(hbLabels).filter(key=>c.views[key]).map(key=>`<button data-hb-view="${key}" aria-pressed="${key===view}">${hbLabels[key]}</button>`).join('')}</nav>${studioComboLink(it.id)}
  ${view==='approx'?'<p class="hb-note">근사 영상 · 물리 재계산</p>':view==='unknown'?'<p class="hb-note">원본 키 근거 확인 필요</p>':''}
  <details><summary>클립 정보</summary>${hbRows({'게임':c.game_name,'빌드':c.build,'원본 경로':c.path,'클립':c.clip?(clipNum?'#'+clipNum+' · ':'')+c.clip:null,'원본 프레임':c.frames,'원본 FPS':c.fps,'영상 프레임':c.video_frames})}
  ${hbRows(c.evidence.parts||{'물리 근거':'확인 필요'})}${hbRows({'부착':c.evidence.weapon_attachment,'높이':c.evidence.height})}
@@ -551,8 +595,7 @@ function hbReasonNotes(result){
  const quick=(notes.length||result!=='통과')?`<div class="hb-recent-notes" aria-label="최근 메모·자주 쓰는 문구">${
   [...new Set([...notes,...(result==='통과'?[]:hbPhrases)])].slice(0,6).map(note=>
    `<button type="button" data-hb-note="${esc(note)}">${esc(note)}</button>`).join('')}</div>`:'';
- return `<div class="hb-note-tools"><button type="button" data-hb-edit-note aria-expanded="false" aria-controls="hb-note-fields">직접 입력</button>${hbSpeech&&!hbVoiceUnavailable?
-  '<button type="button" data-hb-voice title="Chrome 음성 인식 사용">음성 입력</button>':''}</div>${quick}
+ return `<div class="hb-note-tools"><button type="button" data-hb-edit-note aria-expanded="false" aria-controls="hb-note-fields">직접 입력</button><button type="button" data-hb-voice title="Chrome 음성 인식 사용">음성 입력</button></div>${quick}
   <p id="hb-note-preview" aria-live="polite" hidden></p>
   <div id="hb-note-fields" tabindex="-1" aria-label="이유와 메모 입력" hidden>${result==='통과'?'':'<label>기타 이유<input name="reason" maxlength="500"></label>'}
   <label>메모<textarea name="memo" maxlength="4000" rows="2"></textarea></label></div>`;
@@ -566,14 +609,69 @@ function hbWriteNote(text){
 
 function hbCloseVoice(){const speech=hbVoice;hbVoice=null;speech?.abort()}
 
-function hbListen(button,receive=hbWriteNote){
+const hbVoiceErrors={'not-allowed':'마이크 권한이 거부됐습니다.','service-not-allowed':'음성 인식 권한을 확인해 주세요.',
+ network:'음성 인식 연결에 실패했습니다.','no-speech':'인식된 말이 없습니다.','audio-capture':'마이크를 켤 수 없습니다.',
+ 'language-not-supported':'한국어 음성 인식을 사용할 수 없습니다.',unavailable:'이 앱에서 음성 인식을 열 수 없습니다.',
+ 'start-failed':'음성 인식을 시작할 수 없습니다.','no-match':'인식된 말이 없습니다.',other:'음성 인식을 마치지 못했습니다.'};
+const hbVoiceSent=new Map();
+
+function hbVoiceCaption(button){
+ const group=button.parentElement;let caption=group.querySelector('.hb-voice-caption');
+ if(!caption){caption=document.createElement('span');caption.className='hb-voice-caption';caption.setAttribute('role','status');group.append(caption)}
+ return caption;
+}
+
+function hbVoiceFallback(button,error,caption){
+ if(!button.isConnected)return;
+ const reason=Object.hasOwn(hbVoiceErrors,error)?error:'other';
+ const context=button.closest('#sample-reason')?'sample':button.closest('#hb-studio-lib')?'design':'clip';
+ const key=context+':'+reason;
+ if(hbActive()&&Date.now()-(hbVoiceSent.get(key)||0)>60000){
+  hbVoiceSent.set(key,Date.now());
+  enqueue({type:'hb_voice_error',reason,context,standalone:matchMedia('(display-mode: standalone)').matches||navigator.standalone===true});
+  setTimeout(flush,4520);
+ }
+ const fields=context==='sample'?$('#sample-reason-fields'):context==='clip'?$('#hb-note-fields'):null;
+ if(fields){fields.hidden=false;button.closest('form')?.querySelector(`[aria-controls="${fields.id}"]`)?.setAttribute('aria-expanded','true')}
+ const input=fields?.querySelector('textarea')||button.parentElement.querySelector('textarea');
+ if(input){input.focus();input.scrollIntoView({block:'nearest'})}
+ caption.textContent=hbVoiceErrors[reason]+' 키보드의 🎤(삼성 키보드 음성 입력)를 누르세요.';
+ button.textContent='키보드 음성 입력';
+}
+
+function hbSpokenMemo(words){
+ const field=$('#hb-verdict textarea'),preview=$('#hb-note-preview');
+ if(!field||!preview)return;
+ field.value=[field.value.trim(),words.trim()].filter(Boolean).join(' · ').slice(0,field.maxLength);
+ preview.textContent=field.value;preview.hidden=!field.value;
+}
+
+function hbListen(button,receive=hbSpokenMemo){
  if(hbVoice){hbVoice.stop();return}
- const speech=new hbSpeech();hbVoice=speech;speech.lang='ko-KR';
- speech.onresult=event=>{if(hbVoice===speech&&button.isConnected)receive(event.results[0][0].transcript)};
- speech.onend=()=>{if(hbVoice===speech)hbVoice=null;if(button.isConnected)button.textContent='음성 입력'};
- const unavailable=()=>{hbVoiceUnavailable=true;button.hidden=true;if(hbVoice===speech)hbVoice=null};
- speech.onerror=event=>{if(['not-allowed','service-not-allowed','audio-capture','network','language-not-supported'].includes(event.error))unavailable()};
- try{speech.start();button.textContent='듣는 중 · 누르면 끝'}catch(error){unavailable()}
+ const caption=hbVoiceCaption(button);
+ if(!hbSpeech||hbVoiceUnavailable)return hbVoiceFallback(button,hbVoiceUnavailable||'unavailable',caption);
+ let speech,recognized=false;
+ const failure=error=>{
+  if(hbVoice!==speech)return;
+  hbVoice=null;
+  if(['not-allowed','service-not-allowed','audio-capture','language-not-supported'].includes(error))hbVoiceUnavailable=error;
+  hbVoiceFallback(button,error,caption);
+ };
+ try{
+  speech=new hbSpeech();hbVoice=speech;speech.lang='ko-KR';speech.continuous=false;speech.interimResults=true;speech.maxAlternatives=1;
+  speech.onresult=event=>{
+   if(hbVoice!==speech||!button.isConnected)return;
+   const draft=[];
+   for(let i=event.resultIndex||0;i<event.results.length;i++){
+    const part=event.results[i],words=part[0]?.transcript||'';if(!words)continue;
+    if(part.isFinal){recognized=true;receive(words);caption.textContent=words}else draft.push(words);
+   }
+   if(draft.length)caption.textContent=draft.join(' ');
+  };
+  speech.onend=()=>{if(hbVoice!==speech)return;if(!recognized)return failure('no-speech');hbVoice=null;button.textContent='음성 입력'};
+  speech.onerror=event=>failure(event.error);speech.onnomatch=()=>failure('no-match');
+  button.textContent='듣는 중 · 누르면 끝';caption.textContent='말씀해 주세요.';speech.start();
+ }catch(error){hbVoice=null;hbVoiceFallback(button,'start-failed',caption)}
 }
 
 function hbReasonTool(button){
@@ -732,7 +830,9 @@ document.addEventListener('click',event=>{
 
 const hbReviewReasons=[
  ['모션·포즈','발 미끄러짐·접지'],['무기','무기 위치·소켓'],['무기','손 잡기'],['구도·카메라','카메라·잘림'],
- ['외형','높이'],['태그','동작 이름·분류 틀림'],['모션·포즈','연결·콤보 끊김']
+ ['외형','높이'],['태그','동작 이름·분류 틀림'],['모션·포즈','연결·콤보 끊김'],
+ ['무기','무기 틀어짐'],['무기','무기가 몸 뚫음'],['무기','무기 파지 이상'],
+ ['모션·포즈','발이 떠 있음'],['모션·포즈','무게감 없음'],['모션·포즈','충격 표현 없음']
 ];
 
 const hbReviewReadyList=()=>D.hbReviewItems||[];
@@ -784,7 +884,7 @@ function hbTaskMessage(text){
 function hbReviewOptions(){
  const seen=new Map(hbReviewReasons.map(([c,s])=>[c+': '+s,s]));
  for(const {c,s} of D.status?.vreasons?.top||[])if(c&&s)seen.set(c+': '+s,s);
- return [...seen.entries()].slice(0,12);
+ return [...seen.entries()].slice(0,18);
 }
 
 function hbOpenReason(result,opener){
@@ -846,7 +946,7 @@ function hbUndoVerdict(){
  action.canceled=true;
  PEND=PEND.filter(a=>a!==action);
  LS.set('pend',PEND);
- V.hbLast=null;
+ V.hbLast=null;historyUndo(action);
  if(D.by[last.source])hbGotoReview(D.by[last.source],action.view);
  hbTaskMessage('되돌렸습니다.');
 }
@@ -867,7 +967,7 @@ document.addEventListener('click',e=>{
 
 document.addEventListener('keydown',e=>{
  const it=V.list[V.cur];
- if(V.view!=='detail'||!it?.hb||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
+ if($('#hb-studio-lib')||V.view!=='detail'||!it?.hb||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
  const sheet=$('#hb-reason-panel');if(sheet&&!sheet.hidden){hbReasonKey(e,sheet,it);return}
  if(e.target?.matches('input,textarea,select,[contenteditable]'))return;
  const steps={1:'통과',2:'수정',3:'보류'};
@@ -894,7 +994,7 @@ function sampleReasonOpen(state,choice,opener){
  <div class="sample-reason-videos" role="group" aria-label="수정할 비교 영상">${state.row.clips.map((clip,index)=>`<button type="button" data-sample-reason-video="${index}" aria-pressed="false" title="${esc(clip.label)}">${'ABC'[index]} · ${esc(clip.label)}</button>`).join('')}</div>
  <div class="hb-reason-entry"><div class="hb-reason-chips">${choices.map(reason=>`<label><input type="checkbox" name="sample-why" value="${esc(reason)}"><span>${esc(reason)}</span></label>`).join('')}</div>
  <div class="hb-note-tools"><button type="button" data-sample-reason-tool="edit" aria-controls="sample-reason-fields" aria-expanded="false">직접 입력</button>
- ${hbSpeech&&!hbVoiceUnavailable?'<button type="button" data-sample-reason-tool="voice" title="Chrome 음성 인식 사용">음성 입력</button>':''}</div>
+ <button type="button" data-sample-reason-tool="voice" title="Chrome 음성 인식 사용">음성 입력</button></div>
  <div class="hb-recent-notes" aria-label="최근 메모·자주 쓰는 문구">${recent.map(note=>`<button type="button" data-sample-reason-note="${esc(note)}">${esc(note)}</button>`).join('')}</div>
  <p id="sample-reason-preview" aria-live="polite" hidden></p>
  <div id="sample-reason-fields" tabindex="-1" aria-label="메모 입력" hidden><textarea name="sample-memo" maxlength="4000" rows="2" aria-label="수정 메모"></textarea></div></div>
@@ -1034,8 +1134,8 @@ function sampleList(){
  <span class="sample-status" data-state="${esc(row.state)}">${esc(sampleText(row))}</span></button>`).join(''):'<p>대기 중인 표본이 없습니다.</p>'}</div>`;
 }
 
-function sampleOpen(row){
- if(!row||row.state!=='ready'||samplePending(row))return sampleList();
+function sampleOpen(row,readOnly=false){
+ if(!row||!readOnly&&(row.state!=='ready'||samplePending(row)))return sampleList();
  sampleDispose();const panel=samplePanel();panel.className='sample-detail';
  panel.innerHTML=sampleHeader('표본검사',true)+`<div class="sample-summary"><h2>${esc(row.question)}</h2>
  <details><summary>보는 포인트 · ${esc(row.work_item)}</summary><p>${esc(row.requested_by)} · 마감 ${esc(new Date(row.deadline).toLocaleString('ko-KR'))}</p>
@@ -1053,7 +1153,7 @@ function sampleOpen(row){
  <footer class="sample-verdict"><details><summary>메모</summary><textarea id="sample-memo" rows="2" maxlength="4000" aria-label="표본 판정 메모"></textarea></details>
  <div class="sample-options" style="--choices:${row.choices.length}">${row.choices.map(choice=>`<button type="button" data-sample-choice="${esc(choice.id)}" disabled>${esc(choice.label)}</button>`).join('')}</div></footer>`;
  const state={row,urls:[],videos:[...panel.querySelectorAll('video')],animation:0,time:0,length:0,master:0,
-              playing:false,rate:1,mode:'together',selected:0,over:1,ready:false,finished:new Set()};
+              playing:false,rate:1,mode:'together',selected:0,over:1,ready:false,finished:new Set(),readOnly};
  sampleSession=state;
  Promise.all(row.clips.map((clip,index)=>sampleLoad(state,clip,index))).then(()=>{
   if(sampleSession!==state)return;
@@ -1064,7 +1164,7 @@ function sampleOpen(row){
   $('#sample-markers').innerHTML=row.markers.filter(mark=>mark.seconds<=state.length).map(mark=>
    `<button type="button" data-sample-marker="${mark.seconds}" aria-label="${esc(mark.label)}로 이동" title="${esc(mark.label)}" style="left:${mark.seconds/state.length*100}%"></button>`).join('');
   $('#sample-loading').hidden=true;panel.querySelectorAll('.sample-transport button').forEach(button=>button.disabled=false);
-  panel.querySelectorAll('[data-sample-choice]').forEach(button=>button.disabled=!hbActive());
+  panel.querySelectorAll('[data-sample-choice]').forEach(button=>button.disabled=readOnly||!hbActive());
   sampleSeek(state,0);
  }).catch(()=>{
   if(sampleSession!==state)return;
@@ -1157,7 +1257,7 @@ function sampleStep(state,step){
 }
 
 function sampleSubmit(state,choice,reasons=null,reviewMemo=null,videoReviews=null){
- if(!state?.ready||!hbActive())return;
+ if(!state?.ready||state.readOnly||!hbActive())return;
  const row=state.row,current=D.status?.samples?.[row.id];
  if(current?.revision!==row.revision||current.state!=='ready'||samplePending(row))return sampleList();
  const action={type:'hb_sample_answer',sample:row.id,revision:row.revision,choice,
@@ -1175,7 +1275,7 @@ function sampleSubmit(state,choice,reasons=null,reviewMemo=null,videoReviews=nul
 function sampleRestore(){
  const action=sampleUndo?.action;
  if(!action||action.sent||hbPosting.has(action.id)||Date.now()-action.t>=hbUndoMillis)return;
- action.canceled=true;PEND=PEND.filter(row=>row!==action);LS.set('pend',PEND);sampleUndo=null;
+ action.canceled=true;PEND=PEND.filter(row=>row!==action);LS.set('pend',PEND);sampleUndo=null;historyUndo(action);
  sampleNotice='판정을 되돌렸습니다.';sampleOpen(D.status?.samples?.[action.sample]);renderTop();
 }
 
@@ -1184,7 +1284,7 @@ function sampleClick(event){
  const key=button.dataset.sampleAction,state=sampleSession;
  if(button.dataset.sampleId){sampleNotice='';return sampleOpen(D.status.samples[button.dataset.sampleId])}
  if(button.dataset.sampleReasonTool||button.dataset.sampleReasonNote||button.dataset.sampleReasonVideo!==undefined)return sampleReasonTool(button);
- if(button.dataset.sampleChoice){const choice=button.dataset.sampleChoice;
+ if(button.dataset.sampleChoice&&!state.readOnly){const choice=button.dataset.sampleChoice;
   return sampleNeedsReason(state.row,choice)?sampleReasonOpen(state,choice,button):sampleSubmit(state,choice);
  }
  if(button.dataset.sampleMarker!==undefined)return sampleSeek(state,Number(button.dataset.sampleMarker));
@@ -1192,7 +1292,7 @@ function sampleClick(event){
  if(key==='undo')return sampleRestore();
  if(key==='close')return sampleClose();
  if(key==='list')return sampleList();
- if(key==='retry')return sampleOpen(D.status.samples[state.row.id]);
+ if(key==='retry')return sampleOpen(D.status.samples[state.row.id],state.readOnly);
  if(key==='together'||key==='overlay')return sampleMode(state,key);
  if(key==='play')return samplePlay(state);
  if(key==='prev'||key==='next')return sampleStep(state,key==='prev'?-1:1);
@@ -1230,8 +1330,8 @@ function sampleRefresh(){
  const current=sampleSession?.row;
  if(!current)return sampleList();
  const updated=D.status?.samples?.[current.id];
- if(updated?.revision!==current.revision||updated.state!=='ready')return sampleOpen(sampleWaiting()[0]);
- panel.querySelectorAll('[data-sample-choice]').forEach(button=>button.disabled=!sampleSession.ready||!hbActive());
+ if(updated?.revision!==current.revision||(!sampleSession.readOnly&&updated.state!=='ready'))return sampleOpen(sampleWaiting()[0]);
+ panel.querySelectorAll('[data-sample-choice]').forEach(button=>button.disabled=sampleSession.readOnly||!sampleSession.ready||!hbActive());
  const pending=PEND.filter(a=>a.type==='hb_sample_answer').length,notice=$('#sample-notice');
  $('#sample-pending').textContent=pending?'PC 반영 대기 '+pending+'건':'';
  notice.textContent=sampleNotice;notice.hidden=!sampleNotice;
@@ -1258,6 +1358,389 @@ function hbProgress(game){
  }).join('')}</div>${game.counts_note&&unknown?`<p class="hb-lap-note">${esc(game.counts_note)}</p>`:''}`;
 }
 
+const studioDraft=LS.get('studio_draft',{});
+const studioState={tab:'cards',combo:'',video:'',result:'',notice:'',voiceBlocked:false,media:[]};
+const studioData=()=>D.status?.studio||{};
+const studioCards=()=>studioData().characters||[];
+const studioChoice=id=>studioDraft[id]||{elements:[],note:''};
+const studioSelected=()=>studioCards().filter(card=>studioChoice(card.id).elements.some(el=>card.elements.includes(el)));
+const studioSave=()=>LS.set('studio_draft',studioDraft);
+const studioTitle={cards:'캐릭터 도감',designs:'디자인 요청',combo:'콤보'};
+const studioSelect=id=>studioDraft[id]||(studioDraft[id]={elements:[],note:''});
+
+function studioLinks(){
+ return `<div class="studio-links"><button type="button" data-studio-tab="cards">캐릭터 도감</button><button type="button" data-studio-tab="combo">콤보</button><button type="button" class="history-filter" data-a="mynotes" aria-pressed="${!!S.myNotes}">내가 메모한 클립만</button></div>`;
+}
+
+function studioPicture(asset,label){
+ return `<figure class="studio-picture">${asset?.file?`<button type="button" data-studio-photo="${esc(asset.file)}" data-studio-label="${esc(label)}" aria-label="${esc(label)} 크게 보기"><img data-studio-file="${esc(asset.file)}" alt="${esc(label)}"><span>사진 불러오는 중</span></button>`:'<span>사진 준비 중</span>'}<figcaption>${esc(label)}</figcaption></figure>`;
+}
+
+function studioStage(){return $('#hb-studio-lib')}
+
+function studioRelease(){
+ for(const url of studioState.media)URL.revokeObjectURL(url);
+ studioState.media=[];
+}
+
+function studioAttachMedia(root){
+ const photos=[...root.querySelectorAll('[data-studio-file]')];
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){observer.unobserve(entry.target);studioLoad(entry.target)}
+ },{root:root.querySelector('.studio-scroll'),rootMargin:'120px'});
+ photos.forEach(photo=>observer.observe(photo));
+ studioState.observer=observer;
+}
+
+async function studioLoad(element){
+ const name=element.dataset.studioFile;
+ try{
+  const url=await hbPrivateMedia({file:name,sha256:name.split('.')[0]});
+  if(!element.isConnected){URL.revokeObjectURL(url);return}
+  studioState.media.push(url);element.src=url;
+  element.classList.add('studio-ready');
+  const placeholder=element.nextElementSibling;if(placeholder)placeholder.hidden=true;
+ }catch(error){
+  const placeholder=element.nextElementSibling;if(element.isConnected&&placeholder)placeholder.textContent='자료 동기화 대기';
+ }
+}
+
+function studioDestroy(){
+ hbCloseVoice();studioState.observer?.disconnect();studioRelease();
+ for(const video of studioStage()?.querySelectorAll('video')||[]){video.pause();video.removeAttribute('src');video.load()}
+}
+
+function studioClose(){
+ studioDestroy();studioStage()?.remove();$('#app').inert=false;
+ studioState.opener?.focus({preventScroll:true});studioState.opener=null;
+}
+
+function studioOpen(tab,opener=null){
+ let root=studioStage();
+ if(!root){
+  root=document.createElement('section');root.id='hb-studio-lib';root.tabIndex=-1;
+  root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','HB Library 자료 열람');
+  document.body.append(root);$('#app').inert=true;studioState.opener=opener;
+  root.addEventListener('click',studioClick);root.addEventListener('input',studioInput);
+  root.addEventListener('submit',studioSubmit);root.addEventListener('keydown',studioKey);
+  root.focus({preventScroll:true});
+ }
+ studioState.tab=tab;studioRender();
+}
+
+function studioRender(){
+ const root=studioStage();if(!root)return;
+ studioDestroy();
+ const tab=studioState.tab,content=tab==='cards'?studioCardView():tab==='designs'?studioDesigns():studioCombos();
+ root.innerHTML=`<header class="studio-top"><button type="button" data-studio-action="close" aria-label="자료 닫기">✕</button>
+ <nav aria-label="자료 종류">${Object.entries(studioTitle).map(([key,name])=>`<button type="button" data-studio-tab="${key}" aria-pressed="${tab===key}">${name}</button>`).join('')}</nav></header>
+ <p class="studio-notice" role="status" ${studioState.notice?'':'hidden'}>${esc(studioState.notice)}</p><div class="studio-scroll">${content}</div>`;
+ studioAttachMedia(root);
+}
+
+function studioCardView(){
+ const cards=studioCards();
+ return `${cards.length?`<div class="studio-card-grid">${cards.map(card=>{
+  const selected=studioChoice(card.id);
+  return `<article class="studio-character" data-studio-card="${esc(card.id)}"><header><div><h2>${esc(card.name)}</h2><small>${esc(studioGame(card.game))}${card.outfit?' · '+esc(card.outfit):''}</small></div><span class="hb-pill">AI 참고 ${hbNum(card.ai_count)}장</span></header>
+  <div class="studio-photos">${studioPicture(card.display.base_pose,'무기 없는 기본 자세')}${studioPicture(card.display.idle_weapon,'무기 든 대기 자세')}</div>
+  <div class="studio-chips" aria-label="참고할 디자인 요소">${card.elements.map(element=>`<button type="button" data-studio-chip="${esc(element)}" aria-pressed="${selected.elements.includes(element)}">${esc(element)}</button>`).join('')}</div>
+  <details class="studio-memo"><summary>캐릭터 메모</summary>${studioMemo(selected.note,'card')}</details></article>`;
+ }).join('')}</div>`:'<p class="studio-empty">캐릭터 도감 자료 동기화 대기</p>'}
+ <footer class="studio-bottom"><span data-studio-count>${studioSelected().length}명 선택</span><button type="button" data-studio-action="compose" ${studioSelected().length?'':'disabled'}>새 캐릭터 만들기 요청</button></footer>`;
+}
+
+function studioMemo(value,type){
+ return `<textarea data-studio-note="${type}" rows="2" maxlength="4000" aria-label="${type==='card'?'캐릭터 메모':'공통 메모'}">${esc(value||'')}</textarea>
+ <button type="button" data-studio-action="voice" title="Chrome 음성 인식 사용">음성 입력</button>`;
+}
+
+function studioComposer(){
+ const root=studioStage(),selected=studioSelected();if(!selected.length)return;
+ const pane=document.createElement('div');pane.id='studio-compose';
+ pane.innerHTML=`<form id="studio-request"><header><h2>새 캐릭터 만들기 요청</h2><button type="button" data-studio-action="dismiss" aria-label="입력 닫기">✕</button></header>
+ <ul>${selected.map(card=>`<li>${esc(card.name)} · ${esc(studioChoice(card.id).elements.filter(el=>card.elements.includes(el)).join(', '))}</li>`).join('')}</ul>
+ <label>성별<select name="sex" required><option value="">선택</option><option value="male">남성</option><option value="female">여성</option><option value="other">그 외</option></select></label>
+ <label>무기<input name="weapon" maxlength="200" placeholder="무기가 없으면 없음" required></label>
+ <label>분위기<input name="mood" maxlength="200" required></label>
+ <details class="studio-memo"><summary>공통 메모</summary>${studioMemo('','common')}</details>
+ <footer><p role="status" id="studio-form-note" hidden></p><button type="submit">요청 보내기</button></footer></form>`;
+ root.append(pane);pane.querySelector('[data-studio-action=dismiss]').focus({preventScroll:true});
+}
+
+function studioSubmit(event){
+ if(event.target.id!=='studio-request')return;
+ event.preventDefault();const form=new FormData(event.target),out=$('#studio-form-note');
+ if(!hbActive()){out.hidden=false;out.textContent='PC 연결을 확인해 주세요.';return}
+ const selections=studioSelected().map(card=>({char_id:card.id,
+  elements:studioChoice(card.id).elements.filter(el=>card.elements.includes(el)),note:studioChoice(card.id).note}));
+ const target=Object.fromEntries(['sex','weapon','mood'].map(key=>[key,String(form.get(key)||'').trim()]));
+ if(!selections.length||Object.values(target).some(value=>!value)){
+  out.hidden=false;out.textContent='캐릭터와 조건을 확인해 주세요.';return;
+ }
+ const action={type:'hb_design_request',selections,target,note:$('#studio-request [data-studio-note=common]').value.trim()};
+ enqueue(action);setTimeout(flush,4520);
+ studioState.notice='디자인 요청을 PC 반영 대기열에 넣었습니다.';
+ studioState.tab='designs';studioState.result=action.id;studioRender();
+}
+
+function studioPendingDesigns(){
+ const active=new Set((studioData().designs||[]).map(row=>row.id));
+ return PEND.filter(a=>a.type==='hb_design_request'&&!active.has(a.id)).map(a=>({id:a.id,status:'pending',target:a.target,
+  selections:a.selections.map(row=>({id:row.char_id,elements:row.elements}))}));
+}
+
+function studioDesigns(){
+ const rows=[...studioPendingDesigns(),...(studioData().designs||[]).slice().reverse()];
+ const states={pending:'PC 반영 대기',waiting:'PC 접수 · 결과 대기',needs_review:'결과 확인',done:'완료',failed:'확인 필요',doing:'제작 중'};
+ const assetNames={moodboard:'참고판',character:'캐릭터',weapon:'무기',review:'검토판'};
+ const chars=new Map(studioCards().map(card=>[card.id,card.name]));
+ if(!rows.length)return '<p class="studio-empty">디자인 요청이 없습니다.</p>';
+ return `<div class="studio-designs">${rows.map(row=>`<article class="studio-design"><header>
+  <div><h2>${esc(row.target?.mood||'디자인 요청')}</h2><small>${esc([row.target?.weapon,row.id].filter(Boolean).join(' · '))}</small></div><span class="hb-pill">${esc(states[row.status]||row.status)}</span></header>
+  ${row.selections.length?`<p>${row.selections.map(ref=>`${esc(chars.get(ref.id)||ref.id)} · ${esc(ref.elements.join(', '))}`).join('<br>')}</p>`:''}
+  ${Object.keys(row.images||{}).length?`<div class="studio-photos">${Object.entries(row.images).map(([key,value])=>studioPicture(value,assetNames[key])).join('')}</div>`:''}
+  ${row.sources?.length?`<details class="studio-memo"><summary>참고한 요소</summary><ul>${row.sources.map(ref=>`<li>${esc([ref.name,ref.element].filter(Boolean).join(' · '))}</li>`).join('')}</ul></details>`:''}</article>`).join('')}</div>`;
+}
+
+function studioCombos(){
+ const set=studioData().combos||[],combo=set.find(row=>row.id===studioState.combo)||set[0];
+ if(!combo)return '<p class="studio-empty">콤보 자료 동기화 대기</p>';
+ const video=combo.videos.find(row=>row.id===studioState.video)||combo.videos.find(row=>row.id==='full')||combo.videos[0];
+ const kinds={original:'원본 키 · 렌더',reconstructed:'재현(조립)',reference:'재생 근거 확인 필요'};
+ return `<article class="studio-combo"><header><div><h2>${esc(combo.name)}</h2><small>${esc(studioGame(combo.game))} · ${esc(combo.build)}</small></div>
+ <span class="hb-pill">${kinds[video.kind]}${video.grade?' · '+esc(video.grade_basis?video.grade_basis+' '+video.grade:video.grade):''}</span></header>
+ <div class="studio-combo-video">${video.file?`<video data-studio-file="${esc(video.file)}" controls playsinline muted aria-label="${esc(video.name)}"></video><span>영상 불러오는 중</span>`:'<span>영상 준비 중</span>'}</div>
+ <section><h3>콤보 모아보기</h3><div class="studio-chips">${combo.videos.filter(row=>!row.item).map(row=>studioComboButton(row,video,combo)).join('')}</div></section>
+ <section><h3>개별 모션</h3><div class="studio-chips">${combo.videos.filter(row=>row.item).map(row=>studioComboButton(row,video,combo)).join('')}</div></section>
+ ${video.item&&D.by[video.item]?`<button type="button" data-studio-motion="${esc(video.item)}">개별 클립 상세</button>`:''}</article>`;
+}
+
+function studioComboButton(row,selected,combo){
+ return `<button type="button" data-studio-combo="${esc(combo.id)}" data-studio-video="${esc(row.id)}" aria-pressed="${selected.id===row.id}">${esc(row.name)}</button>`;
+}
+
+function studioComboLink(item){
+ return (studioData().combos||[]).some(combo=>combo.videos.some(row=>row.item===item))?
+  `<button type="button" class="studio-combo-link" data-studio-motion-link="${esc(item)}">콤보에서 보기</button>`:'';
+}
+
+function studioOpenCombo(item,opener){
+ const combo=(studioData().combos||[]).find(row=>row.videos.some(video=>video.item===item));
+ if(combo){studioState.combo=combo.id;studioState.video=combo.videos.find(row=>row.item===item).id;studioOpen('combo',opener)}
+}
+
+function studioInput(event){
+ const input=event.target;if(input.dataset.studioNote!=='card')return;
+ const card=input.closest('[data-studio-card]');if(card)studioSelect(card.dataset.studioCard).note=input.value;
+ studioSave();
+}
+
+function studioPhoto(button){
+ const source=button.querySelector('img');if(!source?.src||!source.classList.contains('studio-ready'))return;
+ const lightbox=document.createElement('div');lightbox.id='studio-lightbox';
+ lightbox.innerHTML=`<button type="button" data-studio-action="dismiss" aria-label="확대 사진 닫기">✕</button><img alt="${esc(button.dataset.studioLabel)}">`;
+ lightbox.querySelector('img').src=source.src;studioStage().append(lightbox);
+ lightbox.querySelector('button').focus({preventScroll:true});
+}
+
+function studioDismiss(){
+ const pane=$('#studio-compose,#studio-lightbox');if(!pane)return false;
+ hbCloseVoice();pane.remove();return true;
+}
+
+function studioClick(event){
+ const button=event.target.closest('button');if(!button||button.disabled)return;
+ const data=button.dataset;
+ if(data.studioTab){studioState.notice='';return studioOpen(data.studioTab)}
+ if(data.studioChip){
+  const card=button.closest('[data-studio-card]'),draft=studioSelect(card.dataset.studioCard);
+  const selected=draft.elements.includes(data.studioChip);
+  draft.elements=selected?draft.elements.filter(item=>item!==data.studioChip):[...draft.elements,data.studioChip];
+  button.setAttribute('aria-pressed',!selected);studioSave();
+  const count=studioSelected().length;$('[data-studio-count]').textContent=count+'명 선택';
+  $('[data-studio-action=compose]').disabled=!count;return;
+ }
+ if(data.studioPhoto)return studioPhoto(button);
+ if(data.studioCombo){studioState.combo=data.studioCombo;studioState.video=data.studioVideo;return studioRender()}
+ if(data.studioMotion){
+  const item=D.by[data.studioMotion];if(!item)return;
+  studioClose();V.stat=false;$('#stat')?.remove();V.view='detail';
+  let index=V.list.findIndex(row=>row.id===item.id);if(index<0){V.list=[item];index=0}go(index);return;
+ }
+ const action=data.studioAction;
+ if(action==='close')return studioClose();
+ if(action==='compose')return studioComposer();
+ if(action==='dismiss')return studioDismiss();
+ if(action==='voice')return hbListen(button,spoken=>{
+  const input=button.parentElement.querySelector('textarea');if(!input)return;
+  input.value=[input.value.trim(),spoken.trim()].filter(Boolean).join(' · ').slice(0,4000);
+  input.dispatchEvent(new Event('input',{bubbles:true}));
+ });
+}
+
+function studioKey(event){if(event.key==='Escape'){event.preventDefault();event.stopPropagation();if(!studioDismiss())studioClose()}}
+
+function studioReceipt(status){
+ const applied=new Map((status.applied||[]).map(row=>[row.id,row]));
+ const last=PEND.filter(action=>action.type==='hb_design_request'&&applied.has(action.id)).at(-1);
+ if(last)studioState.notice=applied.get(last.id).msg;
+}
+
+function studioRefresh(){
+ const root=studioStage();if(!root||$('#studio-lightbox')||$('#studio-compose'))return;
+ if(studioState.tab==='cards'&&!root.querySelector('.studio-character')&&studioCards().length)return studioRender();
+ if(studioState.tab==='combo'&&!root.querySelector('.studio-combo')&&studioData().combos?.length)return studioRender();
+ if(studioState.tab!=='designs')return;
+ const current=JSON.stringify([studioPendingDesigns(),studioData().designs,studioState.notice]);
+ if(current!==studioState.lastDesigns){studioState.lastDesigns=current;studioRender()}
+}
+
+const studioStates={done:'완료',doing:'진행 중',todo:'아직',missing:'누락',unsupported:'미지원'};
+function studioGame(key){return hbPlan()?.games.find(game=>game.id===key)?.name||key}
+
+function studioProgress(entry){
+ if(!Number.isInteger(entry.total))return `${Number.isInteger(entry.n)?hbNum(entry.n)+'개 · ':''}분모 미확인`;
+ return `${hbNum(entry.n)}/${hbNum(entry.total)}`;
+}
+
+function studioMap(){
+ const map=studioData().datamap;
+ if(!map)return '<section class="hb-panel">자료 지도 동기화 대기</section>';
+ const audience=V.studioAudience||'owner',rows=map.items.filter(item=>item.audience===audience);
+ const counts={done:0,doing:0,todo:0,missing:0};
+ for(const row of rows)for(const game of Object.values(row.games))if(game.status in counts)counts[game.status]++;
+ const visible=V.studioMissing?rows.filter(item=>Object.values(item.games).some(game=>game.status==='missing')):rows;
+ const goals=map.goals.map(goal=>({goal,items:visible.filter(item=>item.goals.includes(goal.id))})).filter(group=>group.items.length);
+ const date=map.time?new Date(map.time).toLocaleString('ko-KR'):'';
+ return `<section class="hb-panel studio-map" aria-label="자료 지도"><div class="studio-map-filter">
+ <button type="button" data-hb-audience="owner" aria-pressed="${audience==='owner'}">내가 볼 것</button>
+ <button type="button" data-hb-audience="ai" aria-pressed="${audience==='ai'}">AI가 쓸 것</button>
+ <button type="button" data-hb-missing="1" aria-pressed="${!!V.studioMissing}">누락만 보기</button></div>
+ <div class="studio-map-summary" aria-label="게임별 자료 상태 합계">${Object.entries(counts).map(([key,n])=>`<span><i class="studio-dot ${key}" aria-hidden="true"></i>${studioStates[key]} ${hbNum(n)}</span>`).join('')}</div>
+ ${date?`<p class="studio-map-date">갱신 ${esc(date)}</p>`:''}
+ ${goals.length?goals.map(({goal,items})=>`<section class="studio-goal"><header><h3>${esc(goal.name)}</h3><p>${esc(goal.purpose)}</p></header>
+ ${items.map(item=>studioMapItem(item,goal.id)).join('')}</section>`).join(''):'<p class="studio-empty">해당하는 자료가 없습니다.</p>'}</section>`;
+}
+
+function studioMapItem(item,goal){
+ const games=Object.entries(item.games);
+ return `<details class="studio-map-item" data-hb-section="map-${esc(goal+'-'+item.id)}"><summary><strong>${esc(item.name)}</strong>
+ <span class="studio-map-purpose">${esc(item.purpose)}</span>${games.length?`<span class="studio-game-chips">${games.map(([key,game])=>`<span class="studio-game-state"><i class="studio-dot ${game.status}" aria-hidden="true"></i><b>${esc(studioGame(key))}</b> ${studioStates[game.status]} · ${studioProgress(game)}</span>`).join('')}</span>`:''}</summary>
+ <dl>${games.map(([key,game])=>`<dt>${esc(studioGame(key))}</dt><dd>${[game.work&&['작업',game.work],game.evidence&&['근거',game.evidence],game.note&&['메모',game.note]].filter(Boolean).map(([label,value])=>`<span><b>${label}</b> ${esc(value)}</span>`).join('')||'기록 대기'}</dd>`).join('')}</dl></details>`;
+}
+
+function studioLap(scope){
+ const materials=scope.materials||[],map=studioData().datamap;
+ if(!materials.length)return '';
+ const byId=new Map((map?.items||[]).map(item=>[item.id,item]));
+ const rows=materials.map(id=>byId.get(id)).filter(Boolean);
+ return `<div class="studio-lap-materials">${[['owner','대표가 보는 자료'],['ai','AI가 쓰는 자료']].map(([kind,title])=>{
+  const items=rows.filter(row=>row.audience===kind);
+  return `<section><h4>${title}</h4>${items.length?`<ul>${items.map(row=>`<li><strong>${esc(row.name)}</strong><span>${esc(row.purpose)}</span></li>`).join('')}</ul>`:`<p>${map?'등록된 자료 없음':'자료 지도 동기화 대기'}</p>`}</section>`;
+ }).join('')}</div>`;
+}
+
+const historyKinds={pass:'통과',natural:'통과',revise:'수정',needs_fix:'수정',hold:'보류'};
+const historySymbols={'통과':'✓','수정':'✎','보류':'⏸'};
+let historyNotice=null,historyTimer=null,historyMemoSource=null,historyMemoItems=new Set();
+
+function historyOutcome(value){return historyKinds[value]||value||'확인 필요'}
+function historyTarget(action){return action.type==='hb_sample_answer'?D.status?.samples?.[action.sample]?.question||'표본검사':
+ D.by[action.item]?.hb?.clip||D.by[action.item]?.name||'클립'}
+function historyMemo(action){
+ return [action.memo,...(action.video_reviews||[]).map(row=>row.memo)].filter(Boolean).join(' · ');
+}
+function historyQueued(action){
+ if(action.type!=='hb_verdict'&&action.type!=='hb_sample_answer')return;
+ historyNotice={id:action.id,title:historyTarget(action),result:historyOutcome(action.result||action.choice),
+  memo:!!(historyMemo(action)||action.reason||action.reasons?.length),message:'보내는 중'};
+ historyToast();
+}
+
+function historyToast(){
+ clearTimeout(historyTimer);let toast=$('#hb-action-confirm');
+ if(!historyNotice){toast?.remove();return}
+ if(!toast){toast=document.createElement('div');toast.id='hb-action-confirm';toast.setAttribute('role','status');document.body.append(toast)}
+ const row=historyNotice;
+ toast.textContent=`${row.title} · ${row.result}${row.memo?' 메모':''} · ${row.message}`;
+ if(row.message!=='보내는 중')historyTimer=setTimeout(()=>{historyNotice=null;$('#hb-action-confirm')?.remove()},5500);
+}
+
+function historyReceipt(status){
+ if(!historyNotice||historyNotice.message!=='보내는 중')return;
+ const done=status.applied?.find(row=>row.id===historyNotice.id);
+ if(done||status.review_history?.some(row=>row.id===historyNotice.id)){
+  historyNotice.message=done&&!done.ok?'PC 확인 필요 · '+done.msg:'PC 반영 ✓';historyToast();
+ }
+}
+
+function historyUndo(action){
+ if(historyNotice?.id===action.id){historyNotice=null;historyToast()}
+}
+
+function historyPending(){
+ return PEND.filter(action=>action.type==='hb_verdict'||action.type==='hb_sample_answer').map(action=>({
+  id:action.id,kind:action.type==='hb_verdict'?'clip':'sample',item:action.item||action.sample,
+  result:action.result||action.choice,reason:action.reason||action.reasons?.join(' · '),memo:historyMemo(action),
+  time:action.t,revision:action.revision,view:action.view,sha256:action.sha256,pending:true}));
+}
+
+function historyList(status){
+ const confirmed=status.review_history||[],seen=new Set(confirmed.map(row=>row.id));
+ const rows=[...historyPending().filter(row=>!seen.has(row.id)),...confirmed].sort((a,b)=>b.time-a.time);
+ const count=V.historyLimit||12;
+ return `<section class="hb-panel history-list"><div class="hb-section-head"><h3>내 검수 기록</h3><span class="hb-pill">${rows.length}건</span></div>
+ ${rows.length?rows.slice(0,count).map(historyRow).join(''):'<p class="hb-empty">검수 기록이 없습니다.</p>'}
+ ${rows.length>count?'<button type="button" data-hb-history-more="1">기록 더 보기</button>':''}</section>`;
+}
+
+function historyRow(row){
+ const clip=row.kind==='clip'?D.by[row.item]:null,sample=row.kind==='sample'?D.status?.samples?.[row.item]:null;
+ const title=clip?.hb?.clip||clip?.name||row.title||sample?.question||row.item;
+ const name=clip?.name&&clip.name!==title?clip.name:'';
+ const thumb=(clip?.hb?.views[row.view]?.sha256===row.sha256?clip?.hb?.views[row.view]?.thumb:hbDefaultSafe(clip)?.thumb)||sample?.thumb;
+ const result=historyOutcome(row.result),time=row.time?new Date(row.time).toLocaleString('ko-KR'):'시각 미확인';
+ const target=clip?`data-hb-open="${esc(clip.id)}" data-history-view="${esc(row.view||'')}" data-history-sha="${esc(row.sha256||'')}"`:
+  sample?`data-history-sample="${esc(sample.id)}" data-history-revision="${esc(row.revision||'')}"`:'disabled';
+ return `<button type="button" class="history-row" ${target}><span class="th" ${thumb?`data-hb-thumb="${esc(thumb)}"`:''}>${row.kind==='sample'?'표본':''}</span>
+ <span class="history-main"><strong>${esc(title)}</strong>${name?`<small>${esc(name)}</small>`:''}
+ ${row.reason?`<span>${esc(row.reason)}</span>`:''}${row.memo?`<span>${esc(row.memo)}</span>`:''}<small>${esc(time)}</small></span>
+ <span class="history-state"><strong>${esc(result)}</strong><small>${row.pending?'보내는 중':'PC 반영 ✓'}</small></span></button>`;
+}
+
+function hbDefaultSafe(item){return item?.hb?hbDefault(item):null}
+
+function historyReview(id){return PEND.findLast(action=>action.type==='hb_verdict'&&action.item===id)||D.status?.reviews?.[id]}
+function historyHasNote(item){
+ const source=D.status?.memoed_clips;
+ if(source!==historyMemoSource){historyMemoSource=source;historyMemoItems=new Set(source||[])}
+ const row=historyReview(item.id);return historyMemoItems.has(item.id)||!!(row&&(row.reason?.trim()||row.memo?.trim()));
+}
+function historyBadge(item){
+ const result=historyReview(item.id)?.result,symbol=historySymbols[result];
+ return symbol?`<span class="history-badge is-${({통과:'ok',수정:'fix',보류:'hold'})[result]}">${symbol} ${result}</span>`:'';
+}
+
+function historyGrid(){
+ const grid=$('#grid');if(!grid)return;
+ if(S.myNotes&&!V.selm&&!V.stat&&!$('#hb-studio-lib')&&!$('#hb-samples')){
+  if(grid.historyStamp!==historyStamp())render();
+ }
+ for(const card of $('#grid')?.children||[]){
+  const item=V.list[Number(card.dataset.i)];if(!item)continue;
+  const html=historyBadge(item),key=card.querySelector('.history-badge');
+  if(html!==(key?.outerHTML||'')){key?.remove();if(html)card.querySelector('.th')?.insertAdjacentHTML('beforeend',html)}
+ }
+}
+
+function historyStamp(){
+ const current=new Set(D.status?.memoed_clips||[]);
+ for(const id of Object.keys(D.status?.reviews||{}))if(historyHasNote({id}))current.add(id);
+ PEND.filter(row=>row.type==='hb_verdict'&&historyHasNote({id:row.item})).forEach(row=>current.add(row.item));
+ return [...current].sort().join('|');
+}
+
 function hbLapCard(plan,game){
  const defs=plan.phase_defs||{},phase=V.hbLap,scope=defs[phase];
  const notes=Object.values(defs).filter(row=>row.note).map(row=>`<p class="hb-lap-note">${esc(row.note)}</p>`).join('');
@@ -1269,7 +1752,7 @@ function hbLapCard(plan,game){
  return `<section id="hb-lap-card" aria-label="${esc(phase)} 수집 범위">
  <header><strong>${esc(phase)}</strong><span>${esc(game?.name||'게임 미지정')} ${progress}</span>
  ${total?'':'<span class="hb-pill">분모 미확인</span>'}</header>
- ${lines.map(([icon,title,items])=>`<div class="hb-lap-line"><b aria-hidden="true">${icon}</b><span>${title}</span><ul>${(items||[]).map(item=>`<li>${esc(item)}</li>`).join('')}</ul></div>`).join('')}</section>${notes}`;
+ ${lines.map(([icon,title,items])=>`<div class="hb-lap-line"><b aria-hidden="true">${icon}</b><span>${title}</span><ul>${(items||[]).map(item=>`<li>${esc(item)}</li>`).join('')}</ul></div>`).join('')}${studioLap(scope)}</section>${notes}`;
 }
 
 function hbRoadmap(plan,game){
@@ -1368,7 +1851,7 @@ function hbReviewList(st,ready,held){
   ${items.map(([id,clip,r])=>`<label class="hb-choice"><input type="checkbox" name="clips" value="${esc(id)}"><span>${esc(D.by[id].name)} · ${esc(hbLabels[r.view])}</span><button type="button" data-hb-open="${esc(id)}">영상</button></label>`).join('')}
   <button ${items.length<3?'disabled':''}>선택한 3클립 승인</button><p role="status"></p></form></details>`;
  }).join('');
- return `${hbClipQueue(ready,reviews)}
+ return `${historyList(st)}${hbClipQueue(ready,reviews)}
  <div class="hb-secondary">
  <section class="hb-panel"><div class="hb-section-head"><h3>보류</h3><span class="hb-pill ${held.length?'is-risk':''}">${held.length}건</span></div>
  ${held.map(([id,r])=>`<div class="hb-note-row"><button type="button" data-hb-open="${esc(id)}">${esc(D.by[id]?.name||id)}</button><span>${esc(r.reason)} · 이유 해소 후 재검수</span></div>`).join('')||'<p class="hb-empty">보류 기록 없음</p>'}</section>
@@ -1401,9 +1884,9 @@ function statView(){
  ${previews?`<span>스크럽 ${hbNum(previews.scrub_ready)} / ${hbNum(previews.scrub_total)}</span>`:''}
  ${waitPend().length?`<span class="hb-pill">요청 대기 ${waitPend().length}건</span>`:''}</div>`;
  el.innerHTML=`<main class="hb-dash"><header class="hb-dashboard-head"><button type="button" data-a="statx" aria-label="현황 닫기">✕</button><h2>HB Library 현황</h2></header>
- ${fresh}<nav class="hb-tabs" aria-label="현황 탭"><button type="button" data-hb-tab="road" aria-pressed="${tab==='road'}">로드맵</button><button type="button" data-hb-tab="review" aria-pressed="${tab==='review'}">검수</button></nav>
+ ${fresh}<nav class="hb-tabs" aria-label="현황 탭"><button type="button" data-hb-tab="road" aria-pressed="${tab==='road'}">로드맵</button><button type="button" data-hb-tab="review" aria-pressed="${tab==='review'}">검수</button><button type="button" data-hb-tab="map" aria-pressed="${tab==='map'}">자료 지도</button></nav>
  ${(st.problems||[]).map(msg=>`<p class="hb-notice bad">${esc(msg)}</p>`).join('')}
- ${tab==='review'?hbReviewList(st,ready,held):metrics+`<div class="hb-overview">${hbRoadmap(plan,game)}</div>`+hbProblems(failed,held)}
+ ${tab==='review'?hbReviewList(st,ready,held):tab==='map'?studioMap():metrics+`<div class="hb-overview">${hbRoadmap(plan,game)}</div>`+hbProblems(failed,held)}
  ${receipts.length?`<details class="hb-panel hb-requests" data-hb-section="receipts"><summary>최근 요청 <span class="hb-pill">${receipts.length}건</span></summary>${receipts.map(r=>hbRows({[r.ok?'기록됨':'확인 필요']:r.msg})).join('')}</details>`:''}</main>`;
  $('#app').append(el);
  el.querySelectorAll('details').forEach(x=>{if(open.has(x.dataset.hbSection))x.open=true});
@@ -1413,7 +1896,7 @@ function statView(){
 }
 
 async function hbFileId(name){
- if(!/^[0-9a-f]{64}\.(mp4|jpg|csv|json|webp)$/.test(name))throw new Error('자료 이름이 올바르지 않습니다.');
+ if(!/^[0-9a-f]{64}\.(mp4|jpg|jpeg|png|csv|json|webp)$/.test(name))throw new Error('자료 이름이 올바르지 않습니다.');
  if(!DRV)return 'hb_media/'+name;
  let folder=B.ids.hb_media;
  if(!folder&&B.ids.root){
@@ -1472,9 +1955,18 @@ const hbThumbObserver=new IntersectionObserver(entries=>{
 },{rootMargin:'120px'});
 
 document.addEventListener('click',async e=>{
- const el=e.target.closest('[data-hb-view],[data-hb-tab],[data-hb-open],[data-hb-game],[data-hb-lap],[data-hb-more],[data-hb-copy],[data-hb-file]');
+ const el=e.target.closest('[data-hb-view],[data-hb-tab],[data-hb-open],[data-hb-game],[data-hb-lap],[data-hb-audience],[data-hb-missing],[data-hb-history-more],[data-history-sample],[data-studio-tab],[data-studio-motion-link],[data-hb-more],[data-hb-copy],[data-hb-file]');
  if(!el)return;
  const d=el.dataset,it=V.list[V.cur];
+ if(d.studioTab&&!el.closest('#hb-studio-lib'))return studioOpen(d.studioTab,el);
+ if(d.studioMotionLink)return studioOpenCombo(d.studioMotionLink,el);
+ if(d.hbAudience){V.studioAudience=d.hbAudience;return statView()}
+ if(d.hbMissing){V.studioMissing=!V.studioMissing;return statView()}
+ if(d.hbHistoryMore){V.historyLimit=(V.historyLimit||12)+12;return statView()}
+ if(d.historySample){const saved=D.status?.samples?.[d.historySample];
+  if(saved?.revision===d.historyRevision)return sampleOpen(saved,true);
+  sampleNotice='기록에 사용한 영상을 확인할 수 없습니다.';return sampleList();
+ }
  if(d.hbTab){V.hbTab=d.hbTab;return statView()}
  if(d.hbLap){V.hbLap=V.hbLap===d.hbLap?'':d.hbLap;statView();return}
  if(d.hbGame){V.hbGame=d.hbGame;statView();$('#hb-game-progress')?.scrollIntoView({block:'nearest'});return}
@@ -1483,11 +1975,12 @@ document.addEventListener('click',async e=>{
   V.stat=false;$('#stat')?.remove();
   const target=D.by[d.hbOpen];
   if(!target)return;
+  const historyView=target.hb?.views[d.historyView]?.sha256===d.historySha?d.historyView:null;
   const existing=V.list.findIndex(x=>x.id===target.id);
-  if(existing>=0){V.view='detail';V._y=$('#grid')?.scrollTop||0;return go(existing)}
-  S.folder='all';S.tags=[];S.not=[];S.text='';S.scope1=false;V.view='grid';V._kept=0;render();
+  if(existing>=0){V.view='detail';V._y=$('#grid')?.scrollTop||0;return go(existing,historyView)}
+  S.folder='all';S.tags=[];S.not=[];S.text='';S.scope1=false;S.myNotes=false;save();V.view='grid';V._kept=0;render();
   const index=V.list.findIndex(x=>x.id===target.id);
-  if(index>=0){V.view='detail';V._y=0;go(index)}
+  if(index>=0){V.view='detail';V._y=0;go(index,historyView)}
   return;
  }
  if(!it?.hb)return;
@@ -1514,12 +2007,13 @@ document.addEventListener('submit',e=>{
  const msg=form.querySelector('[role=status]');
  if(form.id==='hb-verdict'){
   const it=V.list[V.cur],data=new FormData(form),result=form.dataset.result;
-  const reasons=data.getAll('reasons'),extra=String(data.get('reason')||'').trim();
+  const reasons=data.getAll('reasons'),extra=String(data.get('reason')||'').trim(),memo=String(data.get('memo')||'').trim();
   if(extra)reasons.push('기타: '+extra);
+  if(result!=='통과'&&!reasons.length&&memo)reasons.push('기타: '+memo.slice(0,3996));
   if(result!=='통과'&&!reasons.length){msg.textContent='이유를 하나 이상 선택해 주세요.';msg.hidden=false;return}
   const reason=reasons.join(' / ');
   if(reason.length>4000){msg.textContent='이유는 4,000자까지 기록할 수 있습니다.';msg.hidden=false;return}
-  if(hbQueueVerdict(it,result,reason,String(data.get('memo')||'').trim())&&extra)hbRememberNote(extra);
+  if(hbQueueVerdict(it,result,reason,memo)&&extra)hbRememberNote(extra);
  }else{
   const selected=new FormData(form).getAll('clips');
   if(selected.length!==3){msg.textContent='서로 다른 클립 3개를 선택해 주세요.';return}
@@ -1565,7 +2059,7 @@ function applyLocal(a,sign){const add=(a.type=='pf_add')==(sign>0);
  if(a.type=='memo'&&D.by[a.item]){const it=D.by[a.item],l=a.frame+'f '+a.text;if(sign>0)it.ann=(it.ann?it.ann+'\n':'')+l;else it.ann=it.ann.split('\n').filter(x=>x!=l).join('\n')}
  }
 // 새 버전 자동 적용: 켤 때·앱으로 돌아올 때·5분마다 확인 → 목록 화면에서 손 뗀 뒤 바로 새로 열림
-const BUILD=46,SHC=location.pathname.includes('/preview/')?'hb-preview-v3':'hb-shell-v3';
+const BUILD=47,SHC=location.pathname.includes('/preview/')?'hb-preview-v3':'hb-shell-v3';
 document.addEventListener('pointerdown',()=>V._lt=Date.now(),{passive:true,capture:true});
 function updReady(){return V._upd&&!document.hidden&&V.view=='grid'&&!V.selm&&!V.drawer&&!V.pop&&!$('.sheet')
  &&!$('#stat input:checked')&&!document.activeElement?.matches('input,textarea,select,[contenteditable]')&&Date.now()-(V._lt||0)>1800}
@@ -1585,7 +2079,7 @@ async function checkUpd(){if(V._upd||V._checking||!('caches' in window))return;V
 setTimeout(checkUpd,500);setInterval(checkUpd,60000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible')checkUpd()});
 // ---------- 요청 보내기 (5초 동안 되돌리기 가능) ----------
 let toastT=0;
-function enqueue(a){a.id='m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);a.t=Date.now();PEND.push(a);LS.set('pend',PEND)}
+function enqueue(a){a.id='m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);a.t=Date.now();PEND.push(a);LS.set('pend',PEND);historyQueued(a)}
 function act(a,label){if(!hbValid(a))return;enqueue(a);applyLocal(a,1);count();render();
  clearTimeout(toastT);const el=document.createElement('div');el.className='toast';el.innerHTML='<span>'+esc(label)+'</span><b>되돌리기</b>';document.querySelectorAll('.toast').forEach(x=>x.remove());$('#app').appendChild(el);
  const fire=()=>{el.remove();flush()};toastT=setTimeout(fire,5000);el.querySelector('b').onclick=()=>{clearTimeout(toastT);el.remove();applyLocal(a,-1);count();PEND=PEND.filter(x=>x!==a);LS.set('pend',PEND);render()}}
@@ -1602,7 +2096,7 @@ const doneIds=()=>new Set(((D.status||{}).applied||[]).map(a=>a.id));
 function waitPend(){if(!PEND.length)return [];const complete=doneIds();return PEND.filter(a=>!complete.has(a.id))}
 const pendOf=id=>waitPend().some(a=>(a.items||[a.item]).includes(id));
 // ---------- 목록 계산 ----------
-function compute(){let L=D.items;const ds=S.folder!='all'&&S.folder!='need'&&S.folder!='recent'?desc(S.folder):null;
+function compute(){let L=S.myNotes?D.items.filter(historyHasNote):D.items;const ds=S.folder!='all'&&S.folder!='need'&&S.folder!='recent'?desc(S.folder):null;
  if(ds)L=L.filter(it=>it.folders.some(f=>ds.has(f)));if(S.folder=='need')L=L.filter(it=>it.tags.some(t=>t.includes(NEED)));
  if(S.folder=='recent'){const o=new Map(S.recent.map((id,i)=>[id,i]));L=L.filter(it=>o.has(it.id)).sort((a,b)=>o.get(a.id)-o.get(b.id))}
  if(S.tags.length)L=L.filter(it=>S.mode=='and'?S.tags.every(t=>it.tags.includes(t)):S.tags.some(t=>it.tags.includes(t)));
@@ -1658,13 +2152,13 @@ function headHTML(L){const scBtn=`<span class="tg scb${S.scope1?' on':''}" data-
  else{const f=D.fby[S.folder],nm=S.folder=='all'?(S.scope1?'1차 범위':'전체'):S.folder=='need'?'🤖 확인필요':S.folder=='recent'?'🕘 최근 본 클립':f?f.name:'전체',pp=f?path(f.id).slice(0,-1).join(' › '):'';
   h=`<div class="big"><h1>${esc(nm)}</h1><p>${pp?esc(pp)+' · ':''}${cnt}</p>${scBtn}</div>`}
  const hasHB=Object.keys(D.cfg.hb||{}).length>0;
- return `<div class="hb-list-strip"><div id="hb-road-slot">${hbRoadSmall()}</div>${hasHB?`<button type="button" class="tg hb-filter${S.tags.includes('HB Library')?' on':''}" data-at="HB Library">HB 클립</button>`:''}${sampleBadge()}</div>`+h}
+ return `<div class="hb-list-strip"><div id="hb-road-slot">${hbRoadSmall()}</div>${hasHB?`<button type="button" class="tg hb-filter${S.tags.includes('HB Library')?' on':''}" data-at="HB Library">HB 클립</button>`:''}${sampleBadge()}</div>${studioLinks()}`+h}
 function cardHTML(it,i){const pf=it.folders.map(path).find(p=>p[0]&&p[0].startsWith('🎨'));const v=D.verify[it.id];
  const suffix=it.name.includes('· HB v')?it.name.match(/\s*·\s*(HB v\d+(?:\s+고정)?)$/):null,title=suffix?it.name.slice(0,suffix.index):it.name;
  const label=suffix?.[1]||(it.hb?'HB':'');
  const duration=it.dur>=.05?it.dur.toFixed(1)+'s':'';
  const badge=isV(it)?(pendOf(it.id)?'⏳ ':'')+(v?(v[0]=='맞음'?'✓ ':'✕ '):'')+duration:'';
- return `<div class="cd${V.sel.has(it.id)?' sel':''}" data-i="${i}"><div class="th" ${thumbStyle(it)}>${it.hb?`<span class="hb-placeholder">${hbDefault(it)?'썸네일 준비 중':'재생 영상 준비 중'}</span>`:''}<span class="ck"></span>${pf&&!V.selm?`<span class="pfb">${esc(emo(pf[pf.length-1])[0]+' '+pf[1])}</span>`:''}${isV(it)&&badge?`<span class="vd">${badge}</span>`:''}${it.mo?`<span class="mob">✓ 추출완료 ${it.mo}</span>`:''}<div class="sc"><b></b><u></u></div></div>${label?`<p class="hb-card-title"><span>${esc(title)}</span><b class="hb-card-badge">${esc(label)}</b></p>`:`<p>${esc(title)}</p>`}<small>${esc(sub(it))}</small></div>`}
+ return `<div class="cd${V.sel.has(it.id)?' sel':''}" data-i="${i}"><div class="th" ${thumbStyle(it)}>${it.hb?`<span class="hb-placeholder">${hbDefault(it)?'썸네일 준비 중':'재생 영상 준비 중'}</span>`:''}<span class="ck"></span>${pf&&!V.selm?`<span class="pfb">${esc(emo(pf[pf.length-1])[0]+' '+pf[1])}</span>`:''}${isV(it)&&badge?`<span class="vd">${badge}</span>`:''}${it.mo?`<span class="mob">✓ 추출완료 ${it.mo}</span>`:''}${historyBadge(it)}<div class="sc"><b></b><u></u></div></div>${label?`<p class="hb-card-title"><span>${esc(title)}</span><b class="hb-card-badge">${esc(label)}</b></p>`:`<p>${esc(title)}</p>`}<small>${esc(sub(it))}</small></div>`}
 function moreCards(){const g=$('#grid');if(!g)return;const L=V.list,n=Math.min(L.length,V.shown+cols()*12);if(n<=V.shown)return;const tmp=document.createElement('div'),hs=[];for(let i=V.shown;i<n;i++)hs.push(cardHTML(L[i],i));tmp.innerHTML=hs.join('');[...tmp.children].forEach((c,j)=>c._h=hs[j]);paintSheets(tmp);while(tmp.firstChild)g.appendChild(tmp.firstChild);V.shown=n}
 function toolbarHTML(targets){const p=pfInfo();if(!p||targets.some(it=>it.hb))return '';const multi=V.selm,one=!multi&&targets[0];
  const btn=f=>{const [e,t]=emo(f.name);const on=one&&one.folders.includes(f.id);return `<i class="${on?'on':''}" data-pf="${f.id}"><em>${e}</em>${esc(t)}</i>`};
@@ -1712,7 +2206,7 @@ function render(){if(V.view!=='detail'&&hbHintFocus)hbHintClear();const app=$('#
  if(was.view&&was.view!==V.view){if(V.view=='detail')openAnim();else{const m=app.querySelector('.main');if(m&&!ru)m.classList.add('in')}}
  bindDrawer();bindBar();if(V.view=='grid'){if(ru){const ng=$('#grid');ru.style.gridTemplateColumns=ng.style.gridTemplateColumns;ng.replaceWith(ru);syncCards(ru);if(!IOS.has(ru)){ru.querySelectorAll('[data-sheet]').forEach(el=>el._io=0);paintSheets(ru)}}
   else{const want=keep?V._kept:0;V.shown=0;do{moreCards()}while(V.shown<Math.min(V.list.length,want));$('#grid')._sig=sg}
-  $('#grid').scrollTop=keep?(og?y:(V._y||0)):0;$('#grid').onscroll=e=>{if(e.target.scrollTop+e.target.clientHeight>e.target.scrollHeight-Math.max(1600,e.target.clientHeight*3))moreCards()};V._kept=V.shown;bindGrid();if(!ru&&!keep&&$('#grid').animate)$('#grid').animate([{opacity:0},{opacity:1}],{duration:160})}
+  $('#grid').scrollTop=keep?(og?y:(V._y||0)):0;if(S.myNotes)$('#grid').historyStamp=historyStamp();$('#grid').onscroll=e=>{if(e.target.scrollTop+e.target.clientHeight>e.target.scrollHeight-Math.max(1600,e.target.clientHeight*3))moreCards()};V._kept=V.shown;bindGrid();if(!ru&&!keep&&$('#grid').animate)$('#grid').animate([{opacity:0},{opacity:1}],{duration:160})}
  else bindDetail();if(V.stat){statView();if(ost){$('#stat').classList.remove('in');$('#stat').scrollTop=sy}}}
 function renderTop(){const slot=$('#hb-road-slot'),road=hbRoadSmall();if(slot&&slot._road!==road){slot._road=road;slot.innerHTML=road}document.querySelectorAll('.hb-sample-entry').forEach(button=>button.textContent=sampleBadgeTitle());const t=$('#top');if(t&&!V.selm&&document.activeElement!==$('#q'))t.innerHTML=topHTML()}
 // ---------- 상세 ----------
@@ -1868,7 +2362,7 @@ function closeDetail(){hbHintClear();const d=$('#det'),fin=()=>{V._closing=0;V.v
   const a=pg.animate([{transform:'none'},{transform:f2.from}],{duration:270,easing:'cubic-bezier(.3,.7,.2,1)',fill:'forwards'});let done=false;const go=()=>{if(!done){done=true;fin()}};a.onfinish=go;setTimeout(go,330)}
  else{d.classList.add('out');setTimeout(fin,160)}}
 // 뒤로 가기(갤럭시 뒤로 제스처): 열린 것부터 하나씩 닫고, 닫을 게 없으면 앱 종료
-function backOnce(){if($('#sample-reason')){sampleReasonClose();return true}if($('#hb-samples')){sampleClose();return true}if($('#app').classList.contains('hb-sheet-open')){hbCloseReason(V.list[V.cur]);return true}if(hbHintFocus){hbHintClear();return true}if($('.sheet')){document.querySelectorAll('.sheet,.dim:not(.dd)').forEach(x=>x.remove());return true}if(V.pop){V.pop='';V._kept=V.shown;render();return true}if(V.drawer){V.drawer=false;V._kept=V.shown;render();return true}if(V.stat){V.stat=false;V._kept=V.shown;render();return true}
+function backOnce(){if($('#hb-studio-lib')){if(!studioDismiss())studioClose();return true}if($('#sample-reason')){sampleReasonClose();return true}if($('#hb-samples')){sampleClose();return true}if($('#app').classList.contains('hb-sheet-open')){hbCloseReason(V.list[V.cur]);return true}if(hbHintFocus){hbHintClear();return true}if($('.sheet')){document.querySelectorAll('.sheet,.dim:not(.dd)').forEach(x=>x.remove());return true}if(V.pop){V.pop='';V._kept=V.shown;render();return true}if(V.drawer){V.drawer=false;V._kept=V.shown;render();return true}if(V.stat){V.stat=false;V._kept=V.shown;render();return true}
  if(V.view=='detail'){closeDetail();return true}if(V.selm){V.selm=false;V.sel.clear();V._kept=V.shown;render();return true}return false}
 if(!GAS){try{history.replaceState({eg:0},'');history.pushState({eg:1},'')}catch(e){}addEventListener('popstate',()=>{if(backOnce()){try{history.pushState({eg:1},'')}catch(e){}}else history.back()})}
 // ---------- 누름 처리 ----------
@@ -1897,6 +2391,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a],[data-
  if(a=='menu'){V.drawer=true;return render()}
  if(a=='selon'){V.selm=true;V.sel=new Set();V.dragOn=true;V.pop='';return render()}
  if(a=='scope1'){S.scope1=!S.scope1;V._kept=0;save();return render()}
+ if(a=='mynotes'){S.myNotes=!S.myNotes;V._kept=0;save();return render()}
  if(a==='samples'){sampleNotice='';sampleList();return}
  if(a=='stat'){V.stat=true;V.drawer=false;V.pop='';return render()}if(a=='statx'){V.stat=false;return render()}
  if(a=='ok'){V.pop='';act({type:'verify',items:targets.map(t=>t.id),result:'맞음',reason:''},'검수: 맞음'+(targets.length>1?' · '+targets.length+'개':''));autoNext();return}
@@ -1934,13 +2429,13 @@ function combineStatus(pc,relay){
 async function liveStatus(st){try{if(!DRV||!B.ids.root)return st;if(B.liveRoot!==B.ids.root||B.liveId===undefined||(!B.liveId&&Date.now()-(B.liveT||0)>120e3)){B.liveRoot=B.ids.root;B.liveT=Date.now();const f=await B.list(B.ids.root,"name='status_live.json'");B.liveId=f.length===1?f[0].id:''}
  if(B.liveId)return combineStatus(st,await B.get(B.liveId,'json'))}catch(e){B.liveId=undefined}return st}
 async function refresh(first){try{const st=await liveStatus(await B.get(B.ids.status,'json').catch(()=>null));const newer=st&&(!D.status||st.time!=D.status.time);
-  if(st){D.status=st;const dn=doneIds();sampleStatus(st);PEND=PEND.filter(a=>hbValid(a)&&!(dn.has(a.id)&&a.type.startsWith('hb_'))&&!sampleStored(st,a));LS.set('pend',PEND);D.live=true;if(WEB)LS.set('status',st)}
+  if(st){D.status=st;const dn=doneIds();sampleStatus(st);historyReceipt(st);studioReceipt(st);PEND=PEND.filter(a=>hbValid(a)&&!(dn.has(a.id)&&a.type.startsWith('hb_'))&&!sampleStored(st,a));LS.set('pend',PEND);D.live=true;if(WEB)LS.set('status',st)}
   D.unresponsive=!st;
-  const quiet=V.view=='grid'&&!V.selm&&!V.pop&&!V.stat&&!$('#hb-samples')&&document.activeElement!==$('#q');
+  const quiet=V.view=='grid'&&!V.selm&&!V.pop&&!V.stat&&!$('#hb-samples')&&!$('#hb-studio-lib')&&document.activeElement!==$('#q');
   if(first||!D.cfg||(newer&&st.scan_time&&st.scan_time*1>D.time-600&&quiet)){const ix=await B.get(B.ids.index,'json');if(!D.cfg||ix.time!=D.time){if(WEB)CS.put('index',ix);
     if(!D.cfg||quiet){ingest(ix);V._kept=V.shown;render()}else D.next=ix}}
   if(D.next&&quiet){ingest(D.next);D.next=null;V._kept=V.shown;render()}
-  renderTop();const progress=$('#hb-review-progress');if(progress){progress.innerHTML=hbReviewProgress();$('.hb-task-evidence').innerHTML=hbTaskEvidence(V.list[V.cur])}if(V.stat)statView();hbHintRefresh(V.list[V.cur]);sampleRefresh();if(WEB)setTimeout(()=>B.preload(),1500)}catch(e){D.unresponsive=true;renderTop();if(V.stat)statView();if(first)throw e}flush()}
+  renderTop();const progress=$('#hb-review-progress');if(progress){progress.innerHTML=hbReviewProgress();$('.hb-task-evidence').innerHTML=hbTaskEvidence(V.list[V.cur])}if(V.stat)statView();hbHintRefresh(V.list[V.cur]);sampleRefresh();studioRefresh();historyGrid();if(WEB)setTimeout(()=>B.preload(),1500)}catch(e){D.unresponsive=true;renderTop();if(V.stat)statView();if(first)throw e}flush()}
 function setupView(msg){$('#app').innerHTML=`<div id="load" style="display:block"><div id="setup"><img src="hbl-192.png" alt=""><h1>HB Library 연결</h1><p>처음 한 번만 Apps Script 웹 앱 주소를 붙여 넣습니다. 주소는 이 폰에만 저장됩니다.</p><input id="gu" placeholder="https://script.google.com/macros/s/…/exec" inputmode="url" autocomplete="off"><button id="gb">저장하고 시작</button><p class="bad" style="margin-top:10px">${esc(msg||'')}</p></div></div>`;
  $('#gu').value=gasUrl();$('#gb').onclick=()=>{const v=$('#gu').value.trim();if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec/.test(v))return setupView('script.google.com 으로 시작해 /exec 로 끝나는 주소를 넣어 주세요.');try{localStorage.setItem('walk_gas_url',v)}catch(e){}location.reload()}}
 window.onBridge=()=>{renderTop();refresh(!D.cfg).catch(()=>{})};
