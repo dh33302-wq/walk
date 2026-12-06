@@ -1,7 +1,7 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><base target="_top"><title>HB Library</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="hbl-192.png"><link rel="apple-touch-icon" href="hbl-192.png"><meta name="application-name" content="HB Library"><meta name="apple-mobile-web-app-title" content="HB Library">
+<link rel="manifest" href="manifest.webmanifest?v=58"><link rel="icon" href="favicon-48.png?v=58" sizes="48x48"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=58"><meta name="application-name" content="HB Library"><meta name="apple-mobile-web-app-title" content="HB Library">
 <style>
 :root{--bg:#000;--s1:#141416;--s2:#1f1f22;--s3:#2a2a2e;--t1:#f2f2f4;--t2:#9a9aa1;--ac:#d4af37;--ok:#5fd68a;--ng:#ff8f8f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -712,6 +712,11 @@ html.hb-keyboard-open #hb-samples :is(.sample-header,.sample-modes,.sample-trans
 .studio-pose-art:has(.studio-pose-board.studio-ready) .studio-pose-fallback{display:none}
 .studio-pose-cell{position:relative;display:grid;place-items:center;min-width:0;color:#262626;font-size:var(--hb-font-small)}
 .studio-pose-cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom}.studio-pose-cell img:not(.studio-ready){visibility:hidden}
+.studio-pose-missing{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:8px;box-sizing:border-box;text-align:center;overflow:hidden;background:var(--hb-raised);border:1px solid var(--hb-line);border-radius:var(--hb-radius-sm);color:var(--hb-muted)}
+.studio-pose-missing-title{font-size:var(--hb-font-small);font-weight:650;color:var(--hb-muted);line-height:1.25}
+.studio-pose-missing-reason{font-size:.75rem;color:var(--hb-muted);line-height:1.3;overflow-wrap:anywhere;opacity:.9}
+.studio-group-title{grid-column:1/-1;margin:8px 2px 0;font-size:var(--hb-font-heading);font-weight:700;color:var(--hb-text);line-height:1.25}
+.studio-group-title:first-child{margin-top:0}
 .studio-pose-labels{display:block;width:100%;position:relative;min-height:2.7em;font-size:.75rem;color:var(--hb-muted);line-height:1.2;margin-top:4px}
 .studio-pose-labels span{position:absolute;left:var(--pose-label);top:0;width:var(--pose-label-w,43%);transform:translateX(-50%);text-align:center;overflow-wrap:anywhere}
 #studio-lightbox.studio-pose-view{display:flex;flex-direction:column;padding:9px;background:var(--hb-bg);gap:6px}
@@ -747,6 +752,46 @@ html.hb-keyboard-open #hb-samples :is(.sample-header,.sample-modes,.sample-trans
 #hb-detail-layer.hb-detail-flying .gh,#hb-detail-layer.hb-detail-flying .vid .ib,#hb-detail-layer.hb-detail-flying .pg{visibility:hidden}
 #hb-detail-layer.hb-detail-flying #pgr{z-index:5}
 #hb-detail-layer #vid{width:100%;max-height:72dvh;aspect-ratio:16/9;background:var(--hb-bg);border-radius:var(--hb-radius-md)}
+#hb-detail-layer #vid{touch-action:none}
+#hb-detail-layer #vid video{transform-origin:center;will-change:transform}
+#hb-studio-lib .atlas-filters,.atlas-chips,.atlas-tabs{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding:6px;scrollbar-width:none}
+#hb-studio-lib :is(.atlas-filters,.atlas-chips,.atlas-tabs) button{width:auto;min-height:32px;height:32px;padding:0 10px;flex:none;border-radius:16px;font-size:12px}
+#hb-studio-lib :is(.atlas-filters,.atlas-chips,.atlas-tabs) button[aria-pressed=true]{background:#d4af37;color:#111}
+#hb-studio-lib .studio-card-grid{grid-template-columns:repeat(var(--atlas-cols,2),minmax(0,1fr));gap:8px}
+#hb-studio-lib .atlas-card{position:relative;border:0;background:#191919;border-radius:12px;padding:0;min-width:0;text-align:left;color:inherit;overflow:hidden}
+#hb-studio-lib .atlas-picture{display:flex;gap:4px;width:100%;aspect-ratio:60/31;background:rgb(137,137,137);overflow:hidden}
+#hb-studio-lib .atlas-card img{display:block;width:calc((100% - 4px)/2);height:100%;object-fit:contain;background:rgb(137,137,137)}
+#hb-studio-lib .atlas-card img:first-child{object-position:right center}#hb-studio-lib .atlas-card img:nth-child(2){object-position:left center}
+#hb-studio-lib .atlas-card img.atlas-board{width:100%}
+#hb-studio-lib .atlas-card img:only-child{width:100%}
+.atlas-card strong,.atlas-card small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-inline:10px}.atlas-card small{color:#aaa}
+.atlas-badge{position:absolute;top:9px;right:9px;background:#d4af37;color:#111;border-radius:8px;padding:2px 5px;font-size:11px}.atlas-star{position:absolute;top:9px;left:9px;color:#d4af37}
+#hb-studio-lib .atlas-dock{display:flex;align-items:center;gap:6px;padding:7px;background:#211b0b;border:1px solid #a48628;border-radius:12px;min-width:0}
+#hb-studio-lib .atlas-dock button{width:auto;min-width:44px;min-height:44px}.atlas-dock .atlas-open-basket{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+#hb-studio-lib #studio-lightbox.atlas-detail{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;overflow:auto;background:#0c0c0c;padding:8px;gap:6px}
+#hb-studio-lib #studio-lightbox.atlas-detail button{position:relative;inset:auto}
+#hb-studio-lib #studio-lightbox.atlas-detail .atlas-stage [data-sample-toggle]{position:absolute;inset:0}
+.atlas-detail header,.atlas-detail .atlas-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}#hb-studio-lib .atlas-detail header button,#hb-studio-lib .atlas-detail .atlas-nav{width:auto;min-width:44px;min-height:44px}
+.atlas-detail .atlas-stage{position:relative;flex:1;min-height:220px;overflow:hidden;background:rgb(137,137,137);touch-action:none}.atlas-stage img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}.atlas-stage [data-sample-toggle]{position:absolute;inset:0;width:100%;height:100%;opacity:0;touch-action:none}
+.atlas-detail details{font-size:12px;color:#bbb}.atlas-detail .atlas-navrow{display:flex;justify-content:space-between;gap:5px}#hb-studio-lib .atlas-detail .atlas-navrow button{width:auto;min-width:44px;min-height:44px}
+#studio-request .atlas-item{display:flex;gap:6px;align-items:center;border-bottom:1px solid #333;padding:6px 0}.atlas-item img{width:38px;height:44px;object-fit:cover}.atlas-item input{flex:1;min-width:0}.atlas-item button{width:auto!important}
+#hb-studio-lib #studio-request input[type=checkbox]{display:inline-block;width:auto;min-height:0;margin:0 6px 0 0}
+.atlas-compare{display:grid;grid-template-columns:repeat(var(--compare-cols,2),minmax(0,1fr));gap:6px}.atlas-compare div{padding:6px;border:1px solid #444;overflow-wrap:anywhere}.atlas-compare .different{border-color:#d4af37}
+#studio-request .atlas-check{display:inline-flex;align-items:center;min-height:44px;margin-right:12px}.atlas-tabs{flex-wrap:wrap}.atlas-filters{mask-image:linear-gradient(to right,#000 93%,transparent)}
+#hb-studio-lib :is(.atlas-filters,.atlas-chips) button{height:44px;min-width:44px;min-height:44px;border:0;background:linear-gradient(#252525,#252525) center/100% 32px no-repeat;border-radius:16px}
+#hb-studio-lib :is(.atlas-filters,.atlas-chips) button[aria-pressed=true]{color:#111;background:linear-gradient(#d4af37,#d4af37) center/100% 32px no-repeat}
+.atlas-filter-row{display:flex;align-items:center;gap:4px}.atlas-filter-row .atlas-filters{min-width:0;flex:1;mask-image:linear-gradient(to right,#000 88%,transparent)}.atlas-filter-row [data-atlas-count]{flex:none;white-space:nowrap}.atlas-filter-hint{color:#d4af37;font-size:22px;line-height:1;flex:none}
+#hb-studio-lib .atlas-detail summary{display:flex;align-items:center;min-height:44px;cursor:pointer}
+#hb-studio-lib .atlas-detail summary:before{content:'▸';margin-right:6px}#hb-studio-lib .atlas-detail details[open] summary:before{content:'▾'}
+#studio-request label.atlas-check{min-width:44px;min-height:44px;padding:0 12px;border:1px solid #777;border-radius:22px;gap:6px;margin:4px 8px 4px 0}
+#studio-request label.atlas-check:has(input:checked){background:#d4af37;color:#111;border-color:#d4af37}
+#hb-studio-lib #studio-request .atlas-check input[type=checkbox]{width:20px;height:20px;accent-color:#d4af37}
+#studio-request:has(.atlas-compare){padding-bottom:32px}.atlas-tabs [data-atlas-action=compare]{min-width:44px}
+#hb-studio-lib .atlas-dock button:enabled,#hb-studio-lib #studio-lightbox.atlas-detail .atlas-dock button:enabled{background:#302819;color:#f2df9b;border:1px solid #8f7727}
+#hb-studio-lib .studio-pose-button,.studio-pose-stage,.studio-pose-fallback{background:rgb(137,137,137)}.studio-pose-fallback{gap:0;padding:0}.studio-photos{gap:3px}.studio-picture{position:relative}.studio-picture figcaption{position:absolute;bottom:0;left:0;right:0;background:#000a;color:white;margin:0;font-size:10px}
+.hb-task-decisions.has-verdict button[data-hb-decision]{opacity:.55}
+.hb-task-decisions.has-verdict button[data-hb-decision][aria-pressed=true]{opacity:1;background:var(--ac);color:#111;border-color:var(--ac)}
+.hb-verdict-note{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--hb-gold);font-size:12px;margin:2px 0}
 #hb-detail-layer .vid .ps{opacity:1;background:var(--hb-raised)}
 #hb-detail-layer .vid .ps.hb-thumb-ready{background-size:cover}
 #hb-detail-layer .vid .ps .tc{object-fit:contain}
@@ -893,12 +938,16 @@ html.hb-keyboard-open #app.hb-sheet-open #hb-reason-panel{
 html.hb-keyboard-open #hb-verdict{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px}
 html.hb-keyboard-open #hb-verdict :is(.hb-reason-grip,.hb-reason-head,.hb-reason-caption,.hb-keyboard-hint,.hb-recent-notes,#hb-note-fields [data-hb-keyboard]){display:none}
 html.hb-keyboard-open #hb-verdict .hb-reason-entry{display:contents}
-html.hb-keyboard-open #hb-verdict .hb-reason-line{grid-column:1/-1}
+html.hb-keyboard-open #hb-verdict .hb-reason-line{grid-column:1/-1;height:44px;min-height:44px;max-height:44px;align-items:center;flex-wrap:nowrap}
 .hb-reason-line,.hb-sample-reason-line{min-width:0}
+.hb-reason-line{display:flex;height:44px;min-height:44px;max-height:44px;align-items:center;gap:5px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-inline:contain;scrollbar-width:none;touch-action:pan-x;flex-wrap:nowrap}
+.hb-reason-line .hb-reason-no-match{flex:none;white-space:nowrap;margin:0}
+.hb-reason-line :is(.hb-reason-results,.hb-reason-picked){display:contents}
+.hb-reason-line button{flex:none;white-space:nowrap}
 html.hb-keyboard-open :is(.hb-reason-line,.hb-sample-reason-line){display:flex;gap:5px;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none;touch-action:pan-x}
 html.hb-keyboard-open .hb-reason-line :is(.hb-reason-results,.hb-reason-picked){display:contents}
 html.hb-keyboard-open .hb-reason-line button{flex:none;min-height:36px;white-space:nowrap}
-html.hb-keyboard-open #hb-verdict .hb-reason-no-match{display:block;line-height:26px}
+html.hb-keyboard-open #hb-verdict #hb-reason-caption~.hb-reason-line .hb-reason-no-match{display:block;line-height:26px}
 html.hb-keyboard-open #hb-note-fields{display:block}
 html.hb-keyboard-open #hb-note-fields textarea{height:44px;min-height:44px;resize:none}
 html.hb-keyboard-open #hb-verdict .hb-submit{min-height:44px;padding:0 10px}
@@ -929,6 +978,40 @@ html.hb-keyboard-open #hb-samples.hb-sample-revision.sample-keyboard-search .sam
 html.hb-keyboard-open #hb-samples.hb-sample-revision.sample-keyboard-search .sample-compose-row .sample-compose-input{display:none}
 html.hb-keyboard-open #hb-samples.hb-sample-revision .sample-submit{grid-column:2;grid-row:2;min-height:44px}
 
+
+/* B60: keep the inspection stage large and reserve the lower verdict area. */
+html:not(.hb-keyboard-open) #hb-samples:not(.sample-fullscreen) .sample-workspace{grid-template-rows:minmax(0,1fr) auto}
+html:not(.hb-keyboard-open) #hb-samples:not(.sample-fullscreen) .sample-chat{max-height:clamp(156px,27dvh,250px)}
+#hb-samples .sample-stage{align-self:stretch;align-items:stretch;max-height:none;flex:1}
+#hb-samples .sample-stage[data-mode=together]{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
+#hb-samples .sample-stage[data-mode=together] figure:nth-of-type(n+3){display:none}
+#hb-samples .sample-stage figure{height:100%}
+
+
+/* BUILD 61: portrait comparison uses the full width for each video. */
+@media (orientation:portrait){#hb-samples .sample-stage[data-mode=together]{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr))}}
+#hb-samples .sample-modes{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+#hb-samples .sample-modes button{flex:0 0 auto;min-width:44px;white-space:nowrap}
+#hb-studio-lib :is(.atlas-filters,.atlas-chips) button{height:44px;min-height:44px}
+#studio-lightbox details>summary{box-sizing:border-box;min-height:44px;display:flex;align-items:center}
+#studio-lightbox .atlas-nav{min-height:44px;min-width:44px}
+
+
+.weapon-filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px}.weapon-filters label{display:flex;align-items:center;gap:4px}.weapon-filters select{min-height:44px;max-width:180px;background:#252525;color:#fff;border:1px solid #8f7525;border-radius:8px}.weapon-pending,.weapon-notice{color:#ffd46a}.weapon-detail{position:fixed;inset:0;z-index:100;background:#111;color:#eee;padding:12px;overflow:auto}.weapon-detail header{display:flex;justify-content:space-between;align-items:center}.weapon-detail button{min-width:44px;min-height:44px}.weapon-photos{display:flex;background:rgb(137,137,137);gap:0;width:100%;height:min(62vh,600px)}.weapon-photos img{width:50%;height:100%;object-fit:contain}.weapon-photos img:first-child{object-position:right}.weapon-photos img:last-child{object-position:left}
+
+#hb-studio-lib #studio-lightbox.weapon-detail{position:absolute;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;background:#111;overflow:auto;z-index:30}
+#hb-studio-lib #studio-lightbox.weapon-detail header{display:flex;justify-content:space-between;align-items:center}
+#hb-studio-lib #studio-lightbox.weapon-detail button{position:relative;inset:auto}
+#hb-studio-lib #studio-lightbox.weapon-detail .weapon-photos{flex:none;height:auto;aspect-ratio:2/1}
+#hb-studio-lib #studio-lightbox.weapon-detail .weapon-photos img{width:50%;height:100%;object-fit:contain}
+
+#hb-samples .sample-fixed-label{position:absolute;z-index:3;top:4px;left:5px;pointer-events:none;background:#111b;color:#fff;padding:2px 5px;font-size:11px;border-radius:3px;max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hb-samples .sample-stage figure{background:#353535}
+#hb-studio-lib .studio-top nav{overflow-x:auto;scrollbar-width:none}
+#hb-studio-lib .studio-top nav button{flex:1 0 auto;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;padding-inline:8px}
+
+#hb-samples .sample-stage[data-mode=together] figure{justify-self:center}
+#hb-samples .sample-stage[data-zoomed=true] .sample-visual::before{content:'';position:absolute;z-index:2;top:0;left:0;width:min(200px,50%);height:18px;background:#171717;pointer-events:none}
 </style></head><body><div id="app"><div id="load"><img src="hbl-192.png" alt=""></div></div>
 <script>
 'use strict';
@@ -1010,7 +1093,7 @@ const hbView=it=>V.hbItem===it.id?V.hbView:it.hb.default;
 const hbActive=()=>D.status?.agent==='hb-library';
 const hbTime=seconds=>seconds?new Date(seconds*1000).toLocaleString('ko-KR'):'확인된 기록 없음';
 const hbRows=rows=>Object.entries(rows).map(([key,val])=>`<div class="row"><b>${esc(key)}</b><span>${esc(val==null||val===''?'확인 필요':val)}</span></div>`).join('');
-const hbTypes=new Set(['pf_add','pf_remove','verify','memo','extract','hb_verdict','hb_approve','hb_sample_answer','hb_hint_answer','hb_design_request','hb_voice_error']);
+const hbTypes=new Set(['pf_add','pf_remove','verify','memo','extract','hb_verdict','hb_approve','hb_sample_answer','hb_hint_answer','hb_design_request','hb_voice_error','hb_atlas_preferences']);
 const hbValid=action=>hbTypes.has(action.type);
 const hbDefault=it=>it.hb?.views[it.hb.default];
 const hbPlan=()=>[D.status?.roadmap,D.cfg?.roadmap].find(p=>p&&Array.isArray(p.games));
@@ -1059,7 +1142,7 @@ function hbClipHistory(it){
  const records=rows.sort((a,b)=>(b.time||0)-(a.time||0)).filter(row=>{
   if(row.id&&seen.has(row.id))return false;seen.add(row.id);return true;
  });
- const record=row=>`<div class="hb-clip-record"><p><b>${esc(row.result)}</b> · ${row.pending?'보내는 중':'PC 반영 ✓'}${row.view?` · ${esc(hbLabels[row.view]||row.view)}`:''}</p>
+ const record=row=>`<div class="hb-clip-record"><p><b>${esc(row.result)}</b> · ${row.pending?(row.error?'전송 실패 · 다시 보내는 중':'보내는 중'):'PC 반영 ✓'}${row.view?` · ${esc(hbLabels[row.view]||row.view)}`:''}</p>
   ${row.reason?`<p>${esc(row.reason)}</p>`:''}${row.memo&&row.memo!==row.reason?`<p>${esc(row.memo)}</p>`:''}
   ${row.time?`<small>${esc(new Date(row.time).toLocaleString('ko-KR'))}</small>`:''}</div>`;
  return `<h3>내 메모와 판정</h3>${records.length?record(records[0]):'<p>아직 기록이 없습니다.</p>'}
@@ -1077,7 +1160,7 @@ function hbRefreshClipHistory(it){
 const hbPhrases=['이음매에서 속도가 꺾임','발이 바닥에서 미끄러짐','화면에서 무기가 잘림'];
 const hbMemoInput='[data-hb-keyboard-input]';
 const hbMemoAttrs='data-hb-keyboard-input inputmode="text" enterkeyhint="enter" lang="ko"';
-let hbMemoFrame=0,hbMemoHintCount=0;
+let hbMemoFrame=0,hbMemoHintCount=0,hbDetailViewportTimer=0,hbDetailViewportLocked=false,hbDetailViewportWidth=0,hbDetailViewportHeight=0;
 
 function hbMemoEditorOpen(){return !!$('#app.hb-sheet-open,#mm,#rvx,#hb-samples,#hb-studio-lib')}
 
@@ -1211,6 +1294,7 @@ function hbSampleTap(state,index){
 
 function hbFitSample(state){
  if(sampleCompactRevision(state))return;
+ state.stage.classList.remove("hb-sample-fitted"); return;
  const indexes=sampleIndexes(state),stage=state.stage;
  const style=getComputedStyle(stage),columns=state.mode==='together'?style.gridTemplateColumns.split(' ').length:1;
  const gap=parseFloat(style.columnGap)||0,width=(stage.clientWidth-gap*(columns-1))/columns;
@@ -1556,6 +1640,29 @@ function hbKeyboardOpen(button){
 }
 
 function hbMemoViewport(){
+ const root=document.documentElement,view=window.visualViewport;
+ const detail=$('#app.hb-sheet-open #hb-reason-panel:not([hidden])');
+ const keyboard=view&&Math.abs(view.scale-1)<0.02&&root.clientHeight-view.height>80;
+ const editing=document.activeElement?.matches(hbMemoInput);
+ if(hbDetailViewportWidth!==root.clientWidth||hbDetailViewportLocked&&view&&Math.abs(view.height-hbDetailViewportHeight)>2){hbDetailViewportLocked=false;hbDetailViewportWidth=root.clientWidth}
+ if(detail&&keyboard&&editing){
+  if(hbDetailViewportLocked)return;
+  if(hbDetailViewportTimer)return;
+  let previous=null,stableSince=0;
+  const settle=now=>{
+   if(!document.activeElement?.matches(hbMemoInput)||!$('#app.hb-sheet-open #hb-reason-panel:not([hidden])')||root.clientHeight-view.height<=80||Math.abs(view.scale-1)>=0.02){hbDetailViewportTimer=0;hbMemoViewport();return}
+   const value=[view.height,view.offsetTop,root.clientWidth,root.clientHeight];
+   if(!previous||value.some((v,i)=>Math.abs(v-previous[i])>2)){stableSince=now;previous=value}
+   if(now-stableSince>=200){hbDetailViewportTimer=0;hbMemoApplyViewport();hbDetailViewportLocked=true;hbDetailViewportWidth=root.clientWidth;hbDetailViewportHeight=view.height}
+   else hbDetailViewportTimer=requestAnimationFrame(settle);
+  };
+  hbDetailViewportTimer=requestAnimationFrame(settle);
+  return;
+ }
+ cancelAnimationFrame(hbDetailViewportTimer);hbDetailViewportTimer=0;hbDetailViewportLocked=false;
+ hbMemoApplyViewport();
+}
+function hbMemoApplyViewport(){
  if(hbMemoFrame)return;
  hbMemoFrame=requestAnimationFrame(()=>{
   hbMemoFrame=0;
@@ -1854,10 +1961,26 @@ function hbReviewInfo(it){
 function hbReviewProgress(){
  const ready=hbReviewReadyList(),reviews=D.status?.reviews||{};
  const count=ready.filter(item=>hbCurrentVerdict(item,reviews[item.id])).length;
- const pending=waitPend().filter(a=>a.type==='hb_verdict'&&hbCurrentVerdict(D.by[a.item]||{},a)).length;
+ const pending=new Set(waitPend().filter(a=>a.type==='hb_verdict'&&hbCurrentVerdict(D.by[a.item]||{},a)).map(a=>a.item)).size;
  return `<strong>검수 ${hbNum(count)} / ${hbNum(ready.length)}</strong>${pending?`<span>PC 반영 대기 ${hbNum(pending)}건</span>`:''}`;
 }
 
+function hbLatestVerdict(it){
+ const pending=waitPend().filter(a=>a.type==='hb_verdict'&&a.item===it.id&&hbCurrentVerdict(it,a)).at(-1);
+ if(pending)return {...pending,pending:true};
+ const saved=D.status?.reviews?.[it.id];
+ if(hbCurrentVerdict(it,saved))return saved;
+ return (D.status?.review_history||[]).filter(r=>r.kind==='clip'&&r.item===it.id&&hbCurrentVerdict(it,r)).sort((a,b)=>(b.time||0)-(a.time||0))[0]||null;
+}
+function hbUpdateVerdict(it){
+ const record=hbLatestVerdict(it),bar=$('#hb-review');if(!bar)return;
+ const labels={'통과':'✓ 통과함','수정':'✓ 수정 요청함','보류':'✓ 보류함'};
+ const buttons=bar.querySelector('.hb-task-decisions');buttons.classList.toggle('has-verdict',!!record);
+ buttons.querySelectorAll('[data-hb-decision]').forEach(button=>{const selected=record?.result===button.dataset.hbDecision;button.setAttribute('aria-pressed',String(selected));button.textContent=selected?labels[record.result]:button.dataset.hbDecision});
+ const note=bar.querySelector('.hb-verdict-note');note.textContent=record?[(record.pending?(record.err?'전송 실패 · 다시 보내는 중':'보냄 대기'):''),record.result==='수정'?(record.memo||record.reason):''].filter(Boolean).join(' · '):'';note.hidden=!note.textContent;
+ const progress=bar.querySelector('#hb-review-progress');if(progress)progress.innerHTML=hbReviewProgress();
+ const actions=bar.querySelector('.hb-task-actions'),last=V.hbLast;const undo=last&&!last.action.sent&&Date.now()-last.action.t<hbUndoMillis&&!hbPosting.has(last.action.id);if(actions)actions.innerHTML=undo?'<button type="button" data-hb-undo>되돌리기</button>':'';
+}
 function hbTaskbar(it){
  const view=hbView(it);
  const last=V.hbLast;
@@ -1870,7 +1993,7 @@ function hbTaskbar(it){
  <div class="hb-task-meta"><div class="hb-task-line"><span id="hb-review-progress">${hbReviewProgress()}</span><button type="button" id="hb-hint-toggle" aria-controls="hb-hint-sheet" aria-expanded="false" ${hbHintBundle(it)?.hints.length?'':'disabled'}>${hbHintBundle(it)?.hints.length?'AI가 본 곳 '+hbHintBundle(it).hints.length:'AI 지적 없음'}</button><span id="hb-hint-recorded" role="status" hidden></span><span class="hb-task-evidence">${hbTaskEvidence(it)}</span></div><span class="hb-task-actions">
  ${undo?'<button type="button" data-hb-undo>되돌리기</button>':''}
 </span></div>
- <div class="hb-task-decisions">${['통과','수정','보류'].map((result,index)=>`<button type="button" data-hb-decision="${result}" aria-keyshortcuts="${index+1}" ${disabled?'disabled':''}>${result}</button>`).join('')}<button type="button" data-hb-memo aria-label="통과에 메모 추가" ${disabled?'disabled':''}>${hbIcon('pencil')}</button></div>
+ <p class="hb-verdict-note" hidden></p><div class="hb-task-decisions">${['통과','수정','보류'].map((result,index)=>`<button type="button" data-hb-decision="${result}" aria-keyshortcuts="${index+1}" ${disabled?'disabled':''}>${result}</button>`).join('')}<button type="button" data-hb-memo aria-label="통과에 메모 추가" ${disabled?'disabled':''}>${hbIcon('pencil')}</button></div>
  <p id="hb-task-message" role="status" hidden></p></section>`;
 }
 
@@ -2000,7 +2123,8 @@ function hbQueueVerdict(it,result,reason='',memo='',dismissed=null){
  const pending=waitPend().filter(a=>a.type==='hb_verdict');
  const next=[...ready.slice(here+1),...ready.slice(0,here)].find(item=>item.id!==it.id&&
   !hbCurrentVerdict(item,D.status?.reviews?.[item.id])&&!pending.some(a=>a.item===item.id&&hbCurrentVerdict(item,a)));
- if(next)hbGotoReview(next);else{render();hbTaskMessage('대기 클립을 모두 확인했습니다.')}
+ if(result==='수정'){if($('#hb-reason-panel:not([hidden])'))hbCloseReason(it);hbUpdateVerdict(it);hbRefreshClipHistory(it)}
+ else if(next)hbGotoReview(next);else{render();hbTaskMessage('대기 클립을 모두 확인했습니다.')}
  setTimeout(()=>{
   if(V.hbLast?.action===action){V.hbLast=null;$('[data-hb-undo]')?.remove()}
   flush();
@@ -2134,7 +2258,7 @@ function sampleChatHTML(row,readOnly){
  ${readOnly?'':`<div class="sample-compose"><div class="sample-context"><label hidden>대상 <select id="sample-chat-target" aria-label="메모 대상" data-sample-chat-ready disabled>
  <option value="all">전체</option>${row.clips.map((clip,i)=>`<option value="${'ABC'[i]}">${'ABC'[i]}</option>`).join('')}</select></label>
  <div class="sample-targets" role="group" aria-label="메모 대상">${['all',...'ABC'.slice(0,row.clips.length)].map(target=>`<button type="button" data-sample-target="${target}" data-sample-chat-ready disabled aria-pressed="${target==='all'}">${target==='all'?'전체':target}</button>`).join('')}</div>
- <button type="button" data-sample-action="range-start" data-sample-chat-ready disabled>${hbIcon('chevron-left')} 시작 <span data-sample-range-live></span></button><button type="button" data-sample-action="range-end" data-sample-chat-ready disabled>${hbIcon('chevron-right')} 끝 <span data-sample-range-live></span></button><span class="sample-stamp" aria-live="polite"></span></div>
+ <button type="button" data-sample-action="range-start" data-sample-chat-ready disabled>${hbIcon('chevron-left')} 구간 시작</button><button type="button" data-sample-action="range-end" data-sample-chat-ready disabled>${hbIcon('chevron-right')} 구간 끝</button><span class="sample-stamp" aria-live="polite"></span></div>
 
  <div class="sample-compose-row"><div class="sample-compose-input"><textarea id="sample-memo" ${hbMemoAttrs} rows="1" maxlength="4000" aria-label="표본 메모" placeholder="영상 보면서 메모" data-sample-chat-ready disabled></textarea></div>
  ${hbKeyboardButton('sample-memo',true)}<button type="button" data-sample-action="note-add" data-sample-chat-ready disabled>추가</button></div>
@@ -2284,7 +2408,20 @@ function sampleZoomBox(state,index){
  return fit>0?{width,height,contentWidth:mediaWidth*fit,contentHeight:mediaHeight*fit}:null;
 }
 
+function sampleSizeFigures(state){
+ const stage=state.stage;if(!stage||state.mode!=='together')return;
+ const vertical=matchMedia('(orientation:portrait)').matches,rect=stage.getBoundingClientRect(),gap=parseFloat(getComputedStyle(stage).gap)||0;
+ const cellHeight=vertical?(rect.height-gap)/2:rect.height,cellWidth=vertical?rect.width:(rect.width-gap)/2;
+ for(const [i,view] of state.views.entries()){
+  const figure=view.parentElement,video=state.videos[i];if(!video.videoWidth||!video.videoHeight)continue;
+  const caption=figure.querySelector('figcaption')?.offsetHeight||0;
+  const fitted=Math.max(1,cellHeight-caption)*video.videoWidth/video.videoHeight;
+  const scale=Math.max(1,state.zoom.scale),ratio=video.videoWidth/video.videoHeight;figure.style.width=Math.min(cellWidth,fitted*scale)+'px';figure.style.height=Math.min(cellHeight,cellWidth/ratio*scale+caption)+'px';
+ }
+}
+
 function sampleZoomMeasure(state){
+ if(!state.picture)sampleSizeFigures(state);
  state.zoom.boxes=state.views.map((_,index)=>sampleZoomBox(state,index));
  sampleZoomPaint(state);
 }
@@ -2294,6 +2431,7 @@ function sampleZoomPaint(state){
  if(zoom.paint)return;
  zoom.paint=requestAnimationFrame(()=>{
   zoom.paint=0;if(sampleSession!==state&&studioState.poseZoom!==state)return;
+  if(!state.picture){sampleSizeFigures(state);zoom.boxes=state.views.map((_,i)=>sampleZoomBox(state,i));const box=zoom.boxes[0];if(box&&zoom.scale>1){const mx=Math.max(0,(zoom.scale*box.contentWidth-box.width)/(2*box.contentWidth)),my=Math.max(0,(zoom.scale*box.contentHeight-box.height)/(2*box.contentHeight));zoom.x=Math.max(-mx,Math.min(mx,zoom.x));zoom.y=Math.max(-my,Math.min(my,zoom.y))}}
   for(const [index,video] of state.videos.entries()){
    const box=zoom.boxes[index];
    if(!box||zoom.scale===1){video.style.transform='';continue}
@@ -2358,6 +2496,7 @@ const sampleZoomOwner=event=>event.target.closest('#studio-lightbox')?studioStat
 function sampleZoomDown(event){
  const state=sampleZoomOwner(event),button=event.target.closest('[data-sample-toggle]');
  if(!button||!state?.ready||event.button!==0||event.pointerType==='mouse')return;
+ state.autoZoomCancelled=true;state.autoZoomActive=false;
  const {zoom}=state;
  if(zoom.pointers.size>=2)return;
  if(!zoom.pointers.size){
@@ -2384,7 +2523,7 @@ function sampleZoomMove(event){
  if(!gesture.used&&Math.hypot(dx,dy)<7)return;
  gesture.used=true;sampleZoomClearTap(zoom);
  if(zoom.pointers.size===1&&gesture.scale===1)return;
- const scale=zoom.pointers.size===2&&gesture.start.distance>0?Math.max(1,Math.min(6,gesture.scale*point.distance/gesture.start.distance)):gesture.scale;
+ const scale=zoom.pointers.size===2&&gesture.start.distance>0?Math.max(1,Math.min(state.atlas?4:6,gesture.scale*point.distance/gesture.start.distance)):gesture.scale;
  const box=gesture.box,ratio=scale/gesture.scale;
  const startX=(gesture.start.x-gesture.centerX)/box.contentWidth,startY=(gesture.start.y-gesture.centerY)/box.contentHeight;
  sampleZoomSet(state,scale,startX+(gesture.x-startX)*ratio+dx/box.contentWidth,
@@ -2401,20 +2540,71 @@ function sampleZoomEnd(event){
  if(!gesture.used&&event.timeStamp-gesture.started<600)sampleZoomTap(state,{x:event.clientX,y:event.clientY});
 }
 
+function sampleApplySubjectBounds(state,bounds,index=0,tracking=false){
+ const box=sampleZoomBox(state,index);if(!box||!bounds)return;
+ const [x,y,w,h]=bounds,scale=Math.max(1,Math.min(tracking?2.2:1.4,box.width/(box.contentWidth*(tracking?w:2*Math.max(.5-x,x+w-.5))),(tracking?.62:1.03)*box.height/(box.contentHeight*h)));
+ const tx=(.5-x-w/2)*scale,ty=(.5-y-h/2)*scale,alpha=tracking?.2:1;
+ sampleZoomSet(state,state.zoom.scale+(scale-state.zoom.scale)*alpha,state.zoom.x+(tx-state.zoom.x)*alpha,state.zoom.y+(ty-state.zoom.y)*alpha,box);
+}
 function sampleZoomSubject(state){
- const indexes=sampleIndexes(state),index=indexes.includes(state.lastTile)?state.lastTile:indexes[0];
- const box=sampleZoomBox(state,index);if(!box)return;
- const bounds=state.row.clips[index].subject_bounds;
- let scale=2.5,x=.5,y=.66;
- if(Array.isArray(bounds)&&bounds.length===4&&bounds.every(Number.isFinite)){
-  const [left,top,width,height]=bounds;
-  if(left>=0&&top>=0&&width>0&&height>0&&left+width<=1&&top+height<=1){
-   scale=Math.max(1,Math.min(6,.8*box.width/(box.contentWidth*width),.8*box.height/(box.contentHeight*height)));
-   x=left+width/2;y=top+height/2;
+ const index=state.mode==='single'?state.selected:0;
+ if(index===2){sampleZoomSet(state,1,0,0);return}
+ const bounds=state.autoSubjectBounds||state.row.clips[index]?.subject_bounds;
+ sampleZoomClearTap(state.zoom);sampleApplySubjectBounds(state,bounds,index);
+}
+function sampleUnionBounds(bounds){
+ if(!bounds.length)return null;
+ let x=1,y=1,r=0,b=0;
+ for(const [a,c,w,h] of bounds){x=Math.min(x,a-.015);y=Math.min(y,c-.015);r=Math.max(r,a+w+.015);b=Math.max(b,c+h+.015)}
+ const cx=(x+r)/2,cy=(y+b)/2,w=Math.max(.35,r-x),h=Math.max(.55,b-y);
+ x=Math.max(0,cx-w/2);y=Math.max(0,cy-h/2);r=Math.min(1,cx+w/2);b=Math.min(1,cy+h/2);
+ return [x,y,r-x,b-y];
+}
+async function sampleMotionBounds(state,index){
+ const supplied=state.row.clips[index]?.subject_bounds;
+ if(Array.isArray(supplied)&&supplied.length===4&&supplied.every(Number.isFinite)&&supplied[0]>=0&&supplied[1]>=0&&supplied[2]>0&&supplied[3]>0&&supplied[0]+supplied[2]<=1&&supplied[1]+supplied[3]<=1)return {bounds:supplied,frames:[]};
+ const probe=document.createElement('video');probe.muted=true;probe.preload='auto';probe.src=state.videos[index].src;
+ const canvas=document.createElement('canvas');canvas.width=128;canvas.height=72;const ctx=canvas.getContext('2d',{willReadFrequently:true});if(!ctx)return null;
+ const wait=type=>new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('timeout')),3000);probe.addEventListener(type,()=>{clearTimeout(timer);resolve()},{once:true});probe.addEventListener('error',()=>{clearTimeout(timer);reject(Error('video error'))},{once:true})});
+ try{
+  await wait('loadeddata');let first=null,mask=new Uint8Array(canvas.width*canvas.height),color=new Uint8Array(canvas.width*canvas.height),frames=[];
+  for(let i=0;i<20;i++){
+   if(sampleSession!==state||state.autoZoomCancelled)return null;
+   if(i){probe.currentTime=Math.min(probe.duration-.02,probe.duration*i/20);await wait('seeked')}
+   ctx.drawImage(probe,0,0,canvas.width,canvas.height);const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+   const frameColor=new Uint8Array(canvas.width*canvas.height);for(let y=4;y<canvas.height;y++)for(let x=0;x<canvas.width;x++){const k=y*canvas.width+x,j=k*4;if(Math.max(pixels[j],pixels[j+1],pixels[j+2])-Math.min(pixels[j],pixels[j+1],pixels[j+2])>26)frameColor[k]=1}
+   frames.push(frameColor);
+   if(!first){first=new Uint8ClampedArray(pixels);continue}
+   for(let y=4;y<canvas.height;y++)for(let x=0;x<canvas.width;x++){const k=y*canvas.width+x,j=k*4,d=Math.abs(pixels[j]-first[j])+Math.abs(pixels[j+1]-first[j+1])+Math.abs(pixels[j+2]-first[j+2]),sat=Math.max(pixels[j],pixels[j+1],pixels[j+2])-Math.min(pixels[j],pixels[j+1],pixels[j+2]);if(d>100)mask[k]=1;if(sat>26)color[k]=1}
   }
- }
- sampleZoomClearTap(state.zoom);
- sampleZoomSet(state,scale,(.5-x)*scale,(.5-y)*scale,box);
+  const w=canvas.width,h=canvas.height;
+  const measure=bits=>{let left=w,top=h,right=-1,bottom=-1,count=0;for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){let n=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)n+=bits[(y+dy)*w+x+dx];if(n>=4){left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);count++}}return right<left?null:{bounds:[left/w,top/h,(right-left+1)/w,(bottom-top+1)/h],count}};
+  const motion=measure(mask),foreground=measure(color);
+  // A small moving coloured item is insufficient evidence of a whole subject.
+  if(foreground&&foreground.count>100&&foreground.bounds[2]>=.10&&foreground.bounds[3]>=.25)return {bounds:foreground.bounds,frames:frames.map(bits=>{const v=measure(bits);return v&&v.count>=8?v.bounds:null})};
+  return motion?{bounds:motion.bounds,frames:[]}:null;
+ }catch(error){console.warn('sample bounds unavailable',error);return null}finally{probe.removeAttribute('src');probe.load()}
+}
+async function sampleAutoZoom(state){
+ const results=await Promise.all(state.videos.slice(0,2).map((_,i)=>sampleMotionBounds(state,i)));
+ if(sampleSession!==state||state.autoZoomCancelled)return;
+ state.autoSubjectBounds=sampleUnionBounds(results.filter(Boolean).map(r=>r.bounds));
+ if(!state.autoSubjectBounds)return;
+ state.autoZoomActive=true;sampleApplySubjectBounds(state,state.autoSubjectBounds,0);
+ const items=results.map(r=>r?.frames||[]),valid=items.flat().filter(Boolean),heights=valid.map(r=>r[3]).sort((a,b)=>a-b);
+ state.autoTrackEnabled=items.length===2&&items.every(a=>a.length===20)&&valid.length>=28&&state.autoSubjectBounds[2]<.50&&heights[Math.floor(heights.length/2)]<.45;
+ if(state.autoTrackEnabled)state.autoSubjectFrames=items;
+}
+
+function sampleTrackSubject(state){
+ if(!state.autoTrackEnabled||!state.autoZoomActive||state.mode!=='together'||!state.playing)return;
+ const i=Math.min(19,Math.max(0,Math.floor(state.time/state.length*20))),sources=[];
+ for(const frames of state.autoSubjectFrames){for(let j=Math.max(0,i-1);j<=Math.min(19,i+1);j++)if(frames[j])sources.push(frames[j])}
+ if(!sources.length)return;
+ let x=1,y=1,r=0,b=0;for(const [a,c,w,h] of sources){x=Math.min(x,a-.04);y=Math.min(y,c-.04);r=Math.max(r,a+w+.04);b=Math.max(b,c+h+.04)}
+ const center=(x+r)/2,width=Math.max(.35,r-x);x=Math.max(0,center-width/2);r=Math.min(1,center+width/2);y=Math.max(0,y);b=Math.min(1,b);
+ const bounds=[x,y,r-x,Math.max(.25,b-y)];state.currentSubjectBounds=bounds;
+ sampleApplySubjectBounds(state,bounds,0,true);
 }
 
 function sampleFullscreen(state,enabled,requestNative=true){
@@ -2559,6 +2749,13 @@ function sampleRelated(row){
   `<button type="button" data-sample-id="${esc(candidate.id)}">${esc(candidate.question)} · ${esc(sampleChoice(candidate,candidate.answer?.choice))}</button>`).join('')}</details>`:'';
 }
 
+function sampleFrameButtons(row){
+ const fps=row.clips[0]?.fps||row.fps||30, frames=new Set();
+ for(const marker of row.markers||[])if(Number.isFinite(marker.seconds))frames.add(Math.max(1,Math.round(marker.seconds*fps)+1));
+ for(const point of row.watch_points||[])for(const match of String(point).matchAll(/\bf\s*(\d+)/gi))frames.add(Number(match[1]));
+ return [...frames].slice(0,5).map(frame=>`<button type="button" data-sample-marker="${(frame-1)/fps}" aria-label="f${frame} 문제 프레임으로 이동">f${frame} 이동</button>`).join('');
+}
+
 function sampleOpen(row,readOnly=false,chat=null){
  if(!row||!['ready','answered'].includes(row.state)||!row.clips?.length)return sampleList();
  readOnly=readOnly||row.state==='answered'||!!samplePending(row);
@@ -2571,12 +2768,12 @@ function sampleOpen(row,readOnly=false,chat=null){
  <div class="sample-summary-more"><details><summary>보는 포인트 · ${esc(row.work_item)}</summary><p>${esc(row.requested_by)} · 마감 ${esc(new Date(row.deadline).toLocaleString('ko-KR'))}</p>
  <ul>${(row.watch_points||[]).map(point=>`<li>${esc(point)}</li>`).join('')}</ul><div class="sample-cues" data-sample-cues></div></details>${sampleRelated(row)}</div></div>
  <div class="sample-workspace"><section class="sample-media" aria-label="비교 영상"><div class="sample-stage" data-mode="together" data-count="${row.clips.length}">
- ${row.clips.map((clip,index)=>`<figure data-sample-video="${index}"><div class="sample-visual"><video loop muted playsinline preload="auto" disablepictureinpicture aria-label="${esc(clip.label)}"></video><button type="button" data-sample-toggle="${index}" aria-label="${esc(clip.label)} 재생·멈춤" disabled></button><span class="hb-play-feedback" aria-hidden="true"></span></div><figcaption data-clip="${'ABC'[index]}"><span>${'ABC'[index]} · ${esc(sampleClipLabel(clip,index))}</span><output class="sample-frame" data-sample-frame aria-live="off"></output></figcaption></figure>`).join('')}
+ ${row.clips.map((clip,index)=>`<figure data-sample-video="${index}"><span class="sample-fixed-label">${'ABC'[index]} · ${esc(sampleClipLabel(clip,index))}</span><div class="sample-visual"><video loop muted playsinline preload="auto" disablepictureinpicture aria-label="${esc(clip.label)}"></video><button type="button" data-sample-toggle="${index}" aria-label="${esc(clip.label)} 재생·멈춤" disabled></button><span class="hb-play-feedback" aria-hidden="true"></span></div><figcaption data-clip="${'ABC'[index]}"><span>${'ABC'[index]} · ${esc(sampleClipLabel(clip,index))}</span><output class="sample-frame" data-sample-frame aria-live="off"></output></figcaption></figure>`).join('')}
  <div id="sample-loading" aria-live="polite">비공개 영상 불러오는 중…</div></div>
  <div class="sample-controls">
  <div class="sample-modes" role="group" aria-label="비교 방식">${row.clips.length>1?'<button type="button" data-sample-action="together" aria-pressed="true">나란히</button>':''}
  ${row.clips.map((clip,index)=>`<button type="button" data-sample-clip="${index}" aria-label="${esc(clip.label)} 영상만 보기" aria-pressed="false">${'ABC'[index]}</button>`).join('')}
- ${row.clips.length>1?'<button type="button" data-sample-action="overlay" aria-pressed="false">겹쳐 보기</button>':''}</div>
+ ${row.clips.length>1?'<button type="button" data-sample-action="overlay" aria-pressed="false">겹쳐 보기</button>':''}${sampleFrameButtons(row)}</div>
  <div class="sample-timeline" hidden><div id="sample-markers"></div><input id="sample-seek" type="range" min="0" value="0" step="any" disabled><output id="sample-timing"></output></div>
  <div class="sample-transport" hidden><button type="button" data-sample-step="-1" aria-label="이전 프레임">−1f</button>
  <button type="button" data-sample-step="1" aria-label="다음 프레임">+1f</button></div>
@@ -2603,7 +2800,7 @@ function sampleOpen(row,readOnly=false,chat=null){
   state.views.forEach(view=>state.zoomObserver.observe(view));
   sampleRenderCues(state);sampleRenderChat(state);
   sampleMode(state,state.mode,state.mode==='single'?state.selected:state.over);
-  samplePlay(state);
+  samplePlay(state);sampleAutoZoom(state);
  }).catch(()=>{
   if(sampleSession!==state)return;
   $('#sample-loading').innerHTML='영상 준비 또는 동기화 확인 필요 <button type="button" data-sample-action="retry">다시 불러오기</button>';
@@ -2631,7 +2828,7 @@ async function sampleLoad(state,clip,index){
  });
 }
 
-const sampleIndexes=state=>state.mode==='single'?[state.selected]:state.mode==='overlay'?[0,state.over]:state.videos.map((_,index)=>index);
+const sampleIndexes=state=>state.mode==='single'?[state.selected]:state.mode==='overlay'?[0,state.over]:state.videos.slice(0,2).map((_,index)=>index);
 const sampleRateKey=state=>state.mode==='single'?state.selected:state.mode;
 const sampleRate=state=>state.rates[sampleRateKey(state)]||1;
 const sampleFps=(state,index)=>state.row.clips[index]?.fps||state.row.fps||30;
@@ -2647,14 +2844,13 @@ function sampleTimeText(time){
 
 function sampleRenderTime(state){
  for(const index of sampleIndexes(state)){
-  const {frame,fps,seconds}=sampleStamp(state,index),video=state.videos[index];
+  const {frame,fps,seconds}=sampleStamp(state,state.mode==='together'?state.master:index),video=state.videos[index];
   const text=`f${frame} / ${Math.max(1,Math.round(video.duration*fps))} · ${sampleTimeText(seconds)}`;
   if(state.frameLabels[index].value!==text)state.frameLabels[index].value=text;
  }
  if(!state.readOnly){const focus=sampleStamp(state,sampleAnchor(state));const text='f'+focus.frame;
   if(state.rangeFrameLabel!==text){state.rangeFrameLabel=text;state.panel.querySelectorAll('[data-sample-range-live]').forEach(el=>el.textContent=text)}
  }
- if(state.mode==='together')return;
  const time=state.mode==='single'?state.videos[state.selected].currentTime:state.time;
  const fps=sampleFps(state,state.master),total=Math.max(1,Math.round(state.length*fps));
  const frame=Math.min(total,1+Math.floor(time*fps+0.001));
@@ -2662,7 +2858,7 @@ function sampleRenderTime(state){
 }
 
 function sampleSeek(state,time){
- if(!state?.ready||state.mode==='together')return;
+ if(!state?.ready)return;
  state.time=Math.min(state.length,Math.max(0,time));
  for(const index of sampleIndexes(state)){
   const video=state.videos[index],position=Math.min(video.duration,sampleOffset(state,index)+state.time);
@@ -2694,7 +2890,7 @@ function sampleStartVideos(state){
  const version=state.playVersion,indexes=sampleIndexes(state);
  for(const index of indexes){
   const video=state.videos[index];video.playbackRate=sampleRate(state);
-  if(state.mode==='overlay'&&state.time+sampleOffset(state,index)>=video.duration)continue;
+  if(state.mode!=='single'&&state.time+sampleOffset(state,index)>=video.duration)continue;
   if(video.ended&&state.mode!=='overlay')video.currentTime=0;
   video.play().catch(()=>{
    if(sampleSession===state&&state.playVersion===version&&indexes.every(key=>state.videos[key].paused))samplePause(state);
@@ -2704,10 +2900,10 @@ function sampleStartVideos(state){
 
 function sampleClock(state){
  if(sampleSession!==state||!state.playing)return;
- if(state.mode==='overlay'){
+ if(state.mode==='overlay'||state.mode==='together'){
   const master=state.videos[state.master];
   state.time=Math.max(0,Math.min(state.length,master.currentTime-sampleOffset(state,state.master)));
-  if(master.ended){sampleSeek(state,0);sampleStartVideos(state)}
+  if(master.ended||state.time>=state.length-.002){sampleSeek(state,0);sampleStartVideos(state)}
   else for(const index of sampleIndexes(state)){
    if(index===state.master)continue;
    const video=state.videos[index],aim=Math.min(video.duration,state.time+sampleOffset(state,index));
@@ -2716,14 +2912,14 @@ function sampleClock(state){
    if(video.paused)video.play().catch(()=>{});
   }
  }
- sampleRenderTime(state);state.animation=requestAnimationFrame(()=>sampleClock(state));
+ sampleTrackSubject(state);sampleRenderTime(state);state.animation=requestAnimationFrame(()=>sampleClock(state));
 }
 
 function samplePlay(state){
  if(!state?.ready)return;
  if(state.playing){samplePause(state);return}
  sampleStopHold(state);
- if(state.mode==='overlay'&&state.time>=state.length)sampleSeek(state,0);
+ if(state.mode!=='single'&&state.time>=state.length)sampleSeek(state,0);
  state.playing=true;state.playVersion++;samplePlaybackControls(state);sampleStartVideos(state);
  state.animation=requestAnimationFrame(()=>sampleClock(state));
 }
@@ -2736,7 +2932,8 @@ function sampleMode(state,mode,selected,resumeAt){
  state.mode=mode;
  if(mode==='overlay'&&Number.isInteger(selected))state.over=selected===0?1:selected;
  if(mode==='single'&&Number.isInteger(selected))state.selected=selected;
- const stage=$('.sample-stage');stage.dataset.mode=mode;
+ if(mode==='single'&&state.selected===2&&state.autoZoomActive){state.autoZoomCancelled=true;state.autoZoomActive=false;sampleZoomSet(state,1,0,0)}
+ const stage=$('.sample-stage');stage.dataset.mode=mode;if(mode!=='together')state.views.forEach(v=>{v.parentElement.style.width='';v.parentElement.style.height='' });
  stage.querySelectorAll('figure').forEach((el,index)=>{
   el.classList.toggle('selected',mode==='single'?index===state.selected:index===0||index===state.over);
   el.classList.toggle('over',mode==='overlay'&&index===state.over);
@@ -2747,16 +2944,16 @@ function sampleMode(state,mode,selected,resumeAt){
   button.setAttribute('aria-pressed',on);
  });
  if(!state.ready)return;
- state.videos.forEach((video,index)=>{video.loop=mode!=='overlay';video.autoplay=sampleIndexes(state).includes(index)});hbFitSample(state);
- if(mode!=='together'){
+ state.videos.forEach((video,index)=>{video.loop=mode==='single';video.autoplay=sampleIndexes(state).includes(index)});hbFitSample(state);
+ {
   const indexes=sampleIndexes(state),duration=index=>state.videos[index].duration-sampleOffset(state,index);
-  state.master=indexes.reduce((best,index)=>duration(index)>duration(best)?index:best);
+  state.master=indexes.reduce((best,index)=>(mode==='overlay'?duration(index)>duration(best):duration(index)<duration(best))?index:best);
   state.length=duration(state.master);const shift=mode==='single'?state.row.clips[state.selected].offset||0:0;
   const seek=$('#sample-seek');seek.max=state.length;
   seek.setAttribute('aria-label',mode==='single'?`${'ABC'[state.selected]} 영상 재생 위치`:'겹쳐 보기 재생 위치');
   $('#sample-markers').innerHTML=(state.row.markers||[]).filter(mark=>mark.seconds+shift<=state.length).map(mark=>
    `<button type="button" data-sample-marker="${mark.seconds+shift}" aria-label="${esc(mark.label)}로 이동" title="${esc(mark.label)}" style="left:${(mark.seconds+shift)/state.length*100}%"></button>`).join('');
-  if(mode==='overlay'||resumeAt!==undefined)sampleSeek(state,resumeAt??0);
+  if(mode!=='single'||resumeAt!==undefined)sampleSeek(state,resumeAt??0);
  }
  sampleRenderTime(state);samplePlaybackControls(state);if(wasPlaying)samplePlay(state);
 }
@@ -2770,8 +2967,7 @@ function sampleStep(state,step){
  if(!state?.ready)return;
  if(state.playing)samplePause(state);
  if(state.mode==='together'){
-  state.videos.forEach((video,index)=>sampleSeekVideo(video,sampleStepTime(video.currentTime,video.duration,sampleFps(state,index),step)));
-  sampleRenderTime(state);
+  sampleSeek(state,sampleStepTime(state.time,state.length,sampleFps(state,state.master),step));
  }
  else{
   const time=state.mode==='single'?state.videos[state.selected].currentTime:state.time;
@@ -2879,8 +3075,8 @@ function sampleClick(event){
  if(key==='list')return sampleList();
  if(key==='question')return button.setAttribute('aria-expanded',String(button.getAttribute('aria-expanded')!=='true'));
  if(key==='fullscreen')return sampleFullscreen(state,!state.fullscreen);
- if(key==='zoom-subject')return sampleZoomSubject(state);
- if(key==='zoom-reset'){sampleZoomClearTap(state.zoom);return sampleZoomSet(state,1,0,0)}
+ if(key==='zoom-subject'){state.autoZoomCancelled=true;state.autoZoomActive=false;return sampleZoomSubject(state)}
+ if(key==='zoom-reset'){state.autoZoomCancelled=true;state.autoZoomActive=false;sampleZoomClearTap(state.zoom);return sampleZoomSet(state,1,0,0)}
  if(key==='retry')return sampleOpen(D.status.samples[state.row.id],state.readOnly,state.chat);
  if(key==='together'||key==='overlay')return sampleMode(state,key,state.mode==='single'?state.selected:undefined);
  if(key==='slow'){
@@ -2982,8 +3178,109 @@ const studioCards=()=>studioData().characters||[];
 const studioChoice=id=>studioDraft[id]||{elements:[],note:''};
 const studioSelected=()=>studioCards().filter(card=>studioChoice(card.id).elements.some(el=>card.elements.includes(el)));
 const studioSave=()=>LS.set('studio_draft',studioDraft);
-const studioTitle={cards:'캐릭터 도감',designs:'디자인 요청',combo:'콤보'};
+const studioTitle={weapons:'\uBB34\uAE30 \uB3C4\uAC10',cards:'캐릭터 도감',designs:'디자인 요청',combo:'콤보'};
 const studioSelect=id=>studioDraft[id]||(studioDraft[id]={elements:[],note:''});
+let atlasDevice=LS.get('atlas_device_id',null);if(typeof atlasDevice!=='string'||!/^[a-f0-9-]{36}$/.test(atlasDevice)){atlasDevice=crypto.randomUUID();LS.set('atlas_device_id',atlasDevice)}
+const atlasFreshId=()=>`p_${crypto.randomUUID()}`;
+function atlasSanitize(raw){
+ const value=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:{};
+ const plans=Array.isArray(value.plans)?value.plans.filter(p=>p&&typeof p==='object'&&Array.isArray(p.items)).slice(0,5000):[];
+ const active=Number.isInteger(value.active)?Math.max(0,Math.min(value.active,Math.max(0,plans.length-1))):0;
+ return {...value,updated:Number.isSafeInteger(value.updated)&&value.updated>=0?value.updated:0,active,
+  plans:plans.length?plans.map((p,i)=>({...p,id:typeof p.id==='string'&&/^[\w:.-]{1,150}$/.test(p.id)?p.id:`m_${atlasDevice}_${i}`,name:typeof p.name==='string'?(p.name.trim().slice(0,80)||'이름 없는 안'):'이름 없는 안',note:typeof p.note==='string'?p.note.slice(0,4000):'',items:p.items.filter(x=>x&&typeof x.char_id==='string'&&typeof x.element==='string'&&typeof x.reference_id==='string').slice(0,150).map(x=>({char_id:x.char_id.slice(0,150),element:x.element.slice(0,80),reference_id:x.reference_id.slice(0,150),note:typeof x.note==='string'?x.note.slice(0,4000):''}))})):[{id:atlasFreshId(),name:'A안',items:[],sent:false}],
+  favorites:Array.isArray(value.favorites)?value.favorites.filter(v=>typeof v==='string'):[],folders:Object.assign(Object.create(null),value.folders&&typeof value.folders==='object'&&!Array.isArray(value.folders)?Object.fromEntries(Object.entries(value.folders).filter(([k,v])=>typeof k==='string'&&Array.isArray(v))):{}),cols:[2,3].includes(Number(value.cols))?Number(value.cols):2};
+}
+let atlas=atlasSanitize(LS.get('atlas_b58',null));
+// 예전 기기에서 사용하던 legacy-i는 기기별로 복사해 충돌을 막는다. 서버의 옛 항목은 삭제하지 않는다.
+const atlasMigrated=new Map(),atlasExisting=new Set(atlas.plans.filter(p=>!/^legacy-\d+$/.test(p.id)).map(p=>p.id));
+atlas.plans=atlas.plans.filter(p=>{if(!/^legacy-\d+$/.test(p.id))return true;const old=p.id,id=`m_${atlasDevice}_${old.slice(7)}`;atlasMigrated.set(old,id);if(atlasExisting.has(id))return false;p.id=id;atlasExisting.add(id);return true});
+if(atlas.sync?.plans)for(const [old,id] of atlasMigrated){const row=atlas.sync.plans[old];if(row&&!Object.hasOwn(atlas.sync.plans,id))atlas.sync.plans[id]={...row,id};atlas.sync.plans[old]={id:old,deleted:true,updatedAt:Math.max(Date.now(),(Number(row?.updatedAt)||0)+1,(Number(atlas.updated)||0)+1)}}
+if(!atlas.plans.length)atlas.plans=[{id:atlasFreshId(),name:'A\uC548',items:[],sent:false}];atlas.active=Math.min(atlas.active,atlas.plans.length-1);
+let atlasSaveTimer=0,atlasDetailId='',atlasImageIndex=0,atlasFilter={},atlasUndo=null,atlasLong=false,atlasCompareIds=[0,1,2];
+const atlasPlan=()=>atlas.plans[atlas.active]||atlas.plans[0];
+const atlasCards=()=>studioCards();
+const atlasCard=id=>atlasCards().find(c=>c.id===id);
+const atlasPhotos=card=>[{id:'base_pose',label:'무기 없는 기본 자세',...(card.display?.base_pose||{})},...(card.display?.idle_weapon?[{id:'idle_weapon',label:'무기 든 대기 자세',...card.display.idle_weapon}]:[]),...(card.references||[])].filter(p=>p.file);
+const atlasThumb=card=>card?.display?.base_pose?.file||'';
+function atlasLegacySync(value){
+ const s=value?.sync,validMap=x=>x&&typeof x==='object'&&!Array.isArray(x);
+ const flag=v=>v&&Number.isSafeInteger(v.updatedAt)&&v.updatedAt>=0&&typeof v.on==='boolean';
+ if(s?.schema===2&&['plans','favorites','folders'].every(k=>validMap(s[k]))&&Object.entries(s.plans).every(([id,p])=>p&&p.id===id&&/^[\w:.-]{1,150}$/.test(id)&&Number.isSafeInteger(p.updatedAt)&&p.updatedAt>=0&&(p.deleted===true||Array.isArray(p.items)&&typeof p.name==='string'))&&Object.values(s.favorites).every(flag)&&Object.values(s.folders).every(v=>flag(v)&&validMap(v.members)&&Object.values(v.members).every(flag)))return structuredClone(s);
+ const stamp=Number.isSafeInteger(value?.updated)?value.updated:0,folders=Object.create(null);
+ for(const [name,ids] of Object.entries(value?.folders||{}))folders[name]={on:true,updatedAt:stamp,members:Object.fromEntries(ids.map(id=>[id,{on:true,updatedAt:stamp}]))};
+ return {schema:2,plans:Object.fromEntries(value.plans.map(p=>[p.id,{...structuredClone(p),updatedAt:stamp,deleted:false}])),favorites:Object.fromEntries(value.favorites.map(id=>[id,{on:true,updatedAt:stamp}])),folders};
+}
+let atlasSync=atlasLegacySync(atlas),atlasClock=Number(atlas.updated)||0;
+for(const [old] of atlasMigrated)if(!atlasSync.plans[old])atlasSync.plans[old]={id:old,deleted:true,updatedAt:Math.max(Date.now(),(Number(atlas.updated)||0)+1)};
+for(const key of ['plans','favorites','folders'])atlasSync[key]=Object.assign(Object.create(null),atlasSync[key]);
+for(const row of [...Object.values(atlasSync.plans),...Object.values(atlasSync.favorites),...Object.values(atlasSync.folders).flatMap(f=>[f,...Object.values(f.members||{})])])atlasClock=Math.max(atlasClock,Number(row?.updatedAt)||0);
+const atlasStable=value=>JSON.stringify(value,(_,v)=>v&&!Array.isArray(v)&&typeof v==='object'?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a<b?-1:a>b?1:0)):v);
+function atlasMerge(a,b){
+ if(!b||b.schema!==2||!b.plans||!b.favorites||!b.folders)return a;
+ const out=structuredClone(a),pick=(old,next)=>!old?next:!next?old:Number(next.updatedAt)>Number(old.updatedAt)?next:Number(next.updatedAt)<Number(old.updatedAt)?old:atlasStable(next)>atlasStable(old)?next:old;
+ for(const key of ['plans','favorites','folders'])out[key]=Object.assign(Object.create(null),out[key]);
+ for(const group of ['plans','favorites'])for(const [id,row] of Object.entries(b[group])){if(!/^[\w:.-]{1,150}$/.test(id)||!row||!Number.isSafeInteger(row.updatedAt)||row.updatedAt<0)continue;if(group==='plans'&&(row.id!==id||row.deleted!==true&&(!Array.isArray(row.items)||typeof row.name!=='string')))continue;if(group==='favorites'&&typeof row.on!=='boolean')continue;out[group][id]=pick(out[group][id],row)}
+ for(const [name,row] of Object.entries(b.folders)){if(!name||name.length>80||!row||!Number.isSafeInteger(row.updatedAt)||typeof row.on!=='boolean'||!row.members||typeof row.members!=='object'||Array.isArray(row.members))continue;const old=Object.hasOwn(out.folders,name)?out.folders[name]:null;const members=Object.assign(Object.create(null),old?.members||{});for(const [id,entry] of Object.entries(row.members))if(/^[\w:.-]{1,150}$/.test(id)&&entry&&Number.isSafeInteger(entry.updatedAt)&&typeof entry.on==='boolean')members[id]=pick(members[id],entry);const chosen=pick(old?{on:old.on,updatedAt:old.updatedAt}:null,{on:row.on,updatedAt:row.updatedAt});Object.defineProperty(out.folders,name,{value:{...chosen,members},writable:true,configurable:true,enumerable:true})}
+ return out;
+}
+function atlasMaterialize(){
+ const active=atlasPlan()?.id,plans=Object.values(atlasSync.plans).filter(p=>p&&!p.deleted&&Array.isArray(p.items));
+ atlas.plans=plans.length?structuredClone(plans):[{id:atlasFreshId(),name:'A안',items:[],sent:false}];atlas.active=Math.max(0,atlas.plans.findIndex(p=>p.id===active));
+ atlas.favorites=Object.entries(atlasSync.favorites).filter(([,v])=>v.on).map(([k])=>k);atlas.folders=Object.create(null);
+ for(const [name,row] of Object.entries(atlasSync.folders))if(row.on)Object.defineProperty(atlas.folders,name,{value:Object.entries(row.members||{}).filter(([,v])=>v.on).map(([k])=>k),writable:true,configurable:true,enumerable:true});
+ atlas.sync=atlasSync;atlas=atlasSanitize(atlas);LS.set('atlas_b58',atlas);
+}
+function atlasSave(){
+ const now=atlasClock=Math.max(Date.now(),atlasClock+1),ids=new Set();
+ const cleanPlan=p=>({id:p.id,name:(p.name||'').trim().slice(0,80)||'이름 없는 안',items:p.items,note:p.note||'',sent:!!p.sent,deleted:!!p.deleted,...(p.target?{target:p.target}:{}),...(p.request_id?{request_id:p.request_id}:{}),...(p.error?{error:p.error}:{})});
+ for(const p of atlas.plans){if(!p.id)p.id='p_'+crypto.randomUUID();ids.add(p.id);const clean=cleanPlan({...p,deleted:false}),old=atlasSync.plans[p.id];if(!old||JSON.stringify(cleanPlan(old))!==JSON.stringify(clean))atlasSync.plans[p.id]={...structuredClone(clean),updatedAt:now}}
+ for(const [id,row] of Object.entries(atlasSync.plans))if(!ids.has(id)&&!row.deleted)atlasSync.plans[id]={id,deleted:true,updatedAt:now};
+ const fav=new Set(atlas.favorites);for(const id of new Set([...Object.keys(atlasSync.favorites),...fav]))if(!atlasSync.favorites[id]||atlasSync.favorites[id].on!==fav.has(id))atlasSync.favorites[id]={on:fav.has(id),updatedAt:now};
+ for(const name of new Set([...Object.keys(atlasSync.folders),...Object.keys(atlas.folders)])){let row=Object.hasOwn(atlasSync.folders,name)?atlasSync.folders[name]:null;const on=Object.hasOwn(atlas.folders,name);if(!row){row={on,updatedAt:now,members:{}};Object.defineProperty(atlasSync.folders,name,{value:row,writable:true,configurable:true,enumerable:true})}else if(row.on!==on){row.on=on;row.updatedAt=now}const members=new Set(on?atlas.folders[name]:[]);for(const id of new Set([...Object.keys(row.members),...members]))if(!row.members[id]||row.members[id].on!==members.has(id))row.members[id]={on:members.has(id),updatedAt:now}}
+ atlas.updated=now;atlas.sync=atlasSync;LS.set('atlas_b58',atlas);
+ PEND=PEND.filter(a=>a.type!=='hb_atlas_preferences'||a.sent);enqueue({type:'hb_atlas_preferences',preferences:structuredClone(atlasSync)});clearTimeout(atlasSaveTimer);atlasSaveTimer=setTimeout(flush,4550);
+}
+function atlasLegacyContent(row){return atlasStable({name:row.name||'',items:row.items||[],note:row.note||'',target:row.target||null})}
+function atlasLegacyRescue(row,id){
+ const content=atlasLegacyContent(row);
+ if(Object.values(atlasSync.plans).some(p=>p&&!p.deleted&&!/^legacy-\d+$/.test(p.id)&&atlasLegacyContent(p)===content))return false;
+ let hash=2166136261;for(const c of content){hash^=c.charCodeAt(0);hash=Math.imul(hash,16777619)>>>0}
+ const copyId=`m_pc_${id.slice(7,87)}_${Number(row.updatedAt)||0}_${hash.toString(16)}`;
+ if(Object.hasOwn(atlasSync.plans,copyId))return false;
+ atlasSync.plans[copyId]={...structuredClone(row),id:copyId,deleted:false};return true;
+}
+function atlasRestore(){
+ const saved=studioData().atlas_preferences;if(!saved||saved.schema!==2)return false;
+ const before=JSON.stringify(atlasSync);
+ if(atlas.updated===0&&atlas.plans.length===1&&!atlas.plans[0].items.length&&Object.values(saved.plans||{}).some(p=>p&&!p.deleted))delete atlasSync.plans[atlas.plans[0].id];
+ let repaired=false;
+ for(const [id,row] of Object.entries(saved.plans||{})){
+  if(!/^legacy-\d+$/.test(id)||!row)continue;
+  const local=atlasSync.plans[id];
+  if(local?.deleted&&row.deleted!==true){repaired=atlasLegacyRescue(row,id)||repaired;if(Number(row.updatedAt)>=Number(local.updatedAt)){local.updatedAt=Number(row.updatedAt)+1;repaired=true}}
+  else if(local&&local.deleted!==true&&row.deleted===true){repaired=atlasLegacyRescue(local,id)||repaired}
+ }
+ atlasSync=atlasMerge(atlasSync,saved);if(JSON.stringify(atlasSync)===before)return false;
+ const stamps=[...Object.values(atlasSync.plans),...Object.values(atlasSync.favorites),...Object.values(atlasSync.folders).flatMap(f=>[f,...Object.values(f.members||{})])].map(v=>Number(v?.updatedAt)||0);
+ atlasClock=Math.max(atlasClock,...stamps);atlasMaterialize();if(repaired)queueMicrotask(()=>atlasSave());return true;
+}
+function atlasChips(card){return card.elements||[]}
+function atlasEdited(plan){plan.sent=false;delete plan.request_id;delete plan.error}
+function atlasMembers(card,element){return atlas.plans.filter(plan=>plan.items.some(i=>i.char_id===card.id&&i.element===element)).map(p=>p.name).join('·')}
+function atlasToggle(card,element,append=false){
+ const plan=atlasPlan(),index=plan.items.findIndex(i=>i.char_id===card.id&&i.element===element);
+ atlasUndo={kind:'items',id:plan.id,items:structuredClone(plan.items)};
+ if(index>=0&&!append)plan.items.splice(index,1);
+ else {if(!append)plan.items=plan.items.filter(i=>i.element!==element);const photo=atlasPhotos(card)[atlasImageIndex]||atlasPhotos(card)[0];plan.items.push({char_id:card.id,element,reference_id:photo?.id||'base_pose',note:''})}
+ atlasEdited(plan);atlasSave();atlasUpdateDock();atlasRenderChips(card);atlasUpdateBadges();
+}
+function atlasUpdateBadges(){document.querySelectorAll('[data-atlas-card]').forEach(el=>{const id=el.dataset.atlasCard,items=atlasPlan().items.filter(i=>i.char_id===id),badge=el.querySelector('.atlas-badge');badge.textContent=items.map(i=>i.element).join('·');badge.hidden=!items.length;el.querySelector('.atlas-star').hidden=!atlas.favorites.includes(id)})}
+function atlasUpdateDock(){const items=atlasPlan().items;studioStage()?.querySelectorAll('.atlas-dock').forEach(dock=>{dock.hidden=false;dock.querySelector('.atlas-plan-name').textContent=atlasPlan().name;dock.querySelector('.atlas-open-basket').textContent=items.length?`🧺 ${items.length}개 · `+items.map(i=>`${atlasCard(i.char_id)?.name||i.char_id}·${i.element}`).join(', '):'🧺 캐릭터 상세에서 마음에 드는 부위를 담아 보세요'})}
+function atlasRenderChips(card){const el=$('#atlas-detail-chips');if(el)el.innerHTML=atlasChips(card).map(e=>{const names=atlasMembers(card,e);return `<button type="button" data-atlas-element="${esc(e)}" aria-pressed="${atlasPlan().items.some(i=>i.char_id===card.id&&i.element===e)}">${esc(e)}${names?' ✓ '+esc(names):''}</button>`}).join('')}
+function atlasMatches(c,except=''){return Object.entries(atlasFilter).every(([group,value])=>group===except||group==='fav'&&atlas.favorites.includes(c.id)||group==='folder'&&(atlas.folders[value]||[]).includes(c.id)||group==='game'&&c.game===value||['category','sex','weapon','body_type'].includes(group)&&(c.filters?.[group]||'미확인')===value)}
+function atlasApplyFilter(){const root=studioStage();let count=0;root.querySelectorAll('[data-atlas-card]').forEach(el=>{const match=atlasMatches(atlasCard(el.dataset.atlasCard));el.hidden=!match;if(match)count++});root.querySelector('[data-atlas-count]').textContent=count+'명';root.querySelectorAll('[data-atlas-filter]').forEach(b=>{const group=b.dataset.atlasGroup,value=b.dataset.atlasValue,selected=group==='all'?!Object.keys(atlasFilter).length:atlasFilter[group]===value;b.setAttribute('aria-pressed',String(selected));if(group!=='all'){const n=atlasCards().filter(c=>atlasMatches(c,group)&&(group==='fav'?atlas.favorites.includes(c.id):group==='folder'?(atlas.folders[value]||[]).includes(c.id):group==='game'?c.game===value:(c.filters?.[group]||'미확인')===value)).length;b.textContent=b.dataset.atlasLabel+' · '+n}})}
+function atlasFilters(){const groups=['game','category','sex','weapon','body_type'],fields=groups.flatMap(group=>[...new Set(atlasCards().map(c=>group==='game'?c.game:(c.filters?.[group]||'미확인')))].filter(Boolean).map(value=>({group,value})));const button=(filter,group,value,label)=>`<button data-atlas-filter="${esc(filter)}" data-atlas-group="${esc(group)}" data-atlas-value="${esc(value)}" data-atlas-label="${esc(label)}">${esc(label)}</button>`;return `<div class="atlas-filter-row"><div class="atlas-filters">${button('all','all','','전체')}${button('fav','fav','1','★')}${Object.keys(atlas.folders).map(f=>button('folder:'+f,'folder',f,f)).join('')}${fields.map(({group,value})=>button('field:'+value,group,value,group==='game'?studioGame(value):value)).join('')}</div><span class="atlas-filter-hint" aria-hidden="true">›</span><span data-atlas-count></span></div>`}
+function atlasRefreshList(){atlasUpdateBadges();atlasUpdateDock();atlasApplyFilter()}
 
 const studioPoseNames=['무기 없는 기본 자세','무기 든 대기 자세'];
 
@@ -2991,6 +3288,9 @@ function studioPoseArt(card){
  const board=card.display.pose_board;
  const fall=['base_pose','idle_weapon'].map((key,index)=>{
   const asset=card.display[key];
+  if(key==='idle_weapon'&&!asset&&card.display.missing){
+   return `<span class="studio-pose-cell studio-pose-missing"><strong class="studio-pose-missing-title">무기 든 대기 사진 없음</strong><span class="studio-pose-missing-reason" data-studio-missing="${esc(card.id)}"></span></span>`;
+  }
   return `<span class="studio-pose-cell">${asset?.file?`<img ${board?'data-pose-file':'data-studio-file'}="${esc(asset.file)}" alt="${studioPoseNames[index]}"><span>사진 불러오는 중</span>`:'<span>사진 준비 중</span>'}</span>`;
  }).join('');
  return `${board?.file?`<img class="studio-pose-board" data-studio-file="${esc(board.file)}" alt="${esc(card.name)} 기본 자세와 무기 든 대기 자세">`:''}<span class="studio-pose-fallback">${fall}</span>`;
@@ -3008,7 +3308,7 @@ function studioPoseLabels(board){
 
 function studioPosePicture(card){
  const board=card.display.pose_board;
- return `<figure class="studio-pose"><button type="button" class="studio-pose-button" data-studio-pose="${esc(card.id)}" aria-label="${esc(card.name)} 두 자세 크게 보기"><span class="studio-pose-art">${studioPoseArt(card)}</span></button><figcaption>${studioPoseLabels(board)}</figcaption></figure>`;
+ return `<figure class="studio-pose"><button type="button" class="studio-pose-button" data-studio-pose="${esc(card.id)}" aria-label="${esc(card.name)} ${card.display.idle_weapon?'두 자세':'기본 자세'} 크게 보기"><span class="studio-pose-art">${studioPoseArt(card)}</span></button><figcaption>${studioPoseLabels(board)}</figcaption></figure>`;
 }
 
 function studioPoseFallback(image){
@@ -3073,10 +3373,11 @@ async function studioLoad(element){
   }
   element.src=url;
   element.classList.add('studio-ready');
-  const placeholder=element.matches('video')?element.parentElement.querySelector('[data-studio-loading]'):element.nextElementSibling;if(placeholder&&!element.classList.contains('studio-pose-board'))placeholder.hidden=true;
+  const placeholder=element.matches('video')?element.parentElement.querySelector('[data-studio-loading]'):element.nextElementSibling;if(placeholder&&!element.classList.contains('studio-pose-board')&&!element.closest('.atlas-stage,.atlas-card,.atlas-item,.weapon-photos'))placeholder.hidden=true;
  }catch(error){
   if(element.isConnected&&element.classList.contains('studio-pose-board'))return studioPoseFallback(element);
-  const placeholder=element.matches('video')?element.parentElement.querySelector('[data-studio-loading]'):element.nextElementSibling;if(element.isConnected&&placeholder)placeholder.textContent='자료 동기화 대기';
+  if(element.isConnected&&element.classList.contains('atlas-board')){const card=atlasCard(element.closest('[data-atlas-card]')?.dataset.atlasCard),parent=element.parentElement;if(card){parent.innerHTML=[card.display?.base_pose,card.display?.idle_weapon].filter(v=>v?.file).map(v=>`<img data-studio-file="${esc(v.file)}" alt="">`).join('');parent.querySelectorAll('img').forEach(studioLoad)}return}
+  const placeholder=element.matches('video')?element.parentElement.querySelector('[data-studio-loading]'):element.nextElementSibling;if(element.isConnected&&placeholder&&!element.closest('.atlas-stage,.atlas-card,.atlas-item,.weapon-photos'))placeholder.textContent='자료 동기화 대기';
  }
 }
 
@@ -3098,38 +3399,99 @@ function studioOpen(tab,opener=null){
   document.body.append(root);$('#app').inert=true;studioState.opener=opener;
   root.addEventListener('click',studioClick);root.addEventListener('input',studioInput);
   root.addEventListener('submit',studioSubmit);root.addEventListener('keydown',studioKey);
+  let hold=0;root.addEventListener('touchstart',e=>{const chip=e.target.closest('[data-atlas-element]');if(chip&&e.touches.length===1)hold=setTimeout(()=>{atlasLong=true;root.querySelector('.atlas-long-menu')?.remove();const menu=document.createElement('div');menu.className='atlas-long-menu';menu.innerHTML=`<button data-atlas-action="append-element" data-atlas-value="${esc(chip.dataset.atlasElement)}">추가로 담기</button>`;chip.after(menu)},600)},{passive:true});for(const name of ['touchend','touchcancel','touchmove'])root.addEventListener(name,()=>clearTimeout(hold),{passive:true});
   root.focus({preventScroll:true});
  }
- studioState.tab=tab;studioRender();
+ atlasRestore();studioState.tab=tab;studioRender();
 }
 
 function studioRender(){
  const root=studioStage();if(!root)return;
  studioDestroy();
  root.classList.remove('studio-compact');
- const tab=studioState.tab,content=tab==='cards'?studioCardView():tab==='designs'?studioDesigns():studioCombos();
+ const tab=studioState.tab,content=tab==='weapons'?weaponView():tab==='cards'?studioCardView():tab==='designs'?studioDesigns():studioCombos();
  root.innerHTML=`<header class="studio-top"><button type="button" data-studio-action="close" aria-label="자료 닫기">${hbIcon('chevron-left')}</button>
  <nav data-hb-swipe="studio" aria-label="자료 종류">${Object.entries(studioTitle).map(([key,name])=>`<button type="button" data-studio-tab="${key}" aria-pressed="${tab===key}">${name}</button>`).join('')}</nav></header>
  ${tab==='combo'?'':`<h1 class="studio-title" data-hb-swipe="studio">${studioTitle[tab]}</h1>`}
  <span class="hb-refresh-status" role="status" hidden>${hbIcon('rotate-cw')}<span></span></span>
- <p class="studio-notice" role="status" ${studioState.notice?'':'hidden'}>${esc(studioState.notice)}</p><div class="studio-scroll" data-hb-pull data-hb-swipe="studio">${content}</div>${tab==='cards'?studioDock():''}${hbNav(tab==='designs'?'cards':tab)}`;
+ <p class="studio-notice" role="status" ${studioState.notice||LS.get('atlas_save_error',null)||studioData().atlas_error?'':'hidden'}>${esc(LS.get('atlas_save_error',null)?.message||(studioData().atlas_error?'도감 저장 실패 · '+studioData().atlas_error:'')||studioState.notice)}</p><div class="studio-scroll" data-hb-pull data-hb-swipe="studio">${content}</div>${tab==='cards'?studioDock():''}${hbNav(tab==='designs'?'cards':tab)}`;
  const scroll=root.querySelector('.studio-scroll');scroll.addEventListener('scroll',()=>root.classList.toggle('studio-compact',scroll.scrollTop>80),{passive:true});
+ if(tab==='cards'){studioFillCards(root);atlasRefreshList();atlasBindList(root)}
+ if(tab==='weapons')weaponFilter();
  studioAttachMedia(root);
 }
 
+function studioFillCards(root){
+ const byId=new Map(studioCards().map(card=>[card.id,card]));
+ for(const el of root.querySelectorAll('[data-studio-missing]')){
+  const missing=byId.get(el.dataset.studioMissing)?.display?.missing;
+  if(missing)el.textContent=missing;
+ }
+ for(const el of root.querySelectorAll('[data-studio-group]')){
+  const group=byId.get(el.dataset.studioGroup)?.group;
+  if(group)el.textContent=group;
+ }
+}
+
+const weaponKinds={great_sword:'\uB300\uAC80',long_sword:'\uD0DC\uB3C4',sword_and_shield:'\uD55C\uC190\uAC80',dual_blades:'\uC30D\uAC80',hammer:'\uD574\uBA38',hunting_horn:'\uC218\uB835\uD53C\uB9AC',lance:'\uB79C\uC2A4'};
+const weaponRows=()=>studioData().weapons||[];
+let weaponType='',weaponSeries='';
+function weaponView(){
+ const rows=weaponRows(),types=[...new Set(rows.map(x=>x.type))].sort(),series=[...new Set(rows.filter(x=>!weaponType||x.type===weaponType).map(x=>x.series).filter(Boolean))].sort();
+ const options=(list,selected)=>list.map(v=>`<option value="${esc(v)}" ${selected===v?'selected':''}>${esc(weaponKinds[v]||v)}</option>`).join('');
+ return `<div class="weapon-filters"><label>\uBB34\uAE30 \uC885\uB958 <select data-weapon-type><option value="">\uC804\uCCB4</option>${options(types,weaponType)}</select></label><label>\uC2DC\uB9AC\uC988 <select data-weapon-series><option value="">\uC804\uCCB4</option>${options(series,weaponSeries)}</select></label><span data-weapon-count></span></div><div class="studio-card-grid weapon-grid">${rows.map(card=>`<button type="button" class="atlas-card" data-weapon-card="${esc(card.id)}"><span class="atlas-picture">${card.solo?.file?`<img data-studio-file="${esc(card.solo.thumb?.file||card.solo.file)}" alt="">`:''}${card.held?.file?`<img data-studio-file="${esc(card.held.thumb?.file||card.held.file)}" alt="">`:''}</span><strong>${esc(card.name)}</strong><small>${esc(weaponKinds[card.type]||card.type)} \u00B7 ${esc(card.series)}</small>${card.status==='approved'?'':`<small class="weapon-pending">\uC2B9\uC778 \uB300\uAE30</small>`}</button>`).join('')}</div>`;
+}
+function weaponFilter(){let n=0;for(const el of studioStage().querySelectorAll('[data-weapon-card]')){const card=weaponRows().find(c=>c.id===el.dataset.weaponCard);el.hidden=!!(weaponType&&card.type!==weaponType||weaponSeries&&card.series!==weaponSeries);if(!el.hidden)n++}const count=studioStage().querySelector('[data-weapon-count]');if(count)count.textContent=n+'\uAC1C'}
+function weaponDetail(id){const card=weaponRows().find(c=>c.id===id);if(!card)return;const pane=document.createElement('div');pane.id='studio-lightbox';pane.className='weapon-detail';pane.innerHTML=`<header><strong>${esc(card.name)}</strong><button data-studio-action="dismiss" aria-label="\uB2EB\uAE30">\u2715</button></header><div class="weapon-photos">${card.solo?.file?`<img data-studio-file="${esc(card.solo.file)}" alt="">`:''}${card.held?.file?`<img data-studio-file="${esc(card.held.file)}" alt="">`:''}</div><p>${esc(weaponKinds[card.type]||card.type)} \u00B7 ${esc(card.series)}</p>${card.status==='approved'?'':`<p class="weapon-pending">\uC2B9\uC778 \uB300\uAE30</p>`}${card.notice?`<p class="weapon-notice">${esc(card.notice)}</p>`:''}${!card.held&&card.held_reason?`<p>${esc(card.held_reason)}</p>`:''}`;studioStage().append(pane);studioAttachMedia(pane)}
+
 function studioCardView(){
  const cards=studioCards();
- return `${cards.length?`<div class="studio-card-grid">${cards.map(card=>{
-  const selected=studioChoice(card.id);
-  return `<article class="studio-character" data-studio-card="${esc(card.id)}"><header><div><h2>${esc(card.name)}</h2><small>${esc(studioGame(card.game))}${card.outfit?' · '+esc(card.outfit):''}</small></div><span class="hb-pill">AI 참고 ${hbNum(card.ai_count)}장</span></header>
-  ${studioPosePicture(card)}
-  <div class="studio-chips" aria-label="참고할 디자인 요소">${card.elements.map(element=>`<button type="button" data-studio-chip="${esc(element)}" aria-pressed="${selected.elements.includes(element)}">${esc(element)}</button>`).join('')}</div>
-  ${studioMemo(selected.note,'card','캐릭터 메모')}</article>`;
- }).join('')}</div>`:'<p class="studio-empty">캐릭터 도감 자료 동기화 대기</p>'}`;
+ return `${atlasFilters()}${cards.length?`<div class="studio-card-grid" style="--atlas-cols:${Number(atlas.cols)===3?3:2}">${cards.map(card=>`<button type="button" class="atlas-card studio-character" data-atlas-card="${esc(card.id)}"><span class="atlas-picture">${card.display?.pose_board?.version>=3&&card.display.pose_board.file?`<img class="atlas-board" data-studio-file="${esc(card.display.pose_board.file)}" alt="${esc(card.name)}">`:`${card.display?.base_pose?.file?`<img data-studio-file="${esc(card.display.base_pose.file)}" alt="${esc(card.name)}">`:''}${card.display?.idle_weapon?.file?`<img data-studio-file="${esc(card.display.idle_weapon.file)}" alt="">`:''}`}</span><span class="atlas-star" hidden>★</span><span class="atlas-badge" hidden></span><strong>${esc(card.name)}</strong><small>${esc(studioGame(card.game))} · ${esc(card.filters?.category||card.group||'미확인')}</small></button>`).join('')}</div>`:'<p class="studio-empty">캐릭터 도감 자료 동기화 대기</p>'}`;
 }
 
 function studioDock(){
- return `<footer class="studio-bottom studio-dock"><span data-studio-count>${studioSelected().length}명 선택</span><button type="button" data-studio-action="compose" ${studioSelected().length?'':'disabled'}>새 캐릭터 만들기 요청</button></footer>`;
+ return `<footer class="studio-bottom atlas-dock" hidden><button type="button" class="atlas-plan-name" data-atlas-action="basket"></button><button type="button" class="atlas-open-basket" data-atlas-action="basket"></button></footer>`;
+}
+
+function atlasBindList(root){
+ const grid=root.querySelector('.studio-card-grid');if(!grid)return;let pinch=0,timer=0;
+ grid.addEventListener('touchstart',e=>{if(e.touches.length===2){clearTimeout(timer);pinch=Math.abs(e.touches[0].clientX-e.touches[1].clientX)}else if(e.touches.length===1){const card=e.target.closest('[data-atlas-card]');if(card)timer=setTimeout(()=>{atlasLong=true;atlasFolders(card.dataset.atlasCard)},600)}},{passive:true});
+ grid.addEventListener('touchmove',e=>{clearTimeout(timer);if(pinch&&e.touches.length===2){const distance=Math.abs(e.touches[0].clientX-e.touches[1].clientX);if(Math.abs(distance-pinch)>55){atlas.cols=distance>pinch?Math.max(2,(atlas.cols||2)-1):Math.min(3,(atlas.cols||2)+1);grid.style.setProperty('--atlas-cols',atlas.cols);pinch=distance;atlasSave()}}},{passive:true});
+ grid.addEventListener('touchend',()=>{clearTimeout(timer);pinch=0},{passive:true});
+}
+function atlasDetail(id,index=0){
+ const card=atlasCard(id);if(!card)return;studioPoseClose();$('#studio-lightbox')?.remove();atlasDetailId=id;atlasImageIndex=index;
+ const photos=atlasPhotos(card);atlasImageIndex=Math.max(0,Math.min(index,photos.length-1));const photo=photos[atlasImageIndex];
+ const pane=document.createElement('div');pane.id='studio-lightbox';pane.className='atlas-detail';pane.setAttribute('role','dialog');pane.setAttribute('aria-label',card.name+' 상세');
+ pane.innerHTML=`<header><button data-atlas-action="close-detail" aria-label="상세 닫기">✕</button><strong>${esc(card.name)}</strong><button data-atlas-action="favorite">${atlas.favorites.includes(id)?'★':'☆'}</button><button data-atlas-action="folders">폴더</button></header><div class="atlas-stage"><img ${photo?.file?`data-studio-file="${esc(photo.file)}"`:''} alt="${esc(photo?.label||'사진 준비 중')}"><button data-sample-toggle="0" aria-label="사진 확대 및 이동"></button></div><div class="atlas-navrow"><button data-atlas-action="prev-photo" aria-label="이전 그림">‹</button><span aria-label="${photos.length?atlasImageIndex+1:0} / ${photos.length}">${photos.map((_,i)=>i===atlasImageIndex?'●':'○').join(' ')}</span><button data-atlas-action="next-photo" aria-label="다음 그림">›</button></div><div class="atlas-meta"><button class="atlas-nav" data-atlas-action="prev-card">↑ 이전</button><small>${esc(studioGame(card.game))} · ${esc(card.filters?.category||card.group||'미확인')}</small><button class="atlas-nav" data-atlas-action="next-card">다음 ↓</button></div><div class="atlas-chips" id="atlas-detail-chips"></div><details><summary>캐릭터 시트 · 출처</summary>${Object.entries(card.summary||{}).filter(([,v])=>v).map(([k,v])=>`<p>${esc(k)}: ${esc(v)}</p>`).join('')||'<p>확인된 정보 없음</p>'}</details><div class="atlas-dock"><button class="atlas-plan-name" data-atlas-action="basket"></button><button class="atlas-open-basket" data-atlas-action="basket"></button></div>`;
+ studioStage().append(pane);atlasRenderChips(card);const photoEl=pane.querySelector('img');if(photo?.file)studioLoad(photoEl);
+ const stage=pane.querySelector('.atlas-stage'),reset=document.createElement('button');reset.hidden=true;
+ const state={picture:true,atlas:true,ready:true,panel:pane,stage,zoom:sampleZoomState(),views:[stage],videos:[photoEl],zoomReset:reset};studioState.poseZoom=state;
+ state.zoomObserver=new ResizeObserver(()=>sampleZoomMeasure(state));state.zoomObserver.observe(stage);
+ pane.addEventListener('pointerdown',sampleZoomDown);pane.addEventListener('pointermove',sampleZoomMove);for(const type of ['pointerup','pointercancel','lostpointercapture'])pane.addEventListener(type,sampleZoomEnd);
+ let start=null;stage.addEventListener('touchstart',e=>{if(e.touches.length===1)start={x:e.touches[0].clientX,y:e.touches[0].clientY};else start=null},{passive:true});stage.addEventListener('touchend',e=>{if(!start||e.touches.length||state.zoom.scale>1)return;const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;start=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy))atlasDetail(id,atlasImageIndex+(dx<0?1:-1));else if(Math.abs(dy)>90&&Math.abs(dy)>Math.abs(dx)){if(dy>150)atlasCloseDetail();else atlasMoveCard(dy<0?1:-1)}},{passive:true});
+ atlasUpdateDock();
+}
+function atlasCloseDetail(){studioPoseClose();$('#studio-lightbox')?.remove();atlasDetailId='';atlasRefreshList()}
+function atlasMoveCard(delta){const cards=atlasCards().filter(c=>{const el=studioStage().querySelector(`[data-atlas-card="${CSS.escape(c.id)}"]`);return el&&!el.hidden});const i=cards.findIndex(c=>c.id===atlasDetailId);if(cards[i+delta])atlasDetail(cards[i+delta].id)}
+const atlasSentText=plan=>plan.request_id&&waitPend().some(a=>a.id===plan.request_id)?'보내는 중':'보냄';
+function atlasFolders(id){const card=atlasCard(id);if(!card)return;$('#studio-compose')?.remove();const pane=document.createElement('div');pane.id='studio-compose';pane.innerHTML=`<div id="studio-request"><header><h2>${esc(card.name)} 모으기</h2><button data-atlas-action="dismiss">✕</button></header><button data-atlas-action="favorite-card" data-atlas-id="${esc(id)}">${atlas.favorites.includes(id)?'★ 즐겨찾기 해제':'☆ 즐겨찾기'}</button><div>${Object.keys(atlas.folders).map(name=>`<div><label class="atlas-check"><input type="checkbox" data-atlas-folder="${esc(name)}" data-atlas-id="${esc(id)}" ${(atlas.folders[name]||[]).includes(id)?'checked':''}> ${esc(name)}</label><input data-atlas-rename-input="${esc(name)}" maxlength="80" value="${esc(name)}" aria-label="폴더 이름"><button data-atlas-action="rename-folder" data-atlas-folder-name="${esc(name)}" data-atlas-id="${esc(id)}">이름 변경</button><button data-atlas-action="delete-folder" data-atlas-folder-name="${esc(name)}" data-atlas-id="${esc(id)}">폴더 삭제</button></div>`).join('')}</div><label>새 폴더 <input id="atlas-new-folder" maxlength="80"></label><button data-atlas-action="new-folder" data-atlas-id="${esc(id)}">폴더 만들고 담기</button></div>`;studioStage().append(pane)}
+function atlasBasket(compare=false){
+ $('#studio-compose')?.remove();const plan=atlasPlan(),pane=document.createElement('div');pane.id='studio-compose';
+ let content;
+ if(compare){const chosen=atlasCompareIds.filter(i=>atlas.plans[i]).map(i=>atlas.plans[i]),elements=[...new Set(chosen.flatMap(p=>p.items.map(i=>i.element)))];content=`<p>비교할 조합안 (최대 3개)</p>${atlas.plans.map((p,i)=>`<label class="atlas-check"><input type="checkbox" data-atlas-compare="${i}" ${atlasCompareIds.includes(i)?'checked':''}>${esc(p.name)}</label>`).join('')}<div class="atlas-compare" style="--compare-cols:${Math.max(1,chosen.length)}">${chosen.map(p=>`<b>${esc(p.name)}</b>`).join('')}${elements.map(element=>{const rows=chosen.map(p=>p.items.filter(i=>i.element===element)),keys=rows.map(items=>JSON.stringify(items.map(i=>[i.char_id,i.reference_id,i.note||'']).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b))))),different=new Set(keys).size>1;return rows.map(items=>`<div class="${different?'different':''}"><small>${esc(element)}</small><br>${esc(items.map(i=>atlasCard(i.char_id)?.name||i.char_id).join(', ')||'—')}</div>`).join('')}).join('')}</div>`}
+ else content=`<label>조합안 이름 <input data-atlas-name maxlength="80" value="${esc(plan.name)}"></label>${plan.error?`<p role="alert">전송 실패 · ${esc(plan.error)}</p>`:''}<button data-atlas-action="delete-plan">${atlas.plans.length===1?'조합안 비우기':'조합안 삭제'}</button><div>${plan.items.map((item,i)=>{const card=atlasCard(item.char_id);return `<div class="atlas-item">${atlasThumb(card)?`<img data-studio-file="${esc(atlasThumb(card))}" alt="">`:''}<span>${esc(card?.name||item.char_id)} · ${esc(item.element)}</span><input data-atlas-note="${i}" maxlength="4000" value="${esc(item.note||'')}" placeholder="항목 메모"><button data-atlas-remove="${i}" aria-label="항목 빼기">✕</button></div>`}).join('')||'<p>요소를 골라 주세요.</p>'}</div>${atlasUndo?'<button data-atlas-action="undo">되돌리기</button>':''}<label>전체 메모 ${studioMemo(plan.note||'','atlas-common','전체 메모')}</label><p>보낼 조합안</p>${atlas.plans.map((p,i)=>`<label class="atlas-check"><input type="checkbox" data-atlas-send="${i}" ${i===atlas.active?'checked':''} ${!p.items.length?'disabled':''}>${esc(p.name)}${p.sent?' · '+atlasSentText(p):''}</label>`).join('')}<button data-atlas-action="send" ${atlas.plans.some(p=>p.items.length)?'':'disabled'}>${plan.error?'다시 보내기':'새 캐릭터 만들기 요청'}</button>`;
+ if(!compare){const targets=[['sex','성별'],['weapon','무기'],['mood','분위기']].map(([key,label])=>`<label>${label}<input data-atlas-target="${key}" maxlength="200" value="${esc(plan.target?.[key]||'')}" placeholder="미정"></label>`).join('');content=content.replace('<p>보낼 조합안</p>',targets+'<p>보낼 조합안</p>')}
+ pane.innerHTML=`<div id="studio-request">${hbGrip()}<header><h2>🧺 조합 바구니</h2>${compare?'<button data-atlas-action="compare">돌아가기</button>':''}<button data-atlas-action="dismiss">✕</button></header><div class="atlas-tabs">${atlas.plans.map((p,i)=>`<button data-atlas-plan="${i}" aria-pressed="${i===atlas.active}">${esc(p.name)}${p.sent?' · '+atlasSentText(p):''}</button>`).join('')}<button data-atlas-action="new-plan">+ 새 조합안</button><button data-atlas-action="clone">복제해서 바꾸기</button>${compare?'':'<button data-atlas-action="compare">비교</button>'}</div>${content}</div>`;
+ studioStage().append(pane);pane.querySelectorAll('[data-studio-file]').forEach(studioLoad);
+}
+function atlasSend(){
+ const checked=[...studioStage().querySelectorAll('[data-atlas-send]:checked')].map(e=>atlas.plans[Number(e.dataset.atlasSend)]).filter(p=>p?.items.length);if(!checked.length)return;if(checked.length>20){alert('\uC870\uD569\uC548\uC740 \uD55C \uBC88\uC5D0 20\uAC1C\uAE4C\uC9C0 \uBCF4\uB0BC \uC218 \uC788\uC5B4\uC694.');return}
+ const grouped=new Map();for(const plan of checked)for(const item of plan.items){const row=grouped.get(item.char_id)||{char_id:item.char_id,elements:[],note:'',details:[]};if(!row.elements.includes(item.element))row.elements.push(item.element);if(!row.details.some(d=>d.element===item.element&&d.reference_id===item.reference_id&&d.note===item.note))row.details.push({element:item.element,reference_id:item.reference_id,note:item.note||''});grouped.set(item.char_id,row)}
+ if(grouped.size>25||[...grouped.values()].some(row=>row.details.length>30)){let msg=$('#atlas-send-error');if(!msg){msg=document.createElement('p');msg.id='atlas-send-error';msg.setAttribute('role','alert');$('#studio-request').append(msg)}msg.textContent='한 요청에 캐릭터는 25명, 캐릭터별 참고 항목은 30개까지 담을 수 있습니다.';return}
+ const target=p=>Object.fromEntries(['sex','weapon','mood'].map(k=>[k,p.target?.[k]?.trim()||'미정']));
+ const action={type:'hb_design_request',selections:[...grouped.values()],target:target(checked[0]),note:'',variants:checked.map(p=>({plan_id:p.id,name:(p.name||'').trim()||'이름 없는 안',note:p.note||'',target:target(p),items:p.items.map(i=>({...i}))}))};
+ enqueue(action);setTimeout(flush,4520);checked.forEach(p=>{p.sent=true;p.request_id=action.id;delete p.error});atlasSave();studioState.notice='디자인 요청을 PC 반영 대기열에 넣었습니다.';$('#studio-compose')?.remove();studioPoseClose();$('#studio-lightbox')?.remove();atlasDetailId='';studioState.tab='designs';studioRender();
 }
 
 function studioMemo(value,type,label){
@@ -3168,7 +3530,7 @@ function studioSubmit(event){
 function studioPendingDesigns(){
  const active=new Set((studioData().designs||[]).map(row=>row.id));
  return PEND.filter(a=>a.type==='hb_design_request'&&!active.has(a.id)).map(a=>({id:a.id,status:'pending',target:a.target,
-  selections:a.selections.map(row=>({id:row.char_id,elements:row.elements}))}));
+  selections:a.selections.map(row=>({id:row.char_id,elements:row.elements,details:row.details||[]})),variants:a.variants||[]}));
 }
 
 function studioDesigns(){
@@ -3178,8 +3540,8 @@ function studioDesigns(){
  const chars=new Map(studioCards().map(card=>[card.id,card.name]));
  if(!rows.length)return '<p class="studio-empty">디자인 요청이 없습니다.</p>';
  return `<div class="studio-designs">${rows.map(row=>`<article class="studio-design"><header>
-  <div><h2>${esc(row.target?.mood||'디자인 요청')}</h2><small>${esc([row.target?.weapon,row.id].filter(Boolean).join(' · '))}</small></div><span class="hb-pill">${esc(states[row.status]||row.status)}</span></header>
-  ${row.selections.length?`<p>${row.selections.map(ref=>`${esc(chars.get(ref.id)||ref.id)} · ${esc(ref.elements.join(', '))}`).join('<br>')}</p>`:''}
+  <div><h2>${esc(row.target?.mood&&row.target.mood!=='미정'?row.target.mood:row.variants?.map(p=>p.name).join(' · ')||'디자인 요청')}</h2><small>${esc([row.target?.weapon,row.id].filter(Boolean).join(' · '))}</small></div><span class="hb-pill">${esc(states[row.status]||row.status)}</span></header>
+  ${row.variants?.length?`<p>${row.variants.map(p=>`<b>${esc(p.name)}</b> · ${p.items.map(i=>`${esc(chars.get(i.char_id)||i.char_id)} ${esc(i.element)} (${esc(i.reference_id)})${i.note?' — '+esc(i.note):''}`).join(', ')}`).join('<br>')}</p>`:row.selections.length?`<p>${row.selections.map(ref=>`${esc(chars.get(ref.id)||ref.id)} · ${esc(ref.elements.join(', '))}`).join('<br>')}</p>`:''}
   ${Object.keys(row.images||{}).length?`<div class="studio-photos">${Object.entries(row.images).map(([key,value])=>studioPicture(value,assetNames[key])).join('')}</div>`:''}
   ${row.sources?.length?`<details class="studio-memo"><summary>참고한 요소</summary><ul>${row.sources.map(ref=>`<li>${esc([ref.name,ref.element].filter(Boolean).join(' · '))}</li>`).join('')}</ul></details>`:''}</article>`).join('')}</div>`;
 }
@@ -3212,7 +3574,16 @@ function studioOpenCombo(item,opener){
 }
 
 function studioInput(event){
- const input=event.target;if(input.dataset.studioNote!=='card')return;
+ const input=event.target;
+ if(input.hasAttribute('data-weapon-type')){weaponType=input.value;weaponSeries='';return studioRender()}
+ if(input.hasAttribute('data-weapon-series')){weaponSeries=input.value;return weaponFilter()}
+ if(input.hasAttribute('data-atlas-compare')){const index=Number(input.dataset.atlasCompare);if(input.checked&&!atlasCompareIds.includes(index)){if(atlasCompareIds.length>=3){input.checked=false;return}atlasCompareIds.push(index)}else if(!input.checked)atlasCompareIds=atlasCompareIds.filter(i=>i!==index);atlasBasket(true);return}
+ if(input.hasAttribute('data-atlas-folder')){const name=input.dataset.atlasFolder,id=input.dataset.atlasId,items=atlas.folders[name]||[];atlas.folders[name]=input.checked?[...new Set([...items,id])]:items.filter(x=>x!==id);atlasSave();atlasApplyFilter();return}
+ if(input.hasAttribute('data-atlas-name')){atlasPlan().name=input.value.trim().slice(0,80)||'이름 없는 안';atlasEdited(atlasPlan());atlasSave();atlasUpdateDock();const tab=studioStage().querySelector(`[data-atlas-plan="${atlas.active}"]`);if(tab)tab.textContent=atlasPlan().name;return}
+ if(input.hasAttribute('data-atlas-target')){atlasPlan().target ||= {};atlasPlan().target[input.dataset.atlasTarget]=input.value.slice(0,200);atlasEdited(atlasPlan());atlasSave();return}
+ if(input.hasAttribute('data-atlas-note')){const item=atlasPlan().items[Number(input.dataset.atlasNote)];if(item){item.note=input.value;atlasEdited(atlasPlan());atlasSave()}return}
+ if(input.dataset.studioNote==='atlas-common'){atlasPlan().note=input.value;atlasEdited(atlasPlan());atlasSave();return}
+ if(input.dataset.studioNote!=='card')return;
  const card=input.closest('[data-studio-card]');if(card)studioSelect(card.dataset.studioCard).note=input.value;
  studioSave();
 }
@@ -3233,6 +3604,28 @@ function studioDismiss(){
 function studioClick(event){
  const button=event.target.closest('button');if(!button||button.disabled)return;
  const data=button.dataset;
+ if(data.weaponCard)return weaponDetail(data.weaponCard);
+ if(atlasLong){atlasLong=false;if(data.atlasCard||data.atlasElement)return}
+ if(data.atlasCard)return atlasDetail(data.atlasCard);
+ if(data.atlasFilter){const group=data.atlasGroup,value=data.atlasValue;if(group==='all')atlasFilter={};else if(atlasFilter[group]===value)delete atlasFilter[group];else atlasFilter[group]=value;return atlasApplyFilter()}
+ if(data.atlasElement){const card=atlasCard(atlasDetailId);if(card)atlasToggle(card,data.atlasElement);return}
+ if(data.atlasPlan!==undefined){atlasUndo=null;atlas.active=Number(data.atlasPlan);LS.set('atlas_b58',atlas);atlasUpdateDock();const card=atlasCard(atlasDetailId);if(card)atlasRenderChips(card);return atlasBasket()}
+ if(data.atlasRemove!==undefined){atlasUndo={kind:'items',id:atlasPlan().id,items:structuredClone(atlasPlan().items)};atlasPlan().items.splice(Number(data.atlasRemove),1);atlasEdited(atlasPlan());atlasSave();atlasUpdateDock();return atlasBasket()}
+ if(data.atlasAction){const action=data.atlasAction,card=atlasCard(atlasDetailId);
+  if(action==='close-detail')return atlasCloseDetail();if(action==='dismiss'){document.querySelector('#studio-compose')?.remove();atlasRefreshList();return}
+  if(action==='basket')return atlasBasket();if(action==='compare')return atlasBasket(!$('#studio-request .atlas-compare'));
+  if(action==='new-plan'||action==='clone'){let n=atlas.plans.length,name='';do{name=String.fromCharCode(65+n%26)+name;n=Math.floor(n/26)-1}while(n>=0);const plan=action==='clone'?structuredClone(atlasPlan()):{items:[]};plan.id='p_'+crypto.randomUUID();plan.name=name+'안';plan.sent=false;delete plan.request_id;delete plan.error;atlasUndo=null;atlas.plans.push(plan);atlas.active=atlas.plans.length-1;atlasSave();atlasUpdateDock();return atlasBasket()}
+  if(action==='delete-plan'){const index=atlas.active,old=structuredClone(atlasPlan());atlasUndo={kind:'plan',plan:old,index};if(atlas.plans.length===1){atlas.plans[0]={id:old.id,name:old.name,items:[],note:'',sent:false}}else{atlas.plans.splice(index,1);atlas.active=Math.min(index,atlas.plans.length-1)}atlasSave();atlasUpdateDock();return atlasBasket()}
+  if(action==='undo'&&atlasUndo){if(atlasUndo.kind==='items'&&atlasUndo.id===atlasPlan().id){atlasPlan().items=atlasUndo.items;atlasPlan().sent=false}else if(atlasUndo.kind==='plan'){const found=atlas.plans.findIndex(p=>p.id===atlasUndo.plan.id);if(found>=0)atlas.plans[found]=atlasUndo.plan;else atlas.plans.splice(atlasUndo.index,0,atlasUndo.plan);atlas.active=atlas.plans.findIndex(p=>p.id===atlasUndo.plan.id)}atlasUndo=null;atlasSave();atlasUpdateDock();return atlasBasket()}
+  if(action==='send')return atlasSend();
+  if(action==='append-element'&&card){atlasToggle(card,data.atlasValue,true);button.closest('.atlas-long-menu')?.remove();return}
+  if(action==='prev-photo'&&card)return atlasDetail(card.id,atlasImageIndex-1);if(action==='next-photo'&&card)return atlasDetail(card.id,atlasImageIndex+1);
+  if(action==='prev-card')return atlasMoveCard(-1);if(action==='next-card')return atlasMoveCard(1);
+  if(action==='folders'&&card)return atlasFolders(card.id);
+  if(action==='favorite'||action==='favorite-card'){const id=data.atlasId||atlasDetailId;atlas.favorites=atlas.favorites.includes(id)?atlas.favorites.filter(x=>x!==id):[...atlas.favorites,id];atlasSave();atlasUpdateBadges();atlasApplyFilter();if(action==='favorite-card')return atlasFolders(id);if(card)return atlasDetail(card.id,atlasImageIndex)}
+  if(action==='new-folder'){const name=$('#atlas-new-folder')?.value.trim(),id=data.atlasId;if(name){Object.defineProperty(atlas.folders,name,{value:[...new Set([...(Object.hasOwn(atlas.folders,name)?atlas.folders[name]:[]),id])],writable:true,configurable:true,enumerable:true});atlasSave();const filters=studioStage().querySelector('.atlas-filter-row');if(filters)filters.outerHTML=atlasFilters();atlasApplyFilter();atlasFolders(id)}return}
+  if(action==='delete-folder'||action==='rename-folder'){const old=data.atlasFolderName,id=data.atlasId;if(!Object.hasOwn(atlas.folders,old))return;const members=atlas.folders[old];if(action==='rename-folder'){const input=[...studioStage().querySelectorAll('[data-atlas-rename-input]')].find(el=>el.dataset.atlasRenameInput===old),name=input?.value.trim();if(!name||name===old)return;Object.defineProperty(atlas.folders,name,{value:[...new Set([...(Object.hasOwn(atlas.folders,name)?atlas.folders[name]:[]),...members])],writable:true,configurable:true,enumerable:true})}delete atlas.folders[old];if(atlasFilter.folder===old)delete atlasFilter.folder;atlasSave();const filters=studioStage().querySelector('.atlas-filter-row');if(filters)filters.outerHTML=atlasFilters();atlasApplyFilter();return atlasFolders(id)}
+ }
  if('studioPlay' in data){const stage=button.closest('.studio-combo-video');return hbTapVideo(stage.querySelector('video'),stage)}
  if(data.studioTab){studioState.notice='';return studioOpen(data.studioTab)}
  if(data.studioChip){
@@ -3262,12 +3655,19 @@ function studioKey(event){if(event.key==='Escape'){event.preventDefault();event.
 
 function studioReceipt(status){
  const applied=new Map((status.applied||[]).map(row=>[row.id,row]));
- const last=PEND.filter(action=>action.type==='hb_design_request'&&applied.has(action.id)).at(-1);
- if(last)studioState.notice=applied.get(last.id).msg;
+ const pref=PEND.filter(action=>action.type==='hb_atlas_preferences'&&applied.has(action.id));
+ for(const action of pref){const receipt=applied.get(action.id),previous=LS.get('atlas_save_error',null);if(receipt.ok===false){const message='도감 저장 실패 · '+String(receipt.msg||'PC 확인 필요');LS.set('atlas_save_error',{message,t:action.t});studioState.notice=message}else if(previous&&action.t>=previous.t){LS.set('atlas_save_error',null);if(studioState.notice.startsWith('도감 저장 실패'))studioState.notice='도감 저장 완료'}}
+ const actions=PEND.filter(action=>action.type==='hb_design_request'&&applied.has(action.id));let changed=false;
+ for(const action of actions){const receipt=applied.get(action.id);studioState.notice=receipt.ok===false?'디자인 요청 실패 · '+receipt.msg:receipt.msg;if(receipt.ok===false)for(const p of atlas.plans)if(p.request_id===action.id){p.sent=false;p.error=String(receipt.msg||'PC 확인 필요').slice(0,500);changed=true}}
+ if(changed)atlasSave();
+ const notice=studioStage()?.querySelector('.studio-notice'),problem=LS.get('atlas_save_error',null);if(notice&&problem){notice.textContent=problem.message;notice.hidden=false}
 }
 
 function studioRefresh(){
- const root=studioStage();if(!root||$('#studio-lightbox')||$('#studio-compose'))return;
+ const root=studioStage();if(!root)return;
+ const warning=LS.get('atlas_save_error',null)?.message||(studioData().atlas_error?'도감 저장 실패 · '+studioData().atlas_error:'');if(warning){const el=root.querySelector('.studio-notice');if(el){el.textContent=warning;el.hidden=false}}
+ if(atlasRestore()&&studioState.tab==='cards'){atlasRefreshList();const card=atlasCard(atlasDetailId);if(card)atlasRenderChips(card)}
+ if($('#studio-lightbox')||$('#studio-compose'))return;
  if(studioState.tab==='cards'&&!root.querySelector('.studio-character')&&studioCards().length)return studioRender();
  if(studioState.tab==='combo'&&!root.querySelector('.studio-combo')&&studioData().combos?.length)return studioRender();
  if(studioState.tab!=='designs')return;
@@ -3362,7 +3762,7 @@ function historyPending(){
  return PEND.filter(action=>action.type==='hb_verdict'||action.type==='hb_sample_answer').map(action=>({
   id:action.id,kind:action.type==='hb_verdict'?'clip':'sample',item:action.item||action.sample,
   result:action.result||action.choice,reason:action.reason||action.reasons?.join(' · '),memo:historyMemo(action),
-  time:action.t,revision:action.revision,view:action.view,sha256:action.sha256,pending:true}));
+  time:action.t,revision:action.revision,view:action.view,sha256:action.sha256,pending:true,error:!!action.err}));
 }
 
 function historyList(status){
@@ -3385,7 +3785,7 @@ function historyRow(row){
  return `<button type="button" class="history-row" ${target}><span class="th" ${thumb?`data-hb-thumb="${esc(thumb)}"`:''}>${row.kind==='sample'?'표본':''}</span>
  <span class="history-main"><strong>${esc(title)}</strong>${name?`<small>${esc(name)}</small>`:''}
  ${row.reason?`<span>${esc(row.reason)}</span>`:''}${row.memo?`<span>${esc(row.memo)}</span>`:''}<small>${esc(time)}</small></span>
- <span class="history-state"><strong>${esc(result)}</strong><small>${row.pending?'보내는 중':'PC 반영 ✓'}</small></span></button>`;
+ <span class="history-state"><strong>${esc(result)}</strong><small>${row.pending?(row.error?'전송 실패 · 다시 보내는 중':'보내는 중'):'PC 반영 ✓'}</small></span></button>`;
 }
 
 function hbDefaultSafe(item){return item?.hb?hbDefault(item):null}
@@ -3500,7 +3900,7 @@ function hbProblems(failures,held){
 function hbClipQueue(ready,reviews){
  const pending=new Map(waitPend().filter(a=>a.type==='hb_verdict').map(a=>[a.item,a]));
  const waiting=ready.filter(it=>!hbCurrentVerdict(it,reviews[it.id])&&!hbCurrentVerdict(it,pending.get(it.id)));
- const reviewed=ready.filter(it=>hbCurrentVerdict(it,reviews[it.id])).length, percent=ready.length?Math.round(reviewed/ready.length*100):0;
+ const reviewed=ready.length-waiting.length, percent=ready.length?Math.round(reviewed/ready.length*100):0;
  const limit=V.hbReviewLimit||12;
  return `<section class="hb-panel"><div class="hb-review-head">
   <div class="hb-ring" role="img" aria-label="검수 ${reviewed}/${ready.length}" style="--fill:${percent}%"><span>${percent}%</span></div>
@@ -3707,6 +4107,7 @@ document.addEventListener('submit',e=>{
 });
 
 let PEND=LS.get('pend',[]).filter(a=>hbValid(a));            // 아직 PC가 반영하지 않은 요청
+if(atlasMigrated.size)queueMicrotask(()=>atlasSave());
 const save=()=>LS.set('state',S),VIDEO=['mp4','webm','mov','m4v'],isV=it=>VIDEO.includes(it.ext);
 function calcScope1(it){const T=it.tags,F=it.folders.map(path);
  if(T.some(t=>t=='🚻여성'||t=='🧍여자 인간'||t=='🧍인간형 몬스터')||F.some(p=>p.some(s=>/여자|인간형 몬스터|사족|비행|다족|무족|기계|🚫제외/.test(s))))return false;
@@ -3743,7 +4144,7 @@ function applyLocal(a,sign){const add=(a.type=='pf_add')==(sign>0);
  if(a.type=='memo'&&D.by[a.item]){const it=D.by[a.item],l=a.frame+'f '+a.text;if(sign>0)it.ann=(it.ann?it.ann+'\n':'')+l;else it.ann=it.ann.split('\n').filter(x=>x!=l).join('\n')}
  }
 // 새 버전 자동 적용: 켤 때·앱으로 돌아올 때·5분마다 확인 → 목록 화면에서 손 뗀 뒤 바로 새로 열림
-const BUILD=54,SHC=location.pathname.includes('/preview/')?'hb-preview-v3':'hb-shell-v3';
+const BUILD=62,SHC=location.pathname.includes('/preview/')?'hb-preview-v4':'hb-shell-v4';
 document.addEventListener('pointerdown',()=>V._lt=Date.now(),{passive:true,capture:true});
 function updReady(){return V._upd&&!document.hidden&&V.view=='grid'&&!V.selm&&!V.drawer&&!V.pop&&!$('.sheet')
  &&!hbMemoEditorOpen()&&!$('#stat input:checked')&&!document.activeElement?.matches('input,textarea,select,[contenteditable]')&&Date.now()-(V._lt||0)>1800}
@@ -3767,15 +4168,18 @@ function enqueue(a){a.id='m'+Date.now().toString(36)+Math.random().toString(36).
 function act(a,label){if(!hbValid(a))return;enqueue(a);applyLocal(a,1);count();render();
  clearTimeout(toastT);const el=document.createElement('div');el.className='toast';el.innerHTML='<span>'+esc(label)+'</span><b>되돌리기</b>';document.querySelectorAll('.toast').forEach(x=>x.remove());$('#app').appendChild(el);
  const fire=()=>{el.remove();flush()};toastT=setTimeout(fire,5000);el.querySelector('b').onclick=()=>{clearTimeout(toastT);el.remove();applyLocal(a,-1);count();PEND=PEND.filter(x=>x!==a);LS.set('pend',PEND);render()}}
+let hbRetryTimer=0;
 async function flush(){
  if(!hbActive())return;if(hbSends){hbFlushAgain=true;return}
  hbSends=true;
  try{for(const a of PEND){
   if(a.canceled||!PEND.includes(a)||!hbValid(a)||a.sent||Date.now()-a.t<(['hb_verdict','hb_sample_answer','hb_hint_answer'].includes(a.type)?hbUndoMillis:4500))continue;
-  hbPosting.add(a.id);try{await B.send(a);a.sent=1;LS.set('pend',PEND)}catch(e){a.err=String(e.message||e)}finally{hbPosting.delete(a.id)}
+  hbPosting.add(a.id);try{await B.send(a);a.sent=1;delete a.err}catch(e){a.err=String(e.message||e);if(!hbRetryTimer)hbRetryTimer=setTimeout(()=>{hbRetryTimer=0;flush()},10000)}finally{hbPosting.delete(a.id);LS.set('pend',PEND)}
  }}finally{hbSends=false;if(hbFlushAgain){hbFlushAgain=false;queueMicrotask(flush)}}
- renderTop();if(V.stat)statView();
+ renderTop();if(V.view==='detail'&&V.list[V.cur]?.hb){hbUpdateVerdict(V.list[V.cur]);hbRefreshClipHistory(V.list[V.cur])}if(V.stat)statView();
 }
+let hbPendingTimer=0;
+function hbSchedulePending(){clearTimeout(hbPendingTimer);const delays=PEND.filter(a=>!a.sent&&!a.canceled&&!a.err).map(a=>a.t+(['hb_verdict','hb_sample_answer','hb_hint_answer'].includes(a.type)?hbUndoMillis:4500)-Date.now()).filter(ms=>ms>0);if(delays.length)hbPendingTimer=setTimeout(flush,Math.min(...delays)+30)}
 const doneIds=()=>new Set(((D.status||{}).applied||[]).map(a=>a.id));
 function waitPend(){if(!PEND.length)return [];const complete=doneIds();return PEND.filter(a=>!complete.has(a.id))}
 const pendOf=id=>waitPend().some(a=>(a.items||[a.item]).includes(id));
@@ -3891,6 +4295,7 @@ function hbRenderDetail(){
  const origin=V._rect;V._rect=null;
  const from=hbDetailCard(it);hbKeepPoster($('#vid'),from);
  bindDetail();bindBar();if(V.pop==='rv')rvBind([it]);
+ if(it.hb)hbUpdateVerdict(it);
  const was=render._w||{};
  if(V.pop&&V.pop!==was.pop)layer.querySelector('.pop')?.classList.add('in');
  render._w={view:'detail',drawer:false,pop:V.pop};
@@ -3965,14 +4370,35 @@ function bindDetail(){paintSheets($('#hb-detail-layer'));const it=V.list[V.cur],
  // 넘기기: 손가락을 그대로 따라오고, 놓는 속도·거리로 넘김/되돌림 결정. 끝에서는 고무줄처럼 덜 움직임
  const pg=$('#pgr');let p=null;const EASE='cubic-bezier(.22,1,.36,1)',gap=14;
  const SPRING='cubic-bezier(.3,1.45,.45,1)';const setX=(x,ms,ez)=>{pg.style.transition=ms?'transform '+ms+'ms '+(ez||EASE):'none';pg.style.transform=x?'translate3d('+x+'px,0,0)':''};
+ let zoom=1,zx=0,zy=0,zoomGesture=null,lastZoomTap=0,zoomFrame=0;
+ const drawZoom=()=>{if(zoomFrame)return;zoomFrame=requestAnimationFrame(()=>{zoomFrame=0;const v=box.querySelector('video');if(v)v.style.transform=zoom===1?'':`translate3d(${zx}px,${zy}px,0) scale(${zoom})${V.flip?' scaleX(-1)':''}`})};
+ box.hbZoomRedraw=drawZoom;
+ const bounds=()=>{const r=box.getBoundingClientRect();zx=Math.max(-r.width*(zoom-1)/2,Math.min(r.width*(zoom-1)/2,zx));zy=Math.max(-r.height*(zoom-1)/2,Math.min(r.height*(zoom-1)/2,zy))};
+ const midpoint=touches=>({x:(touches[0].clientX+touches[1].clientX)/2,y:(touches[0].clientY+touches[1].clientY)/2,d:Math.hypot(touches[0].clientX-touches[1].clientX,touches[0].clientY-touches[1].clientY)});
+ box.addEventListener('touchstart',e=>{
+  if(!isV(it)||e.target.closest('.sk,[data-a]'))return;
+  if(e.touches.length===2){const m=midpoint(e.touches),r=box.getBoundingClientRect();p=null;setX(0,0);zoomGesture={mode:'pinch',d:m.d,scale:zoom,x:zx,y:zy,cx:m.x-r.left-r.width/2,cy:m.y-r.top-r.height/2};e.stopPropagation();if(e.cancelable)e.preventDefault()}
+  else if(zoom>1&&e.touches.length===1){const t=e.touches[0];p=null;zoomGesture={mode:'pan',x:zx,y:zy,sx:t.clientX,sy:t.clientY,moved:false};e.stopPropagation();if(e.cancelable)e.preventDefault()}
+ },{passive:false});
+ box.addEventListener('touchmove',e=>{
+  if(!zoomGesture)return;
+  if(zoomGesture.mode==='pinch'&&e.touches.length>=2){const m=midpoint(e.touches),r=box.getBoundingClientRect(),s=Math.max(1,Math.min(4,zoomGesture.scale*m.d/Math.max(1,zoomGesture.d)));zx=m.x-r.left-r.width/2-(zoomGesture.cx-zoomGesture.x)*s/zoomGesture.scale;zy=m.y-r.top-r.height/2-(zoomGesture.cy-zoomGesture.y)*s/zoomGesture.scale;zoom=s;bounds();drawZoom()}
+  else if(zoomGesture.mode==='pan'&&e.touches.length===1){const t=e.touches[0],dx=t.clientX-zoomGesture.sx,dy=t.clientY-zoomGesture.sy;zoomGesture.moved ||= Math.hypot(dx,dy)>5;zx=zoomGesture.x+dx;zy=zoomGesture.y+dy;bounds();drawZoom()}
+  e.stopPropagation();if(e.cancelable)e.preventDefault();
+ },{passive:false});
+ const zoomEnd=e=>{if(!zoomGesture)return;e.stopPropagation();if(e.cancelable)e.preventDefault();if(e.touches.length===1){const t=e.touches[0];zoomGesture={mode:'pan',x:zx,y:zy,sx:t.clientX,sy:t.clientY,moved:true};return}if(e.touches.length)return;
+  if(zoomGesture.mode==='pan'&&!zoomGesture.moved){const now=Date.now();if(now-lastZoomTap<350){zoom=1;zx=zy=0;drawZoom();lastZoomTap=0}else lastZoomTap=now}
+  zoomGesture=null;
+ };
+ box.addEventListener('touchend',zoomEnd,{passive:false});box.addEventListener('touchcancel',zoomEnd,{passive:false});
  pg.addEventListener('touchstart',e=>{if(e.touches.length>1||V._sliding){p=null;return}const t=e.touches[0],r=box.getBoundingClientRect();
-  if(isV(it)&&box.classList.contains('hb-inspected')&&t.clientY>r.bottom-34){p=null;return}
+  const scrub=box.querySelector('.sk');if(isV(it)&&scrub&&box.classList.contains('hb-inspected')&&getComputedStyle(scrub).display!=='none'&&t.clientY>r.bottom-34){p=null;return}
   p={x:t.clientX,y:t.clientY,lock:'',dx:0,sm:[[t.clientX,e.timeStamp]],onX:!!e.target.closest('.x')}},{passive:true});
  pg.addEventListener('touchmove',e=>{if(!p)return;if(e.touches.length>1){p=null;setX(0,220);return}const t=e.touches[0];
    if(!p.lock){const ax=Math.abs(t.clientX-p.x),ay=Math.abs(t.clientY-p.y);if(ax<6&&ay<6)return;p.lock=ax>ay&&!$('#app.hb-sheet-open')?'h':'v';p.x=t.clientX}
-  if(p.lock!='h')return;let d=t.clientX-p.x;if((d>0&&V.cur==0)||(d<0&&V.cur==V.list.length-1)){const w=pg.offsetWidth;d=Math.sign(d)*(1-1/(Math.abs(d)*0.55/w+1))*w}
+  if(p.lock==='v'){p.dy=t.clientY-p.y;return}if(p.lock!='h')return;let d=t.clientX-p.x;if((d>0&&V.cur==0)||(d<0&&V.cur==V.list.length-1)){const w=pg.offsetWidth;d=Math.sign(d)*(1-1/(Math.abs(d)*0.55/w+1))*w}
   p.dx=d;p.sm.push([t.clientX,e.timeStamp]);if(p.sm.length>5)p.sm.shift();setX(d,0)},{passive:true});
- const end=(cancel,ts)=>{if(!p)return;const q=p;p=null;if(!q.lock&&!cancel&&ts-q.sm[0][1]<350){const v=box.querySelector('video');if(v&&!q.onX){togglePlayback(v)}return}if(q.lock!='h')return;const b=q.sm[q.sm.length-1],a=q.sm.find(m=>b[1]-m[1]<=100)||b,v=(ts-b[1]>90||a===b)?0:(b[0]-a[0])/Math.max(1,b[1]-a[1]);
+ const end=(cancel,ts)=>{if(!p)return;const q=p;p=null;if(!q.lock&&!cancel&&ts-q.sm[0][1]<350){const v=box.querySelector('video');if(v&&!q.onX){togglePlayback(v)}return}if(q.lock==='v'&&!cancel&&q.dy>100&&$('#det').scrollTop===0&&!$('#app.hb-sheet-open')){closeDetail();return}if(q.lock!='h')return;const b=q.sm[q.sm.length-1],a=q.sm.find(m=>b[1]-m[1]<=100)||b,v=(ts-b[1]>90||a===b)?0:(b[0]-a[0])/Math.max(1,b[1]-a[1]);
   const dir=q.dx<0?1:-1,can=V.cur+dir>=0&&V.cur+dir<V.list.length,W=pg.offsetWidth+gap;
   const far=Math.abs(q.dx)>pg.offsetWidth*0.22,fling=Math.abs(v)>0.3&&(v<0)==(q.dx<0)&&Math.abs(q.dx)>10;
   if(!cancel&&can&&(far||fling)){V._sliding=true;const ms=Math.round(Math.max(150,Math.min(340,(W-Math.abs(q.dx))/Math.max(Math.abs(v),0.9)*1.7)));
@@ -4112,7 +4538,7 @@ document.addEventListener('click',e=>{const nav=e.target.closest('[data-hb-nav]'
  const v=document.querySelector('#vid video'),it=V.list[V.cur],step=it&&it.fps?1/it.fps:1/30;
  if(a=='rate'){V.rate=V.rate==1?0.5:V.rate==0.5?0.25:1;if(v)v.playbackRate=V.rate;el.textContent=V.rate+'×';return}
  if((a=='fb'||a=='ff')&&v){v.pause();v.currentTime=Math.max(0,Math.min(v.duration,v.currentTime+(a=='ff'?step:-step)));return}
- if(a=='flip'){V.flip=!V.flip;$('#vid').classList.toggle('flip',V.flip);el.classList.toggle('on',V.flip);return}
+ if(a=='flip'){V.flip=!V.flip;$('#vid').classList.toggle('flip',V.flip);$('#vid').hbZoomRedraw?.();el.classList.toggle('on',V.flip);return}
  if(a=='ab'&&v){if(V.ab?.hint)hbHintClear();if(!V.ab)V.ab={a:v.currentTime,b:null};else if(V.ab.b==null){if(v.currentTime>V.ab.a+0.05)V.ab.b=v.currentTime}else V.ab=null;el.className=V.ab?'on':'';el.textContent=V.ab?(V.ab.b!=null?'A–B 해제':'B 지정'):'A–B 반복';return}
  if(a=='memo'&&v){
   v.pause();const fr=Math.round(v.currentTime*(it.fps||30));
@@ -4151,7 +4577,7 @@ async function refresh(first){try{const st=await liveStatus(await B.get(B.ids.st
   if(first||!D.cfg||(newer&&st.scan_time&&st.scan_time*1>D.time-600&&quiet)){const ix=await B.get(B.ids.index,'json');if(!D.cfg||ix.time!=D.time){if(WEB)CS.put('index',ix);
     if(!D.cfg||quiet){ingest(ix);V._kept=V.shown;render()}else D.next=ix}}
   if(D.next&&quiet){ingest(D.next);D.next=null;V._kept=V.shown;render()}
-  renderTop();const progress=$('#hb-review-progress');if(progress){progress.innerHTML=hbReviewProgress();$('.hb-task-evidence').innerHTML=hbTaskEvidence(V.list[V.cur])}if(V.stat)statView();hbHintRefresh(V.list[V.cur]);hbRefreshClipHistory(V.list[V.cur]);sampleRefresh();studioRefresh();historyGrid();if(WEB)setTimeout(()=>B.preload(),1500)}catch(e){D.unresponsive=true;renderTop();if(V.stat)statView();if(first)throw e}flush()}
+  renderTop();const progress=$('#hb-review-progress');if(progress){hbUpdateVerdict(V.list[V.cur]);$('.hb-task-evidence').innerHTML=hbTaskEvidence(V.list[V.cur])}if(V.stat)statView();hbHintRefresh(V.list[V.cur]);hbRefreshClipHistory(V.list[V.cur]);sampleRefresh();studioRefresh();historyGrid();if(WEB)setTimeout(()=>B.preload(),1500)}catch(e){D.unresponsive=true;renderTop();if(V.stat)statView();if(first)throw e}flush();hbSchedulePending()}
 function setupView(msg){$('#app').innerHTML=`<div id="load" style="display:block"><div id="setup"><img src="hbl-192.png" alt=""><h1>HB Library 연결</h1><p>처음 한 번만 Apps Script 웹 앱 주소를 붙여 넣습니다. 주소는 이 폰에만 저장됩니다.</p><input id="gu" placeholder="https://script.google.com/macros/s/…/exec" inputmode="url" autocomplete="off"><button id="gb">저장하고 시작</button><p class="bad" style="margin-top:10px">${esc(msg||'')}</p></div></div>`;
  $('#gu').value=gasUrl();$('#gb').onclick=()=>{const v=$('#gu').value.trim();if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec/.test(v))return setupView('script.google.com 으로 시작해 /exec 로 끝나는 주소를 넣어 주세요.');try{localStorage.setItem('walk_gas_url',v)}catch(e){}location.reload()}}
 window.onBridge=()=>{renderTop();refresh(!D.cfg).catch(()=>{})};
