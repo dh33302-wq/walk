@@ -1012,6 +1012,16 @@ html:not(.hb-keyboard-open) #hb-samples:not(.sample-fullscreen) .sample-chat{max
 
 #hb-samples .sample-stage[data-mode=together] figure{justify-self:center}
 #hb-samples .sample-stage[data-zoomed=true] .sample-visual::before{content:'';position:absolute;z-index:2;top:0;left:0;width:min(200px,50%);height:18px;background:#171717;pointer-events:none}
+
+/* Keep the entire clip visible when the information panel is scrolled. */
+html:not(.hb-keyboard-open) #hb-detail-layer:has(.hb-clip-panel) #det>#pgr{position:sticky;top:0;z-index:4;background:var(--hb-bg);padding-bottom:6px;box-shadow:0 -10px 0 var(--hb-bg),0 6px 0 var(--hb-bg)}
+
+
+#stat .hb-kpi>span,#stat .hb-metric small,#stat .hb-lap-note{word-break:keep-all;overflow-wrap:normal}
+#stat .is-warning{color:#e6bd55}
+#stat .hb-pill.is-warning{color:#e6bd55;background:#4b3812}
+@media (orientation:landscape) and (max-height:600px){html:not(.hb-keyboard-open) #hb-detail-layer:has(.hb-clip-panel) #det>#pgr #vid{max-height:40dvh}}
+
 </style></head><body><div id="app"><div id="load"><img src="hbl-192.png" alt=""></div></div>
 <script>
 'use strict';
@@ -1088,7 +1098,7 @@ if(!LS.get('sc1v1',0)){S.scope1=true;LS.set('sc1v1',1);LS.set('state',S)}
 let V={view:'grid',list:[],cur:-1,sel:new Set(),selm:false,pop:'',shown:0,drawer:false,ab:null,rate:1,flip:false,baseN:0,fOpen:false};
 const hbLabels={follow:'추적',fixed:'고정',original:'원본 영상',approx:'근사',unknown:'확인 필요'};
 const hbCanReview=view=>['follow','fixed','original'].includes(view);
-const hbCounts={men:'인간 남자 도감',greatswords:'대검 도감',motions:'고유 모션',playable:'재생 가능',reviewed:'검수 완료',held:'보류'};
+const hbCounts={men:'남성 도감 촬영',greatswords:'대검 준비 카드',motions:'고유 모션',playable:'재생 가능',reviewed:'대표 판정 완료',held:'대표 보류'};
 const hbView=it=>V.hbItem===it.id?V.hbView:it.hb.default;
 const hbActive=()=>D.status?.agent==='hb-library';
 const hbTime=seconds=>seconds?new Date(seconds*1000).toLocaleString('ko-KR'):'확인된 기록 없음';
@@ -1117,7 +1127,7 @@ function hbDetail(it){
   ...(hbHintBundle(it)?.hints.map(hint=>hint.label)||[])])];
  return `<section class="hb-detail"><nav class="hb-buttons" aria-label="재생판">${Object.keys(hbLabels).filter(key=>c.views[key]).map(key=>`<button data-hb-view="${key}" aria-pressed="${key===view}">${key==='follow'?'카메라 따라가기':key==='fixed'?'카메라 고정':hbLabels[key]}</button>`).join('')}</nav>${c.views.follow?'<p class="hb-view-explanation">카메라 따라가기는 인물이 움직일 때 카메라도 따라갑니다.</p>':''}${studioComboLink(it.id)}
  ${view==='approx'?'<p class="hb-note">근사 영상 · 물리 재계산</p>':view==='unknown'?'<p class="hb-note">원본 키 근거 확인 필요</p>':''}
- <div class="hb-clip-facts">${hbRows({'게임':c.game_name,'캐릭터':character,'동작 분류':motion,'무기':weapon,'단계':c.phase,
+ <div class="hb-clip-facts">${hbRows({'게임':c.game_name,'캐릭터':character,'동작 분류':motion,'무기':weapon,'단계':!c.phase||c.phase==='확인 필요'?'확인 필요 · 수집 단계 미기록':c.phase,
   '원본 프레임':frames,'영상 프레임':c.video_frames,'접지':contact,'부착':c.evidence.weapon_attachment})}</div>
  <div class="dtags" aria-label="태그">${it.tags.map(t=>`<span class="tg">${hbLabel(t)}</span>`).join('')}</div>
  ${aiTags.length?hbRows({'AI 태그':aiTags.join(' · ')}):''}
@@ -1948,6 +1958,7 @@ const hbReasonSynonyms=[
 const hbReviewReadyList=()=>D.hbReviewItems||[];
 const hbCurrentVerdict=(it,record)=>!!(record?.sha256&&it.hb?.views[record.view]?.sha256===record.sha256);
 const hbUndoMillis=5000;
+const hbDecidedCount=(ready,reviews)=>ready.filter(item=>hbCurrentVerdict(item,reviews[item.id])).length;
 const hbPosting=new Set();
 
 function hbReviewInfo(it){
@@ -1960,7 +1971,7 @@ function hbReviewInfo(it){
 
 function hbReviewProgress(){
  const ready=hbReviewReadyList(),reviews=D.status?.reviews||{};
- const count=ready.filter(item=>hbCurrentVerdict(item,reviews[item.id])).length;
+ const count=hbDecidedCount(ready,reviews);
  const pending=new Set(waitPend().filter(a=>a.type==='hb_verdict'&&hbCurrentVerdict(D.by[a.item]||{},a)).map(a=>a.item)).size;
  return `<strong>검수 ${hbNum(count)} / ${hbNum(ready.length)}</strong>${pending?`<span>PC 반영 대기 ${hbNum(pending)}건</span>`:''}`;
 }
@@ -3162,12 +3173,12 @@ function hbRoadSmall(){
 }
 
 function hbProgress(game){
- const rows=Object.entries(hbCounts).map(([key,label])=>({label,...game.counts?.[key]}));
+ const rows=Object.entries(hbCounts).map(([key,label])=>({key,label,...game.counts?.[key]}));
  const unknown=rows.some(row=>!Number.isInteger(row.total));
- return `<div class="hb-section-head"><h3>${esc(game.name)} 진행률</h3>${unknown?'<span class="hb-pill">분모 미확인</span>':''}</div><div class="hb-metrics">${rows.map(({label,n,total})=>{
+ return `<div class="hb-section-head"><h3>${esc(game.name)} 진행률</h3>${unknown?'<span class="hb-pill">분모 미확인</span>':''}</div><div class="hb-metrics">${rows.map(({key,label,n,total,basis,weapons_total})=>{
   const known=Number.isInteger(total),observed=Number.isInteger(n);
-  return `<div class="hb-metric"><span>${label}</span><b>${observed?hbNum(n):'—'}${known?`<small> / ${hbNum(total)}</small>`:''}</b>
-  ${known&&total>0&&observed?`<progress value="${n}" max="${total}" aria-label="${label}"></progress>`:''}</div>`;
+  return `<div class="hb-metric"><span>${label}</span><b>${observed?hbNum(n):'—'}${key==='greatswords'&&observed?'장':''}${known?`<small> / ${hbNum(total)}</small>`:''}</b>
+  ${known&&total>0&&observed?`<progress value="${n}" max="${total}" aria-label="${label}"></progress>`:''}${key==='men'&&basis==='base_pose_completed'?'<small>기본 자세 재촬영 · 검수 전</small>':key==='greatswords'&&basis==='prepared_cards'?`<small>전체 분모 확정 전<br>전체 무기 ${hbNum(weapons_total)}장 중</small>`:''}</div>`;
  }).join('')}</div>${game.counts_note&&unknown?`<p class="hb-lap-note">${esc(game.counts_note)}</p>`:''}`;
 }
 
@@ -3866,6 +3877,13 @@ const hbProblemLabels={
  failed:'처리 실패'
 };
 
+function hbUniqueProblems(failures,held){
+ const clipIds=new Map();for(const item of D.items||[]){if(!item.hb)continue;for(const name of new Set([item.hb.clip,item.name].filter(Boolean))){if(!clipIds.has(name))clipIds.set(name,item.id);else if(clipIds.get(name)!==item.id)clipIds.set(name,null)}}
+ const warnings=new Set(failures.map(f=>{const name=String(f.reason||'').split(' · ')[0];return f.item||clipIds.get(name)||(name?'name:'+name:'')}).filter(Boolean));
+ const combined=new Set(warnings);for(const [id] of held)combined.add(id);
+ return {warnings:warnings.size,combined:combined.size};
+}
+
 function hbProblems(failures,held){
  const groups=new Map();
  function add(key,name,detail,resume){
@@ -3884,14 +3902,14 @@ function hbProblems(failures,held){
    add(label,item||reason,detail&&detail!==reason?detail:null,f.resume);
   }
  }
- for(const [id,r] of held)add('사용자 보류',D.by[id]?.name||id,r.reason,'이유 해소 후 재검수');
- const total=failures.length+held.length;
+ for(const [id,r] of held)add('대표 보류',D.by[id]?.name||id,r.reason,'이유 해소 후 재검수');
+ const total=hbUniqueProblems(failures,held).combined;
  const entries=[...groups.values()].sort((a,b)=>b.entries.size-a.entries.size);
  const overlaps=entries.reduce((n,g)=>n+g.entries.size,0)>total;
- return `<section class="hb-panel hb-issues"><div class="hb-section-head"><h3>실패·보류</h3><span class="hb-pill ${total?'is-risk':''}">${hbNum(total)}건</span></div>
+ return `<section class="hb-panel hb-issues"><div class="hb-section-head"><h3>자동 검사 경고 · 대표 보류</h3><span class="hb-pill ${total?'is-warning':''}">${hbNum(total)}개 · 중복 제외</span></div>
  ${overlaps?'<p class="hb-empty">원인이 여러 개인 클립은 각 분류에 표시됩니다.</p>':''}
  ${entries.map(group=>`<details class="hb-issue" data-hb-section="${esc('issue:'+group.key)}">
- <summary><span class="hb-issue-name">${esc(group.key)}</span><span class="hb-pill is-risk">${hbNum(group.entries.size)}건</span></summary>
+ <summary><span class="hb-issue-name">${esc(group.key)}</span><span class="hb-pill is-warning">${hbNum(group.entries.size)}건</span></summary>
  ${group.conditions.size?`<p class="hb-resume"><strong>재개 조건</strong> ${[...group.conditions].map(esc).join(' · ')}</p>`:''}
  <ul class="hb-issue-items">${[...group.entries.values()].map(x=>`<li>${esc(x.name)}${x.detail?` <small>${esc(x.detail)}</small>`:''}</li>`).join('')}</ul></details>`).join('')||'<p class="hb-empty">기록 없음</p>'}
  </section>`;
@@ -3932,7 +3950,7 @@ function hbReviewList(st,ready,held){
  }).join('');
  return `${historyList(st)}${hbClipQueue(ready,reviews)}
  <div class="hb-secondary">
- <section class="hb-panel"><div class="hb-section-head"><h3>보류</h3><span class="hb-pill ${held.length?'is-risk':''}">${held.length}건</span></div>
+ <section class="hb-panel"><div class="hb-section-head"><h3>대표 보류</h3><span class="hb-pill ${held.length?'is-risk':''}">${held.length}건</span></div>
  ${held.map(([id,r])=>`<div class="hb-note-row"><button type="button" data-hb-open="${esc(id)}">${esc(D.by[id]?.name||id)}</button><span>${esc(r.reason)} · 이유 해소 후 재검수</span></div>`).join('')||'<p class="hb-empty">보류 기록 없음</p>'}</section>
  <section class="hb-panel"><div class="hb-section-head"><h3>게임별 3클립 승인</h3></div>${approvals||'<p class="hb-empty">현재 재생판에서 통과한 영상이 없습니다.</p>'}</section>
  <section class="hb-panel"><div class="hb-section-head"><h3>수리 장부</h3></div><p class="hb-empty">이유 → 수리 → 재검수 → 완료</p>${(st.repairs||[]).map(row=>`<div class="hb-note-row"><b>${esc(row.step)} · ${esc(D.by[row.item]?.name||row.item)}</b>${esc(row.reason)}${row.step!=='이유'?' · '+esc(row.note):''}<details><summary>작업 ID</summary><code>${esc(row.id)}</code></details></div>`).join('')||'<p class="hb-empty">수리 요청 없음</p>'}</section></div>`;
@@ -3947,14 +3965,14 @@ function statView(){
  const st=hbActive()?D.status:{},plan=hbPlan(),stale=D.unresponsive||!st.time||Date.now()/1000-st.time>300;
  const receipts=(st.applied||[]).slice(-5).reverse(),game=plan?.games.find(g=>g.id===(V.hbGame||plan.current));
  const current=plan?.games.find(g=>g.id===plan.current);
- const failed=plan?.failures||[],held=Object.entries(st.reviews||{}).filter(([,r])=>r.result==='보류');
+ const failed=plan?.failures||[],held=Object.entries(st.reviews||{}).filter(([id,r])=>r.result==='보류'&&hbCurrentVerdict(D.by[id]||{},r));
  const ready=hbReviewReadyList(),previews=st.hb_previews;
  const stats=[
   ['목록',st.items??D.items.length,null,''],
   ['재생 가능',ready.length,null,'is-accent'],
   ['썸네일',previews?.thumb_ready,previews?.thumb_total,''],
-  ['검수 완료',current?.counts?.reviewed?.n,null,'is-ok'],
-  ['실패·보류',failed.length+held.length,null,failed.length||held.length?'is-risk':'']
+  ['대표 판정 완료',hbDecidedCount(ready,st.reviews||{}),null,'is-ok'],
+  ['자동 검사 경고 · 중복 제외',hbUniqueProblems(failed,held).warnings,null,failed.length?'is-warning':'']
  ];
  const metrics=`<section aria-label="라이브러리 숫자" class="hb-kpis">${stats.map(([title,n,total,tone])=>`<div class="hb-kpi ${tone}"><span>${title}</span><b>${hbNum(n)}${Number.isFinite(total)?`<small> / ${hbNum(total)}</small>`:''}</b></div>`).join('')}</section>`;
  const fresh=`<div class="hb-health"><span class="hb-pill ${stale?'is-risk':'is-ok'}"><i aria-hidden="true"></i>${stale?'PC 무응답':'PC 연결됨'}</span>
@@ -4144,7 +4162,7 @@ function applyLocal(a,sign){const add=(a.type=='pf_add')==(sign>0);
  if(a.type=='memo'&&D.by[a.item]){const it=D.by[a.item],l=a.frame+'f '+a.text;if(sign>0)it.ann=(it.ann?it.ann+'\n':'')+l;else it.ann=it.ann.split('\n').filter(x=>x!=l).join('\n')}
  }
 // 새 버전 자동 적용: 켤 때·앱으로 돌아올 때·5분마다 확인 → 목록 화면에서 손 뗀 뒤 바로 새로 열림
-const BUILD=62,SHC=location.pathname.includes('/preview/')?'hb-preview-v4':'hb-shell-v4';
+const BUILD=63,SHC=location.pathname.includes('/preview/')?'hb-preview-v4':'hb-shell-v4';
 document.addEventListener('pointerdown',()=>V._lt=Date.now(),{passive:true,capture:true});
 function updReady(){return V._upd&&!document.hidden&&V.view=='grid'&&!V.selm&&!V.drawer&&!V.pop&&!$('.sheet')
  &&!hbMemoEditorOpen()&&!$('#stat input:checked')&&!document.activeElement?.matches('input,textarea,select,[contenteditable]')&&Date.now()-(V._lt||0)>1800}
