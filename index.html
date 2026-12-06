@@ -650,6 +650,8 @@ body{font-family:'Pretendard','Noto Sans KR',system-ui,sans-serif}
 .ck .hb-icon{display:none}.cd.sel .ck{display:grid;place-items:center;color:var(--hb-on-gold)}.cd.sel .ck:after{content:none}.cd.sel .ck .hb-icon{display:block}
 .hb-refresh-status{position:absolute;z-index:10;left:50%;top:4px;transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:6px 10px;border-radius:var(--hb-radius-pill);background:var(--hb-raised);color:var(--hb-gold);font-size:.75rem;white-space:nowrap;pointer-events:none}
 .hb-refresh-status[hidden]{display:none}
+#hb-pull-indicator{position:fixed;z-index:1000;top:12px;left:50%;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#191919;color:#e1b85b;box-shadow:0 2px 12px #0009;pointer-events:none}
+#hb-pull-indicator[hidden]{display:none}#hb-pull-indicator svg{width:23px;height:23px}#hb-pull-indicator.busy svg{animation:hb-pull-spin .8s linear infinite}@keyframes hb-pull-spin{to{transform:rotate(360deg)}}
 .hb-sheet-dim{position:absolute;inset:0;z-index:25;background:#0009;border:0}
 .hb-ui-sheet,.drawer.hb-ui-sheet{--sheet-pad:16px;position:absolute;inset:auto max(0px,env(safe-area-inset-right)) 0 max(0px,env(safe-area-inset-left));width:min(100%,640px);max-width:none;margin-inline:auto;max-height:min(78dvh,680px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--hb-line);border-bottom:0;padding:0 var(--sheet-pad) max(12px,env(safe-area-inset-bottom));border-radius:var(--hb-radius-lg) var(--hb-radius-lg) 0 0;background:var(--hb-surface);color:var(--hb-text);z-index:26;backdrop-filter:none;box-shadow:none;touch-action:pan-y}
 .hb-ui-sheet.in{animation:hbSheetIn var(--hb-motion) var(--hb-ease)}
@@ -1589,8 +1591,8 @@ document.addEventListener('touchend',event=>{if(!event.touches.length)hbDragEnd(
 document.addEventListener('touchcancel',()=>hbDragEnd('touch',false),{passive:true});
 
 let hbTouch=null,hbPullBusy=false;
-const hbPullMark=()=>document.querySelector('#hb-samples .hb-refresh-status,#hb-studio-lib .hb-refresh-status,#app .hb-refresh-status');
-const hbPullText=(text='')=>{const label=hbPullMark();if(label){label.hidden=!text;label.querySelector('span').textContent=text}};
+const hbPullMark=()=>{let el=document.getElementById('hb-pull-indicator');if(!el){el=document.createElement('div');el.id='hb-pull-indicator';el.hidden=true;el.setAttribute('role','status');el.innerHTML=hbIcon('rotate-cw');document.body.append(el)}return el};
+const hbPullText=(text='')=>{const label=hbPullMark();label.hidden=!text;label.setAttribute('aria-label',text);label.classList.toggle('busy',text==='새로 고치는 중')};
 async function hbPullRefresh(){
  if(hbPullBusy)return;
  hbPullBusy=true;hbPullText('새로 고치는 중');
@@ -1600,20 +1602,22 @@ async function hbPullRefresh(){
 }
 
 document.addEventListener('touchstart',event=>{
- if(event.touches.length!==1||event.target.closest('input,textarea,select,.hb-refine,.studio-chips,#studio-compose,#studio-lightbox')){hbTouch=null;return}
+ if(event.touches.length!==1||event.target.closest('input,textarea,select,.hb-refine,.studio-chips,#studio-compose,#studio-lightbox')){hbTouch=null;if(!hbPullBusy)hbPullText();return}
  const rail=event.target.closest('[data-hb-swipe]'),scroll=event.target.closest('[data-hb-pull]');
  if(!rail&&!scroll)return;
- const point=event.touches[0];
- hbTouch={x:point.clientX,y:point.clientY,rail,button:event.target.closest('[data-hb-nav]'),scroll:scroll?.scrollTop===0?scroll:null,pull:false,dy:0};
+ const point=event.touches[0];let nested=false;
+ for(let node=event.target;node&&node!==scroll;node=node.parentElement){const style=getComputedStyle(node);if(/auto|scroll/.test(style.overflowY)&&node.scrollHeight>node.clientHeight+1){nested=true;break}}
+ hbTouch={x:point.clientX,y:point.clientY,rail,button:event.target.closest('[data-hb-nav]'),scroll:!nested&&scroll?.scrollTop===0?scroll:null,pull:false,dy:0};
 },{passive:true,capture:true});
 document.addEventListener('touchmove',event=>{
- const gesture=hbTouch;if(!gesture||event.touches.length!==1)return;
+ const gesture=hbTouch;if(event.touches.length!==1){hbTouch=null;if(!hbPullBusy)hbPullText();return}if(!gesture)return;
  const point=event.touches[0],dx=point.clientX-gesture.x,dy=point.clientY-gesture.y;
- if(gesture.scroll&&dy>6&&dy>Math.abs(dx)*1.4){gesture.pull=true;gesture.dy=dy;if(event.cancelable)event.preventDefault();hbPullText(dy>=66?'놓아서 새로 고침':'당겨서 새로 고침')}
+ if(gesture.pull){gesture.dy=dy;if(event.cancelable)event.preventDefault();hbPullText(dy>=66?'놓아서 새로 고침':'당겨서 새로 고침')}
+ else if(gesture.scroll&&dy>6&&dy>Math.abs(dx)*1.4){gesture.pull=true;gesture.dy=dy;if(event.cancelable)event.preventDefault();hbPullText(dy>=66?'놓아서 새로 고침':'당겨서 새로 고침')}
 },{passive:false,capture:true});
 document.addEventListener('touchend',event=>{
  const gesture=hbTouch;hbTouch=null;if(!gesture||event.touches.length)return;
- if(gesture.pull){if(gesture.dy>=66)hbPullRefresh();else hbPullText();return}
+ if(gesture.pull){const end=event.changedTouches[0];if(end&&end.clientY-gesture.y>=66)hbPullRefresh();else hbPullText();return}
  const point=event.changedTouches[0],dx=point.clientX-gesture.x,dy=point.clientY-gesture.y;
  if(gesture.button&&Math.hypot(dx,dy)<12&&gesture.button.contains(document.elementFromPoint(point.clientX,point.clientY))){
   if(event.cancelable)event.preventDefault();
@@ -2660,7 +2664,7 @@ let sampleSession=null,sampleUndo=null,sampleNotice='';
 const sampleRows=()=>Object.values(D.status?.samples||{}).sort((a,b)=>(Date.parse(a.deadline)||Infinity)-(Date.parse(b.deadline)||Infinity));
 const samplePending=row=>PEND.find(a=>a.type==='hb_sample_answer'&&a.sample===row.id&&a.revision===row.revision);
 const sampleWaiting=()=>sampleRows().filter(row=>row.state==='ready'&&!samplePending(row));
-const sampleOptions=row=>row.review_choices?.length?row.review_choices:row.choices||[];
+const sampleOptions=row=>row.kind==='model'?(row.choices||[]):row.review_choices?.length?row.review_choices:row.choices||[];
 const sampleChoice=(row,id)=>sampleOptions(row).find(choice=>choice.id===id)?.label||row.choices?.find(choice=>choice.id===id)?.label||'판정 기록';
 const sampleClipLabel=(clip,index)=>String(clip.label).replace(new RegExp(`^${'ABC'[index]}\\s*[·:]\\s*`),'');
 const sampleBadgeTitle=()=>`표본검사 ${sampleWaiting().length}건`;
@@ -2722,13 +2726,13 @@ function sampleHeader(title,back){
 
 function sampleList(){
  sampleDispose();const panel=samplePanel();panel.className='sample-list';
- const rows=sampleRows();
+ const allRows=sampleRows(),models=allRows.filter(row=>row.kind==='model'),rows=allRows.filter(row=>row.kind!=='model');
  const ready=rows.filter(row=>row.state==='ready'&&!samplePending(row)),waiting=rows.filter(row=>samplePending(row));
  const past=rows.filter(row=>!samplePending(row)&&['answered','superseded'].includes(row.state))
   .sort((a,b)=>(b.answer?.received_at||0)-(a.answer?.received_at||0));
  const preparing=rows.filter(row=>['preparing','invalid'].includes(row.state));
  const section=(key,label,items)=>items.length?`<section class="sample-group" data-sample-group="${key}"><h2>${label} ${items.length}건</h2>${items.map(sampleCard).join('')}</section>`:'';
- const html=sampleHeader('HB Library',false)+`<h1 class="sample-list-title" data-hb-swipe="samples">표본검사</h1><span class="hb-refresh-status" role="status" hidden>${hbIcon('rotate-cw')}<span></span></span><div id="sample-rows" data-hb-pull data-hb-swipe="samples">${section('new','새 표본',ready)||'<p>판정할 새 표본이 없습니다.</p>'}
+ const html=sampleHeader('HB Library',false)+`<h1 class="sample-list-title" data-hb-swipe="samples">표본검사</h1><span class="hb-refresh-status" role="status" hidden>${hbIcon('rotate-cw')}<span></span></span><div id="sample-rows" data-hb-pull data-hb-swipe="samples">${section('model','모델 표본 · 대기',models.filter(row=>!['answered','superseded'].includes(row.state)))}${section('model-past','모델 표본 · 완료',models.filter(row=>['answered','superseded'].includes(row.state)))}${section('new','새 표본',ready)||'<p>판정할 새 게임 표본이 없습니다.</p>'}
  ${section('pending','PC 반영 대기',waiting)}${section('preparing','준비 중인 표본',preparing)}${section('past','지난 표본',past)}</div>${hbNav('samples')}`;
  const old=panel.querySelector('#sample-rows');if(old&&panel.sampleListHTML===html)return;
  const scroll=old?.scrollTop||0,focused=document.activeElement?.dataset.sampleId;
@@ -3980,6 +3984,7 @@ function statView(){
  ${st.hb_online===false?'<span class="hb-pill is-risk">HB 색인 무응답</span>':''}
  ${previews?`<span>스크럽 ${hbNum(previews.scrub_ready)} / ${hbNum(previews.scrub_total)}</span>`:''}
  ${waitPend().length?`<span class="hb-pill">요청 대기 ${waitPend().length}건</span>`:''}</div>`;
+ if(tab==='road'||tab==='review')el.dataset.hbPull='';
  el.innerHTML=`<main class="hb-dash"><header class="hb-dashboard-head"><button type="button" data-a="statx" aria-label="현황 닫기">✕</button><h2>HB Library 현황</h2></header>
  ${fresh}<nav class="hb-tabs" aria-label="현황 탭"><button type="button" data-hb-tab="road" aria-pressed="${tab==='road'}">로드맵</button><button type="button" data-hb-tab="review" aria-pressed="${tab==='review'}">검수</button><button type="button" data-hb-tab="map" aria-pressed="${tab==='map'}">자료 지도</button></nav>
  ${(st.problems||[]).map(msg=>`<p class="hb-notice bad">${esc(msg)}</p>`).join('')}
@@ -4162,7 +4167,7 @@ function applyLocal(a,sign){const add=(a.type=='pf_add')==(sign>0);
  if(a.type=='memo'&&D.by[a.item]){const it=D.by[a.item],l=a.frame+'f '+a.text;if(sign>0)it.ann=(it.ann?it.ann+'\n':'')+l;else it.ann=it.ann.split('\n').filter(x=>x!=l).join('\n')}
  }
 // 새 버전 자동 적용: 켤 때·앱으로 돌아올 때·5분마다 확인 → 목록 화면에서 손 뗀 뒤 바로 새로 열림
-const BUILD=63,SHC=location.pathname.includes('/preview/')?'hb-preview-v4':'hb-shell-v4';
+const BUILD=64,SHC=location.pathname.includes('/preview/')?'hb-preview-v4':'hb-shell-v4';
 document.addEventListener('pointerdown',()=>V._lt=Date.now(),{passive:true,capture:true});
 function updReady(){return V._upd&&!document.hidden&&V.view=='grid'&&!V.selm&&!V.drawer&&!V.pop&&!$('.sheet')
  &&!hbMemoEditorOpen()&&!$('#stat input:checked')&&!document.activeElement?.matches('input,textarea,select,[contenteditable]')&&Date.now()-(V._lt||0)>1800}
@@ -4243,7 +4248,7 @@ function sideHTML(){
  return `<section class="side drawer hb-ui-sheet" role="dialog" aria-modal="true" aria-label="더 보기">${hbGrip()}<header class="hb-sheet-head"><h2>더 보기</h2><button type="button" class="hb-icon-btn" data-a="menux" aria-label="더 보기 닫기">${hbIcon('x')}</button></header>
  <div class="hb-settings">${entry('folders','전체','data-f="all"',S.folder==='all',D.items.length.toLocaleString())}${entry('clock','최근 본 클립','data-f="recent"',S.folder==='recent',S.recent.length)}${entry('route','로드맵 · 검수','data-a="stat"')}${entry('square-check','클립 선택','data-a="selon"')}${entry('list-checks','확인필요','data-f="need"',S.folder==='need',need||'')}</div>
  ${S.saved.length?`<div class="sec">저장한 검색</div><div class="hb-settings">${S.saved.map((item,i)=>`<div class="it" data-sv="${i}"><span class="tw">${hbIcon('bookmark')}</span><button type="button" class="hb-folder-name" data-sv="${i}">${hbLabel(item.name)}</button><button type="button" class="hb-icon-btn" data-svx="${i}" aria-label="저장한 검색 지우기">${hbIcon('x')}</button></div>`).join('')}</div>`:''}
- <div class="sec">폴더</div><div class="hb-settings">${D.folders.filter(f=>!f.parent).map(f=>row(f,0)).join('')}</div><p class="hb-license">HB Library v${BUILD} · Lucide ISC · Feather MIT</p></section>`;
+ <div class="sec">폴더</div><div class="hb-settings">${D.folders.filter(f=>!f.parent).map(f=>row(f,0)).join('')}</div><p class="hb-license">HB Library v${BUILD} · Lucide ISC · Feather MIT<br>에이전트 ${esc(D.status?.agent_code_hash?.slice(0,12)||'미확인')} · 시작 ${esc(D.status?.agent_started?hbTime(D.status.agent_started):'미확인')}</p></section>`;
 }
 
 // 자료팀 상시 일꾼(hub\jobs\ref_fullrun): 10분 안 = 돌아가는 중 · '양보' = 기다림 · 30분 넘게 조용 = 멈춤
