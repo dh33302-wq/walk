@@ -769,7 +769,8 @@ html.hb-keyboard-open #hb-samples :is(.sample-header,.sample-modes,.sample-trans
 .atlas-card strong,.atlas-card small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-inline:10px}.atlas-card small{color:#aaa}
 #hb-studio-lib .atlas-card-main{display:block;width:100%;border:0;padding:0;background:transparent;color:inherit;text-align:left}
 #hb-studio-lib .atlas-review{padding:4px 10px 8px}#hb-studio-lib .atlas-review button{min-height:44px;border:0;background:transparent;color:#f1cc72;padding:2px 0;text-align:left}#hb-studio-lib .atlas-review button span{background:#3a2f16;border:1px solid #a78031;border-radius:999px;padding:3px 8px;font-size:11px}#hb-studio-lib .atlas-review-reason{display:block;color:#ddd1ad;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#hb-studio-lib .atlas-review-reason[hidden]{display:none}
-.motion-quality{display:inline-block;margin:3px 8px;padding:3px 8px;border:1px solid #a78031;border-radius:999px;background:#3a2f16;color:#f1cc72;font-size:11px}.motion-quality.unknown{border-color:#777;background:#303030;color:#e0e0e0}.motion-quality-reason{display:block;margin:0 8px;color:#ddd1ad;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}
+.motion-quality{display:inline-block;margin:3px 8px;padding:3px 8px;border:1px solid #a78031;border-radius:999px;background:#3a2f16;color:#f1cc72;font-size:11px}.motion-quality.unknown{border-color:#777;background:#303030;color:#e0e0e0}.motion-quality-reason{display:block;margin:0 8px;color:#ddd1ad;white-space:normal;overflow-wrap:anywhere;font-size:11px}
+.motion-quality.complete{border-color:#397d5c;background:#153929;color:#a8e9c4}
 .atlas-badge{position:absolute;top:9px;right:9px;background:#d4af37;color:#111;border-radius:8px;padding:2px 5px;font-size:11px}.atlas-star{position:absolute;top:9px;left:9px;color:#d4af37}
 #hb-studio-lib .atlas-dock{display:flex;align-items:center;gap:6px;padding:7px;background:#211b0b;border:1px solid #a48628;border-radius:12px;min-width:0}
 #hb-studio-lib .atlas-dock button{width:auto;min-width:44px;min-height:44px}.atlas-dock .atlas-open-basket{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
@@ -777,7 +778,7 @@ html.hb-keyboard-open #hb-samples :is(.sample-header,.sample-modes,.sample-trans
 #hb-studio-lib #studio-lightbox.atlas-detail button{position:relative;inset:auto}
 #hb-studio-lib .atlas-stage img,#hb-studio-lib .atlas-picture img,#hb-studio-lib .weapon-photos img{color:transparent;font-size:0}#hb-studio-lib .atlas-stage img:not([src]),#hb-studio-lib .atlas-picture img:not([src]),#hb-studio-lib .weapon-photos img:not([src]){visibility:hidden}#hb-studio-lib #studio-lightbox.atlas-detail .atlas-stage .atlas-preview{opacity:1;transition:opacity .15s ease}#hb-studio-lib #studio-lightbox.atlas-detail .atlas-stage.atlas-ready .atlas-preview{opacity:0}#hb-studio-lib #studio-lightbox.atlas-detail .atlas-stage .atlas-preview.atlas-board-crop{max-width:none;max-height:none;object-fit:fill;right:auto;bottom:auto}#hb-studio-lib #studio-lightbox.atlas-detail .atlas-stage .atlas-original{opacity:0;transition:opacity .15s ease}#hb-studio-lib #studio-lightbox.atlas-detail .atlas-stage .atlas-original.loaded{opacity:1}#hb-studio-lib #studio-lightbox.atlas-detail .atlas-stage:not(.atlas-ready):not(.atlas-has-preview)::after{content:'';position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border-radius:50%;border:3px solid #ffffff40;border-top-color:#fff;animation:spin .8s linear infinite;pointer-events:none}.atlas-stage [data-sample-toggle]{position:absolute;inset:0}#hb-studio-lib .weapon-held-preview{position:relative;display:block;width:50%;height:100%}#hb-studio-lib .weapon-held-preview img{width:100%;height:100%;object-fit:contain;object-position:left}#hb-studio-lib .weapon-photos .weapon-held-preview img{width:100%}#hb-studio-lib .atlas-picture .weapon-held-preview{flex:1;width:auto}#hb-studio-lib .weapon-unapproved{position:absolute;left:4px;bottom:4px;background:#3a2f16;border:1px solid #a78031;color:#f1cc72;border-radius:999px;padding:2px 7px;font-size:11px;line-height:1.3;pointer-events:none}
 .atlas-detail header,.atlas-detail .atlas-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}#hb-studio-lib .atlas-detail header button,#hb-studio-lib .atlas-detail .atlas-nav{width:auto;min-width:44px;min-height:44px}
-.atlas-detail .atlas-stage{position:relative;flex:1;min-height:220px;overflow:hidden;background:rgb(137,137,137);touch-action:none}.atlas-stage img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}.atlas-stage [data-sample-toggle]{position:absolute;inset:0;width:100%;height:100%;opacity:0;touch-action:none}
+.atlas-detail .atlas-stage{position:relative;flex:1;min-height:220px;margin-inline:-8px;width:calc(100% + 16px);overflow:hidden;background:rgb(137,137,137);touch-action:none}.atlas-stage img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}.atlas-stage [data-sample-toggle]{position:absolute;inset:0;width:100%;height:100%;opacity:0;touch-action:none}
 .atlas-detail details{font-size:12px;color:#bbb}.atlas-detail .atlas-navrow{display:flex;justify-content:space-between;gap:5px}#hb-studio-lib .atlas-detail .atlas-navrow button{width:auto;min-width:44px;min-height:44px}
 #studio-request .atlas-item{display:flex;gap:6px;align-items:center;border-bottom:1px solid #333;padding:6px 0}.atlas-item img{width:38px;height:44px;object-fit:cover}.atlas-item input{flex:1;min-width:0}.atlas-item button{width:auto!important}
 #hb-studio-lib #studio-request input[type=checkbox]{display:inline-block;width:auto;min-height:0;margin:0 6px 0 0}
@@ -1036,6 +1037,56 @@ html:not(.hb-keyboard-open) #hb-detail-layer:has(.hb-clip-panel) #det>#pgr{posit
 @media (orientation:landscape) and (max-height:600px){html:not(.hb-keyboard-open) #hb-detail-layer:has(.hb-clip-panel) #det>#pgr #vid{max-height:40dvh}}
 
 .hb-prior-pill{border-style:dashed!important;opacity:.85}.hb-verdict-note.hb-prior-verdict{opacity:.85}.history-badge.is-prior{border-style:dashed;opacity:.85}
+/* 목록 정렬 버튼·선택 시트·최근 반영 표시(24h 골드 점, 상세 1줄) */
+.hb-sort-btn{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 11px;border-radius:999px;border:1px solid #d4af374d;background:var(--hb-raised,#1f1f22);color:var(--ac,#d4af37);font-size:12px;font-weight:650;line-height:1;white-space:nowrap;flex:none;cursor:pointer;margin-left:auto}
+.hb-sort-btn:active{background:#2d2614}
+.hb-sort-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 8px 6px}
+.hb-sort-row h3,.hb-sort-row .sample-list-title{margin:0}
+.sample-title-row{padding:0 var(--hb-pad,16px) 6px}
+.hb-hero .hb-sort-btn{align-self:center}
+.atlas-filter-row .hb-sort-btn{margin-left:4px}
+.weapon-filters .hb-sort-btn{margin-left:auto}
+#hb-sort-sheet{position:fixed;inset:0;z-index:220;display:flex;align-items:flex-end;justify-content:center}
+#hb-sort-sheet .hb-sort-dim{position:absolute;inset:0;border:0;background:rgba(0,0,0,.72);padding:0}
+#hb-sort-sheet .hb-sort-panel{position:relative;z-index:1;width:min(100%,460px);background:#141416;border:1px solid #d4af3744;border-bottom:0;border-radius:18px 18px 0 0;padding:8px 14px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -14px 36px rgba(0,0,0,.78);animation:hbSortIn .16s ease-out}
+@keyframes hbSortIn{from{transform:translateY(12px)}to{transform:translateY(0)}}
+#hb-sort-sheet .hb-sort-head{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 10px}
+#hb-sort-sheet .hb-sort-head h2{margin:0;font-size:15px;font-weight:700;color:#f2f2f4}
+#hb-sort-sheet .hb-sort-opts{display:flex;flex-direction:column;gap:6px}
+#hb-sort-sheet .hb-sort-opt{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid #ffffff1a;background:#222226;color:#f2f2f4;font-size:15px;font-weight:500;text-align:left;cursor:pointer}
+#hb-sort-sheet .hb-sort-opt[aria-pressed=true]{background:#2f2610;border-color:#d4af37;color:#d4af37;font-weight:700}
+.hb-fresh-dot{position:absolute;top:7px;left:7px;width:8px;height:8px;border-radius:50%;background:var(--ac,#d4af37);box-shadow:0 0 0 1.5px rgba(10,10,12,.88);pointer-events:none;z-index:3}
+.selm .hb-fresh-dot{display:none}
+.hb-fresh-dot-inline{position:static;display:inline-block;vertical-align:middle;margin-right:6px;flex:none}
+.atlas-card .atlas-picture{position:relative}
+#hb-studio-lib .studio-character .atlas-picture{aspect-ratio:7/8}
+#hb-studio-lib .atlas-card img.atlas-solo{width:100%;height:100%;object-fit:contain;object-position:center}
+#hb-studio-lib .weapon-grid .atlas-picture img:only-child{width:100%;object-position:center}
+#hb-studio-lib .atlas-card .atlas-star{position:absolute;top:auto;bottom:6px;left:6px;color:#d4af37;z-index:3;text-shadow:0 1px 3px rgba(0,0,0,.85);pointer-events:none}
+#hb-studio-lib .atlas-card .atlas-badge{position:absolute;top:auto;bottom:6px;right:6px;z-index:3;pointer-events:none}
+.atlas-review-dot{position:absolute;top:6px;right:6px;z-index:3;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;background:#3a2f16eb;border:1px solid #d4af37;color:#f5d57e;font-size:10px;font-weight:800;line-height:1;pointer-events:none;box-shadow:0 0 0 1.5px rgba(10,10,12,.72)}
+.atlas-card-head{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:0 8px;height:36px;min-width:0}
+@media (min-width:700px){.atlas-card-head{height:40px}}
+.atlas-card-head strong{padding-inline:0;min-width:0;flex:1;font-size:13px;line-height:1.2}
+.hb-card-date{flex:none;font-size:11px;color:var(--t2,#9a9aa1);white-space:nowrap;font-weight:400}
+.atlas-detail .atlas-navrow{align-items:center}
+.atlas-nav-center{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:0;flex:1}
+.atlas-slide-label{flex:none;font-size:12px;font-weight:700;color:#d4af37;background:#241e10;border:1px solid #8f752570;border-radius:999px;padding:2px 9px;line-height:1.3;white-space:nowrap}
+.atlas-dots{font-size:11px;color:#b8b8be;letter-spacing:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.atlas-detail-review{margin:2px 0;padding:6px 10px;border-radius:8px;border:1px solid #8f752580;background:#2a2210;color:#f2d281;font-size:12px;line-height:1.35}
+.cd .hb-card-subrow{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:0 2px}
+.cd .hb-card-subrow small{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0}
+.hb-media-stamp{position:absolute;right:8px;bottom:8px;z-index:4;background:rgba(12,12,14,.74);color:#e6e6ea;font-size:11px;line-height:1.25;padding:2px 7px;border-radius:6px;pointer-events:none;white-space:nowrap}
+.hb-media-stamp-left{right:auto;left:8px}
+.weapon-photo-slot{position:relative;display:block;width:50%;height:100%}
+#hb-studio-lib #studio-lightbox.weapon-detail .weapon-photos .weapon-photo-slot>img{width:100%;height:100%;object-fit:contain}
+#hb-studio-lib #studio-lightbox.weapon-detail .weapon-photos .weapon-photo-slot.weapon-held-preview{width:50%}
+#hb-studio-lib #studio-lightbox.weapon-detail .weapon-unapproved{top:4px;bottom:auto;left:4px;max-width:calc(100% - 8px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;z-index:4}
+#hb-studio-lib #studio-lightbox.weapon-detail .hb-media-stamp{right:4px;bottom:4px;max-width:calc(100% - 8px);overflow:hidden;text-overflow:ellipsis}
+#hb-studio-lib .studio-combo-video{position:relative}
+#hb-detail-layer #vid .hb-media-stamp{bottom:32px;left:8px;right:auto}
+.hb-updated-line{margin:4px 0 0;font-size:12px;color:var(--t2,#9a9aa1);line-height:1.35}
+#studio-lightbox.atlas-detail .hb-updated-line{text-align:center;margin:0 0 4px}
 </style></head><body><div id="app"><div id="load"><img src="hbl-192.png" alt=""></div></div>
 <script>
 'use strict';
@@ -1109,6 +1160,203 @@ const D={items:[],by:{},tags:[],folders:[],fby:{},status:null,time:0,pipe:null};
 const S=Object.assign({folder:'all',tags:[],not:[],mode:'and',text:'',sort:'added',dir:-1,cols:0,pfc:'',pfs:'ref',open:{},side:true,recent:[],saved:[],scope1:true},LS.get('state',{}));
 if(!LS.get('sortv2',0)){S.sort='added';S.dir=-1;LS.set('sortv2',1);LS.set('state',S)}
 if(!LS.get('sc1v1',0)){S.scope1=true;LS.set('sc1v1',1);LS.set('state',S)}
+// ---------- 탭별 정렬 기준·최근 반영 표시 (BUILD 70) ----------
+const HB_SORT_KEY='hb_sort_tabs_v1';
+const HB_SORT_LABELS={updated:'최근 반영순',name:'이름순',number:'번호순',game:'게임 순서',dur:'길이'};
+const HB_SORT_TABS={
+ library:['updated','name','number','game'],
+ cards:['updated','name','number'],
+ weapons:['updated','name','number'],
+ combo:['updated','name','number','game'],
+ designs:['updated','name','number'],
+ samples:['updated','name','number']
+};
+const hbKoCollator=new Intl.Collator('ko',{sensitivity:'base'});
+function hbSortReadAll(){try{const raw=localStorage.getItem(HB_SORT_KEY);const obj=raw?JSON.parse(raw):null;return obj&&typeof obj==='object'&&!Array.isArray(obj)?obj:{}}catch(e){return {}}}
+function hbSortGet(tab){
+ const opts=HB_SORT_TABS[tab]||HB_SORT_TABS.cards;
+ const saved=hbSortReadAll()[tab];
+ return opts.includes(saved)?saved:'updated';
+}
+function hbSortSet(tab,mode){
+ const opts=HB_SORT_TABS[tab]||HB_SORT_TABS.cards;
+ const next=opts.includes(mode)?mode:'updated';
+ try{const all=hbSortReadAll();all[tab]=next;localStorage.setItem(HB_SORT_KEY,JSON.stringify(all))}catch(e){}
+ if(tab==='library'){S.sort=next==='updated'?'added':next;S.dir=next==='updated'?-1:1;save()}
+ return next;
+}
+function hbSortButtonHTML(tab){
+ const mode=tab==='library'&&S.sort==='dur'?'dur':hbSortGet(tab);
+ return `<button type="button" class="hb-sort-btn" data-sort-open="${esc(tab)}" aria-haspopup="dialog" aria-label="정렬 기준 변경"><span class="hb-sort-label">${esc(HB_SORT_LABELS[mode]||'최근 반영순')}</span><span aria-hidden="true">▾</span></button>`;
+}
+function hbParseIso(value){
+ if(typeof value==='number'&&Number.isFinite(value)&&value>0)return value>1e12?value:value*1000;
+ if(typeof value==='string'&&value.trim()){const t=Date.parse(value.trim());return Number.isFinite(t)?t:null}
+ return null;
+}
+function hbIsFresh(iso){
+ const t=hbParseIso(iso);if(t==null)return false;
+ const age=Date.now()-t;
+ return age>=-300000&&age<=86400000;
+}
+function hbFreshDot(iso,inline=false){
+ return hbIsFresh(iso)?`<span class="hb-fresh-dot${inline?' hb-fresh-dot-inline':''}" aria-label="최근 24시간 내 반영"></span>`:'';
+}
+function hbFormatUpdated(iso){
+ const t=hbParseIso(iso);if(t==null)return '';
+ const d=new Date(t),p=n=>String(n).padStart(2,'0');
+ return `반영 ${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function hbFormatCardDate(iso){
+ const t=hbParseIso(iso);if(t==null)return '';
+ const d=new Date(t),now=new Date(),p=n=>String(n).padStart(2,'0');
+ const sameDay=d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth()&&d.getDate()===now.getDate();
+ return sameDay?`오늘 ${p(d.getHours())}:${p(d.getMinutes())}`:`${p(d.getMonth()+1)}-${p(d.getDate())}`;
+}
+function hbCardDateHTML(iso){const text=hbFormatCardDate(iso);return text?`<span class="hb-card-date">${esc(text)}</span>`:''}
+function hbMediaStampHTML(iso,left=false){const text=hbFormatUpdated(iso);return text?`<span class="hb-media-stamp${left?' hb-media-stamp-left':''}">${esc(text)}</span>`:''}
+function hbUpdatedLine(iso){const text=hbFormatUpdated(iso);return text?`<p class="hb-updated-line">${esc(text)}</p>`:''}
+function hbSortNoOf(obj,idFallback='',nameFallback=''){
+ const raw=obj?.sort_no;
+ if(Array.isArray(raw)&&raw.length&&raw.every(n=>Number.isFinite(Number(n))))return raw.map(Number);
+ if(typeof raw==='number'&&Number.isFinite(raw))return [raw];
+ for(const cand of [idFallback,nameFallback]){
+  if(typeof cand!=='string'||!cand.trim())continue;
+  const tail=cand.slice(cand.lastIndexOf(':')+1).trim();
+  if(/^[0-9a-f]{12,}$/i.test(tail))continue;
+  const m=tail.match(/\d+/g);
+  if(m&&m.length)return m.map(Number);
+ }
+ return null;
+}
+function hbCompareSortNo(a,b){
+ if(a&&b){const len=Math.min(a.length,b.length);for(let i=0;i<len;i++)if(a[i]!==b[i])return a[i]-b[i];return a.length-b.length}
+ if(a)return -1;if(b)return 1;return 0;
+}
+function hbSortList(list,mode,metaFn){
+ const decorated=list.map((item,idx)=>({item,meta:metaFn(item,idx),idx}));
+ decorated.sort((x,y)=>{
+  const a=x.meta,b=y.meta;
+  if(mode==='updated'){
+   const am=a.updatedMs,bm=b.updatedMs;
+   if(am!=null&&bm!=null&&am!==bm)return bm-am;
+   if(am!=null&&bm==null)return -1;
+   if(am==null&&bm!=null)return 1;
+   return a.origIndex-b.origIndex;
+  }
+  if(mode==='name'){
+   const c=hbKoCollator.compare(a.name||'',b.name||'');if(c)return c;
+   const n=hbCompareSortNo(a.sortNo,b.sortNo);if(n)return n;
+   return a.origIndex-b.origIndex;
+  }
+  if(mode==='number'){
+   const n=hbCompareSortNo(a.sortNo,b.sortNo);if(n)return n;
+   const c=hbKoCollator.compare(a.name||'',b.name||'');if(c)return c;
+   return a.origIndex-b.origIndex;
+  }
+  if(mode==='game'){
+   const g=(a.gameOrder??a.origIndex)-(b.gameOrder??b.origIndex);if(g)return g;
+   return a.origIndex-b.origIndex;
+  }
+  return a.origIndex-b.origIndex;
+ });
+ return decorated.map(d=>d.item);
+}
+function hbSortMetaCard(card,idx){return {updatedMs:hbParseIso(card.updated_at),name:card.name||'',sortNo:hbSortNoOf(card,card.id,card.name),origIndex:idx}}
+function hbSortMetaWeapon(card,idx){return {updatedMs:hbParseIso(card.updated_at),name:card.name||'',sortNo:hbSortNoOf(card,card.id,card.name),origIndex:idx}}
+function hbSortMetaLibrary(it,idx){return {updatedMs:hbParseIso(it.hb?.updated_at||it.hb?.updated)??(it.added?hbParseIso(it.added):null),name:it.name||'',sortNo:hbSortNoOf(it.hb,it.hb?.clip||it.id,it.name),gameOrder:it._origIdx??idx,origIndex:it._origIdx??idx}}
+function hbSortMetaComboVideo(row,idx){const clip=row.item?D.by[row.item]?.hb:null;return {updatedMs:hbParseIso(row.updated_at||clip?.updated_at||clip?.updated),name:row.name||'',sortNo:hbSortNoOf(row,row.id,row.name),gameOrder:row.game_order??idx,origIndex:idx}}
+function hbSortMetaDesign(row,idx){const title=row.target?.mood&&row.target.mood!=='미정'?row.target.mood:(row.variants?.map(p=>p.name).join(' · ')||row.id||'');return {updatedMs:hbParseIso(row.updated_at),name:title,sortNo:hbSortNoOf(row,row.id,''),origIndex:idx}}
+function hbSortMetaSample(row,idx){return {updatedMs:hbParseIso(row.updated_at||row.answer?.received_at||row.deadline),name:row.question||row.id||'',sortNo:hbSortNoOf(row,row.work_item||row.id,row.question),origIndex:idx}}
+function hbCloseSortSheet(){$('#hb-sort-sheet')?.remove()}
+function hbOpenSortSheet(tab){
+ hbCloseSortSheet();
+ const opts=HB_SORT_TABS[tab]||HB_SORT_TABS.cards,cur=tab==='library'&&S.sort==='dur'?'dur':hbSortGet(tab);
+ const wrap=document.createElement('div');wrap.id='hb-sort-sheet';wrap.setAttribute('role','dialog');wrap.setAttribute('aria-modal','true');wrap.setAttribute('aria-label','정렬 기준');
+ wrap.innerHTML=`<button type="button" class="hb-sort-dim" data-sort-close aria-label="정렬 닫기"></button><section class="hb-sort-panel">${hbGrip()}<header class="hb-sort-head"><h2>정렬 기준</h2><button type="button" class="hb-icon-btn" data-sort-close aria-label="정렬 닫기">${hbIcon('x')}</button></header><div class="hb-sort-opts">${opts.map(key=>`<button type="button" class="hb-sort-opt" data-sort-tab="${esc(tab)}" data-sort-pick="${esc(key)}" aria-pressed="${cur===key}"><span>${esc(HB_SORT_LABELS[key])}</span>${hbCheck(cur===key)}</button>`).join('')}</div></section>`;
+ document.body.append(wrap);
+ wrap.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+}
+function hbUpdateSortLabels(tab){
+ const mode=tab==='library'&&S.sort==='dur'?'dur':hbSortGet(tab);
+ const label=HB_SORT_LABELS[mode]||'최근 반영순';
+ document.querySelectorAll(`[data-sort-open="${CSS.escape(tab)}"] .hb-sort-label`).forEach(el=>el.textContent=label);
+}
+function hbReorderChildren(container,orderedIds,idAttr){
+ if(!container)return;
+ const nodes=new Map();
+ for(const child of [...container.children]){const id=child.getAttribute(idAttr);if(id!=null)nodes.set(id,child)}
+ const frag=document.createDocumentFragment();
+ for(const id of orderedIds){const node=nodes.get(String(id));if(node){frag.appendChild(node);nodes.delete(String(id))}}
+ for(const node of nodes.values())frag.appendChild(node);
+ container.appendChild(frag);
+}
+function hbApplyTabSort(tab){
+ const mode=hbSortGet(tab);
+ hbUpdateSortLabels(tab);
+ if(tab==='cards'){
+  const root=studioStage(),grid=root?.querySelector('.studio-card-grid');if(!grid)return;
+  const sorted=hbSortList(studioCards(),mode,hbSortMetaCard);
+  hbReorderChildren(grid,sorted.map(c=>c.id),'data-atlas-card');
+  const scroll=root.querySelector('.studio-scroll');if(scroll)scroll.scrollTop=0;
+  return;
+ }
+ if(tab==='weapons'){
+  const root=studioStage(),grid=root?.querySelector('.weapon-grid');if(!grid)return;
+  const sorted=hbSortList(weaponRows(),mode,hbSortMetaWeapon);
+  hbReorderChildren(grid,sorted.map(c=>c.id),'data-weapon-card');
+  const scroll=root.querySelector('.studio-scroll');if(scroll)scroll.scrollTop=0;
+  return;
+ }
+ if(tab==='combo'){
+  const root=studioStage(),tabs=root?.querySelector('[data-combo-individual]');if(!tabs)return;
+  const set=studioData().combos||[],combo=set.find(r=>r.id===studioState.combo)||set[0];if(!combo)return;
+  const sorted=hbSortList(combo.videos.filter(r=>r.item),mode,hbSortMetaComboVideo);
+  hbReorderChildren(tabs,sorted.map(r=>r.id),'data-studio-video');
+  return;
+ }
+ if(tab==='designs'){
+  const root=studioStage(),box=root?.querySelector('.studio-designs');if(!box)return;
+  const rows=[...studioPendingDesigns(),...(studioData().designs||[]).slice().reverse()];
+  const sorted=hbSortList(rows,mode,hbSortMetaDesign);
+  hbReorderChildren(box,sorted.map(r=>r.id),'data-design-id');
+  const scroll=root.querySelector('.studio-scroll');if(scroll)scroll.scrollTop=0;
+  return;
+ }
+ if(tab==='samples'){
+  const panel=$('#hb-samples');if(!panel)return;
+  const byId=new Map(sampleRows().map((r,i)=>[r.id,{row:r,idx:i}]));
+  for(const group of panel.querySelectorAll('.sample-group')){
+   const items=[...group.querySelectorAll('.sample-card')].map(el=>byId.get(el.dataset.sampleId)).filter(Boolean);
+   const sorted=hbSortList(items.map(x=>x.row),mode,hbSortMetaSample);
+   const frag=document.createDocumentFragment();
+   const map=new Map([...group.querySelectorAll('.sample-card')].map(el=>[el.dataset.sampleId,el]));
+   for(const row of sorted){const node=map.get(row.id);if(node)frag.appendChild(node)}
+   group.appendChild(frag);
+  }
+  const scroll=panel.querySelector('#sample-rows');if(scroll)scroll.scrollTop=0;
+  return;
+ }
+ if(tab==='library'){
+  const g=$('#grid');if(!g){render();return}
+  compute();
+  g._sorting=true;
+  const pool=g._cardPool||(g._cardPool=new Map());
+  for(const child of [...g.children])if(child.dataset?.item)pool.set(child.dataset.item,child);
+  const want=Math.min(V.list.length,Math.max(V.shown,cols()*12));
+  const frag=document.createDocumentFragment(),created=[];
+  for(let i=0;i<want;i++){
+   const it=V.list[i];let node=pool.get(it.id);
+   if(node){node.dataset.i=String(i);node.classList.toggle('sel',V.sel.has(it.id));frag.appendChild(node)}
+   else{const tmp=document.createElement('div');const hh=cardHTML(it,i);tmp.innerHTML=hh;node=tmp.firstChild;node._h=hh;pool.set(it.id,node);created.push(node);frag.appendChild(node)}
+  }
+  while(pool.size>400){const first=pool.keys().next().value;if(!V.list.slice(0,want).some(x=>x.id===first))pool.delete(first);else break}
+  g.replaceChildren(frag);
+  if(created.length)created.forEach(node=>paintSheets(node));
+  g._sig=listSig();g.hbItems=V.list;V.shown=want;V._kept=want;g.scrollTop=0;
+  clearTimeout(g._sortTimer);g._sortTimer=setTimeout(()=>{g._sorting=false},250);
+ }
+}
 let V={view:'grid',list:[],cur:-1,sel:new Set(),selm:false,pop:'',shown:0,drawer:false,ab:null,rate:1,flip:false,baseN:0,fOpen:false};
 const hbLabels={follow:'추적',fixed:'고정',original:'원본 영상',approx:'근사',unknown:'확인 필요'};
 const hbCanReview=view=>['follow','fixed','original'].includes(view);
@@ -1142,7 +1390,9 @@ function hbDetail(it){
  return `<section class="hb-detail"><nav class="hb-buttons" aria-label="재생판">${Object.keys(hbLabels).filter(key=>c.views[key]).map(key=>`<button data-hb-view="${key}" aria-pressed="${key===view}">${key==='follow'?'카메라 따라가기':key==='fixed'?'카메라 고정':hbLabels[key]}</button>`).join('')}</nav>${c.views.follow?'<p class="hb-view-explanation">카메라 따라가기는 인물이 움직일 때 카메라도 따라갑니다.</p>':''}${studioComboLink(it.id)}
  ${view==='approx'?'<p class="hb-note">근사 영상 · 물리 재계산</p>':view==='unknown'?'<p class="hb-note">원본 키 근거 확인 필요</p>':''}
  <div class="hb-clip-facts">${hbRows({'게임':c.game_name,'캐릭터':character,'동작 분류':motion,'무기':weapon,'단계':!c.phase||c.phase==='확인 필요'?'확인 필요 · 수집 단계 미기록':c.phase,
-  '원본 프레임':frames,'영상 프레임':c.video_frames,'접지':contact,'부착':c.evidence.weapon_attachment})}</div>
+  '원본 프레임':frames,'영상 프레임':c.video_frames,'접지':contact,'부착':c.evidence.weapon_attachment,
+  ...(c.quality?.status==='partial'?{'검수 사유':hbReadableReasons(c.quality.reason)}:{}),
+  ...(c.quality?.reason_raw?{'원본 코드':c.quality.reason_raw}:{})})}</div>
  <div class="dtags" aria-label="태그">${it.tags.map(t=>`<span class="tg">${hbLabel(t)}</span>`).join('')}</div>
  ${aiTags.length?hbRows({'AI 태그':aiTags.join(' · ')}):''}
  ${it.ann?`<div class="ann">${esc(it.ann)}</div>`:''}
@@ -1569,7 +1819,7 @@ function hbListTop(){
   ...S.not.map(tag=>`<button type="button" class="hb-ui-chip is-excluded" data-rn="${esc(tag)}" aria-label="${hbLabel(tag)} 제외 해제">제외 ${hbLabel(tag)}${hbIcon('x')}</button>`)].join('');
  const hasHB=Object.keys(D.cfg.hb||{}).length>0;
  return `<div class="hb-topbar" data-hb-swipe="library"><span class="hb-brand">${hbIcon('library-big')}<span class="hb-brand-name">HB Library</span><span class="hb-compact-title">${title}</span></span><span id="hb-pc-slot">${liveHTML()}</span></div>
- <div class="hb-list-tools"><header class="hb-hero" data-hb-swipe="library"><h1>${title}</h1><p>${hbLibraryMeta(V.list)}</p></header>
+ <div class="hb-list-tools"><header class="hb-hero" data-hb-swipe="library"><h1>${title}</h1><p>${hbLibraryMeta(V.list)}</p>${hbSortButtonHTML('library')}</header>
  <div class="hb-search"><label class="srch">${hbIcon('search')}<input id="q" type="search" name="eg-search" aria-label="태그·이름 검색" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" data-lpignore="true" placeholder="태그·이름 검색" value="${esc(S.text)}"></label>
  <button type="button" class="hb-icon-btn" data-a="sort" aria-label="필터와 정렬" aria-expanded="${V.pop==='sort'}">${hbIcon('sliders-horizontal')}</button></div>
  <div class="hb-refine" aria-label="검색 필터">${chip('태그','tag','tags',null)}${chip('1차 범위','target','scope1',!!S.scope1)}${hasHB?chip('HB 클립','video','hbfilter',S.tags.includes('HB Library')):''}${hasHB?chip('완전 통과만','check','hbfull',!!S.hbFull):''}${chip('내 메모','pencil','mynotes',!!S.myNotes)}<div id="hb-road-slot">${hbRoadSmall()}</div>${tags}</div></div>`;
@@ -1583,12 +1833,13 @@ function hbTagCatalog(){
 }
 
 function hbFilterSheet(){
- const sorts=[['name','이름'],['added','추가한 날'],['dur','길이'],['game','게임']];
+ const sorts=[['updated','최근 반영순'],['name','이름순'],['number','번호순'],['game','게임 순서'],['dur','길이']];
+ const curSort=S.sort==='dur'?'dur':hbSortGet('library');
  const tags=[...hbTagCatalog()].filter(([name])=>name!=='HB Library').sort((a,b)=>b[1]-a[1]).slice(0,12);
  const selected=S.tags.filter(name=>name!=='HB Library'),excluded=S.not;
  return `<button type="button" class="hb-sheet-dim" aria-label="필터 닫기" data-a="filter-close"></button><section class="pop hb-ui-sheet" role="dialog" aria-modal="true" aria-label="필터와 정렬">
  ${hbGrip()}<header class="hb-sheet-head"><h2>필터와 정렬</h2><button type="button" class="hb-icon-btn" data-a="filter-close" aria-label="필터 닫기">${hbIcon('x')}</button></header>
- <span class="hb-settings-label">정렬</span><div class="hb-settings">${sorts.map(([id,label])=>`<button type="button" class="hb-sheet-row" data-sort="${id}" aria-pressed="${S.sort===id}">${label}${hbCheck(S.sort===id)}${S.sort===id?hbIcon(S.dir>0?'arrow-up':'arrow-down'):''}</button>`).join('')}</div>
+ <span class="hb-settings-label">정렬</span><div class="hb-settings">${sorts.map(([id,label])=>`<button type="button" class="hb-sheet-row" data-sort="${id}" aria-pressed="${curSort===id}">${label}${hbCheck(curSort===id)}</button>`).join('')}</div>
  <span class="hb-settings-label">태그 포함 조건</span><div class="hb-settings hb-filter-choice"><button class="hb-ui-chip" type="button" data-mode="and" aria-pressed="${S.mode==='and'}">모두 포함</button><button class="hb-ui-chip" type="button" data-mode="or" aria-pressed="${S.mode==='or'}">하나라도</button></div>
  <details class="hb-tag-pick" ${V.tagPicker?'open':''}><summary class="hb-settings-label">자주 쓰는 태그</summary><div class="hb-settings">${tags.map(([tag,count])=>`<button type="button" class="hb-sheet-row" ${selected.includes(tag)?`data-rt="${esc(tag)}"`:`data-at="${esc(tag)}"`} aria-pressed="${selected.includes(tag)}">${hbIcon('tag')}${hbLabel(tag)}<span>${hbNum(count)}</span></button>`).join('')}${excluded.map(tag=>`<button type="button" class="hb-sheet-row" data-rn="${esc(tag)}">${hbIcon('x')}제외 해제 · ${hbLabel(tag)}</button>`).join('')}</div></details>
  <span class="hb-settings-label">한 줄에</span><div class="hb-settings hb-filter-choice">${[1,2,3,4].map(col=>`<button type="button" class="hb-ui-chip" data-cols="${col}" aria-pressed="${cols()===col}">${col}열</button>`).join('')}</div>
@@ -2042,7 +2293,7 @@ const hbReviewReadyList=()=>D.hbReviewItems||[];
 const hbCurrentVerdict=(it,record)=>!!(record?.sha256&&it.hb?.views[record.view]?.sha256===record.sha256);
 const hbShaRe=/^[0-9a-f]{64}$/;
 // 검증된 교체(호프 재촬영 등): 이전 영상 해시의 판정을 지우지 않고 '교체 전 영상 판정'으로만 이어 보인다(새 영상 판정으로 세지 않음).
-const hbReplaced=it=>{const r=it?.hb?.replaced_from;return r&&r.verified===true&&hbShaRe.test(r.old_sha256||'')&&hbShaRe.test(r.new_sha256||'')&&r.old_sha256!==r.new_sha256?r:null};
+const hbReplaced=it=>{const r=it?.hb?.replaced_from||it?.hb?.preview_replaced_from;return r&&r.verified===true&&hbShaRe.test(r.old_sha256||'')&&hbShaRe.test(r.new_sha256||'')&&r.old_sha256!==r.new_sha256?r:null};
 const hbCarriedVerdict=(it,record)=>{const r=hbReplaced(it);return !!(r&&record?.sha256===r.old_sha256&&it.hb.views[record.view]?.sha256===r.new_sha256)};
 function hbPriorVerdict(it){
  if(!hbReplaced(it)||hbLatestVerdict(it))return null;
@@ -2057,7 +2308,7 @@ const hbDecidedCount=(ready,reviews)=>ready.filter(item=>hbCurrentVerdict(item,r
 const hbPosting=new Set();
 
 function hbReviewInfo(it){
- const clip=it.hb,checks={verified:'기술 통과',needs_review:'확인 필요',pending:'검사 대기',failed:'검사 실패',held:'검사 보류'};
+ const clip=it.hb,checks={verified:clip.quality?.status==='full'?'검수 완료':'확인 필요',needs_review:'확인 필요',pending:'검사 대기',failed:'검사 실패',held:'검사 보류'};
  const gap=clip.metrics?.['최대 접지 차이(m)'];
  return [checks[clip.source_status]||'검사 결과 미확인',hbLabels[hbView(it)],
          clip.evidence?.weapon_attachment?'부착 '+clip.evidence.weapon_attachment:'',
@@ -2078,7 +2329,8 @@ function hbLatestVerdict(it){
  if(hbCurrentVerdict(it,saved))return saved;
  return (D.status?.review_history||[]).filter(r=>r.kind==='clip'&&r.item===it.id&&hbCurrentVerdict(it,r)).sort((a,b)=>(b.time||0)-(a.time||0))[0]||null;
 }
-function hbMotionQuality(it){if(!it?.hb)return {passed:false,partial:false,reason:'모션 상태 확인 필요'};const q=it.hb.quality||{},verdict=hbLatestVerdict(it);if(verdict&&verdict.result!=='통과')return {passed:false,partial:true,reason:verdict.reason||verdict.memo||'대표 지적'};if(q.auto_pass===true&&q.independent_pass===true)return {passed:true,partial:false,reason:''};return {passed:false,partial:q.status==='partial',reason:q.reason||'자동 검사와 독립 검수 확인 필요'}}
+function hbReadableReasons(reason){return [...new Set(String(reason||'').split(/\s*(?:\||·)\s*/).filter(Boolean).map(r=>hbProblemLabels[r]||(/[A-Za-z_]/.test(r)&&!r.includes('1cm')?'확인 필요(기타)':r)))].join(' · ')}
+function hbMotionQuality(it){if(!it?.hb)return {passed:false,partial:false,reason:'모션 상태 확인 필요'};const q=it.hb.quality||{},verdict=hbLatestVerdict(it);if(verdict&&verdict.result!=='통과')return {passed:false,partial:true,reason:verdict.reason||verdict.memo||'대표 지적'};if(q.status==='partial')return {passed:false,partial:true,reason:hbReadableReasons(q.reason)||'확인 필요'};if(q.source_verified===true&&q.independent_pass===true)return {passed:true,partial:false,reason:''};return {passed:false,partial:false,reason:hbReadableReasons(q.reason)||'자동 검사와 독립 검수 확인 필요'}}
 function hbUpdateVerdict(it){
  const record=hbLatestVerdict(it),bar=$('#hb-review');if(!bar)return;
  const labels={'통과':'✓ 통과함','수정':'✓ 수정 요청함','보류':'✓ 보류함'};
@@ -2825,8 +3077,10 @@ function sampleList(){
  const past=rows.filter(row=>!samplePending(row)&&['answered','superseded'].includes(row.state))
   .sort((a,b)=>(b.answer?.received_at||0)-(a.answer?.received_at||0));
  const preparing=rows.filter(row=>['preparing','invalid'].includes(row.state));
- const section=(key,label,items)=>items.length?`<section class="sample-group" data-sample-group="${key}"><h2>${label} ${items.length}건</h2>${items.map(sampleCard).join('')}</section>`:'';
- const html=sampleHeader('HB Library',false)+`<h1 class="sample-list-title" data-hb-swipe="samples">표본검사</h1><span class="hb-refresh-status" role="status" hidden>${hbIcon('rotate-cw')}<span></span></span><div id="sample-rows" data-hb-pull data-hb-swipe="samples">${section('model','모델 표본 · 대기',models.filter(row=>!['answered','superseded'].includes(row.state)))}${section('model-past','모델 표본 · 완료',models.filter(row=>['answered','superseded'].includes(row.state)))}${section('new','새 표본',ready)||'<p>판정할 새 게임 표본이 없습니다.</p>'}
+ const mode=hbSortGet('samples');
+ const sortGroup=items=>hbSortList(items,mode,hbSortMetaSample);
+ const section=(key,label,items)=>items.length?`<section class="sample-group" data-sample-group="${key}"><h2>${label} ${items.length}건</h2>${sortGroup(items).map(sampleCard).join('')}</section>`:'';
+ const html=sampleHeader('HB Library',false)+`<div class="hb-sort-row sample-title-row"><h1 class="sample-list-title" data-hb-swipe="samples">표본검사</h1>${hbSortButtonHTML('samples')}</div><span class="hb-refresh-status" role="status" hidden>${hbIcon('rotate-cw')}<span></span></span><div id="sample-rows" data-hb-pull data-hb-swipe="samples">${section('model','모델 표본 · 대기',models.filter(row=>!['answered','superseded'].includes(row.state)))}${section('model-past','모델 표본 · 완료',models.filter(row=>['answered','superseded'].includes(row.state)))}${section('new','새 표본',ready)||'<p>판정할 새 게임 표본이 없습니다.</p>'}
  ${section('pending','PC 반영 대기',waiting)}${section('preparing','준비 중인 표본',preparing)}${section('past','지난 표본',past)}</div>${hbNav('samples')}`;
  const old=panel.querySelector('#sample-rows');if(old&&panel.sampleListHTML===html)return;
  const scroll=old?.scrollTop||0,focused=document.activeElement?.dataset.sampleId;
@@ -2837,7 +3091,7 @@ function sampleList(){
 function sampleCard(row){
  const enabled=['ready','answered'].includes(row.state)&&row.clips?.length;
  return `<button type="button" class="sample-card" data-sample-id="${esc(row.id)}" data-sample-state="${samplePending(row)?'pending':esc(row.state)}" ${enabled?'':'disabled'}>
- <span><strong>${esc(row.question)}</strong><small>${esc([row.work_item,row.requested_by].filter(Boolean).join(' · '))}</small></span>
+ <span><strong>${hbFreshDot(row.updated_at||row.answer?.received_at,true)}${esc(row.question)}</strong><small>${esc([row.work_item,row.requested_by].filter(Boolean).join(' · '))}</small></span>
  <span class="sample-status" data-state="${esc(row.state)}">${esc(sampleText(row))}</span></button>`;
 }
 
@@ -3310,8 +3564,67 @@ let atlasSaveTimer=0,atlasDetailId='',atlasImageIndex=0,atlasFilter={},atlasUndo
 const atlasPlan=()=>atlas.plans[atlas.active]||atlas.plans[0];
 const atlasCards=()=>studioCards();
 const atlasCard=id=>atlasCards().find(c=>c.id===id);
-const atlasPhotos=card=>[{id:'base_pose',label:'무기 없는 기본 자세',...(card.display?.base_pose||{})},...(card.display?.idle_weapon?[{id:'idle_weapon',label:card.display.idle_weapon.pose_kind==='idle_unarmed'?'무기 없는 대기 자세':'무기 든 대기 자세',...card.display.idle_weapon}]:[]),...(card.references||[])].filter(p=>p.file);
-const atlasThumb=card=>card?.display?.base_pose?.thumb?.file||card?.display?.base_pose?.file||'';
+// 목록 미리보기 자세 설정('base' 기본 자세 | 'idle' 대기 자세) — 상세 첫 장도 이 설정을 따른다
+let LIST_PREVIEW_POSE='base';
+function atlasListPose(){return (window.LIST_PREVIEW_POSE||LIST_PREVIEW_POSE)==='idle'?'idle':'base'}
+function atlasDefaultCols(){return window.innerWidth>=700?5:3}
+function atlasCols(){
+ const saved=Number(atlas.soloCols);
+ const minC=window.innerWidth>=700?3:2,maxC=window.innerWidth>=700?6:4;
+ return Number.isInteger(saved)&&saved>=minC&&saved<=maxC?saved:atlasDefaultCols();
+}
+function atlasSyncCols(){
+ const grid=studioStage()?.querySelector('.studio-card-grid:not(.weapon-grid)');
+ if(grid)grid.style.setProperty('--atlas-cols',atlasCols());
+}
+function atlasListAsset(card){
+ const d=card?.display||{};
+ const wantIdle=atlasListPose()==='idle';
+ if(wantIdle){
+  if(d.idle_preview?.file)return {file:d.idle_preview.file,solo:true};
+  if(d.idle_weapon?.file)return {file:d.idle_weapon.thumb?.file||d.idle_weapon.file,solo:true};
+ }
+ if(d.base_preview?.file)return {file:d.base_preview.file,solo:true};
+ if(d.base_pose?.file)return {file:d.base_pose.thumb?.file||d.base_pose.file,solo:true};
+ if(d.idle_preview?.file)return {file:d.idle_preview.file,solo:true};
+ if(d.idle_weapon?.file)return {file:d.idle_weapon.thumb?.file||d.idle_weapon.file,solo:true};
+ return null;
+}
+const atlasPhotos=card=>{
+ const d=card?.display||{};
+ const baseObj=d.base_pose?.file?{id:'base_pose',label:'무기 없는 기본 자세',shortLabel:'T/A',...d.base_pose,media_updated_at:d.base_pose.media_updated_at||card.updated_at}:null;
+ const idleObj=d.idle_weapon?.file?{id:'idle_weapon',label:d.idle_weapon.pose_kind==='idle_unarmed'?'무기 없는 대기 자세':'무기 든 대기 자세',shortLabel:d.idle_weapon.pose_kind==='idle_unarmed'?'대기 · 무기 없음':'대기',...d.idle_weapon,media_updated_at:d.idle_weapon.media_updated_at||card.updated_at}:null;
+ const primary=atlasListPose()==='idle'?[idleObj,baseObj]:[baseObj,idleObj];
+ const rawRefs=(card.references||[]).filter(r=>r&&r.file).map(r=>({...r,media_updated_at:r.media_updated_at||card.updated_at}));
+ const byDir={left:[],right:[],back:[],front:[],unknown:[]},faces=[],details=[],others=[];
+ for(const r of rawRefs){
+  const lbl=String(r.label||'').toLowerCase();
+  if(lbl==='body_turnaround'){
+   const dir=String(r.direction||r.view||'').toLowerCase();
+   if(dir==='front'){
+    if(!r.duplicate_of_base)byDir.front.push({...r,shortLabel:'앞'});
+   }else if(dir==='left')byDir.left.push({...r,shortLabel:'왼쪽'});
+   else if(dir==='right')byDir.right.push({...r,shortLabel:'오른쪽'});
+   else if(dir==='back')byDir.back.push({...r,shortLabel:'뒤'});
+   else byDir.unknown.push({...r,shortLabel:'전신 참고'});
+  }else if(lbl==='face'){
+   faces.push(r);
+  }else if(lbl==='details'){
+   details.push(r);
+  }else{
+   others.push({...r,shortLabel:r.short_label||r.label||'참고'});
+  }
+ }
+ const tagSeq=(list,base)=>list.map((r,i)=>({...r,shortLabel:list.length>1?`${base} ${i+1}`:base}));
+ const orderedRefs=[
+  ...byDir.left,...byDir.right,...byDir.back,...byDir.front,...byDir.unknown,
+  ...tagSeq(faces,'얼굴'),
+  ...details.map((r,i)=>({...r,shortLabel:`세부 ${i+1}`})),
+  ...others,
+ ];
+ return [...primary,...orderedRefs].filter(p=>p&&p.file);
+};
+const atlasThumb=card=>atlasListAsset(card)?.file||card?.display?.base_pose?.thumb?.file||card?.display?.base_pose?.file||'';
 function atlasLegacySync(value){
  const s=value?.sync,validMap=x=>x&&typeof x==='object'&&!Array.isArray(x);
  const flag=v=>v&&Number.isSafeInteger(v.updatedAt)&&v.updatedAt>=0&&typeof v.on==='boolean';
@@ -3381,7 +3694,7 @@ function atlasToggle(card,element,append=false){
  const plan=atlasPlan(),index=plan.items.findIndex(i=>i.char_id===card.id&&i.element===element);
  atlasUndo={kind:'items',id:plan.id,items:structuredClone(plan.items)};
  if(index>=0&&!append)plan.items.splice(index,1);
- else {if(!append)plan.items=plan.items.filter(i=>i.element!==element);const photo=atlasPhotos(card)[atlasImageIndex]||atlasPhotos(card)[0];plan.items.push({char_id:card.id,element,reference_id:photo?.id||'base_pose',note:''})}
+ else {if(!append)plan.items=plan.items.filter(i=>i.element!==element);const photo=atlasPhotos(card)[atlasImageIndex]||atlasPhotos(card)[0];const refId=photo?.id==='pose_board'?'base_pose':(photo?.id||'base_pose');plan.items.push({char_id:card.id,element,reference_id:refId,note:''})}
  atlasEdited(plan);atlasSave();atlasUpdateDock();atlasRenderChips(card);atlasUpdateBadges();
 }
 function atlasUpdateBadges(){document.querySelectorAll('[data-atlas-card]').forEach(el=>{const id=el.dataset.atlasCard,items=atlasPlan().items.filter(i=>i.char_id===id),badge=el.querySelector('.atlas-badge');badge.textContent=items.map(i=>i.element).join('·');badge.hidden=!items.length;el.querySelector('.atlas-star').hidden=!atlas.favorites.includes(id)})}
@@ -3389,7 +3702,19 @@ function atlasUpdateDock(){const items=atlasPlan().items;studioStage()?.querySel
 function atlasRenderChips(card){const el=$('#atlas-detail-chips');if(el)el.innerHTML=atlasChips(card).map(e=>{const names=atlasMembers(card,e);return `<button type="button" data-atlas-element="${esc(e)}" aria-pressed="${atlasPlan().items.some(i=>i.char_id===card.id&&i.element===e)}">${esc(e)}${names?' ✓ '+esc(names):''}</button>`}).join('')}
 function atlasMatches(c,except=''){return Object.entries(atlasFilter).every(([group,value])=>group===except||group==='fav'&&atlas.favorites.includes(c.id)||group==='folder'&&(atlas.folders[value]||[]).includes(c.id)||group==='game'&&c.game===value||['category','sex','weapon','body_type'].includes(group)&&(c.filters?.[group]||'미확인')===value)}
 function atlasApplyFilter(){const root=studioStage();let count=0;root.querySelectorAll('[data-atlas-card]').forEach(el=>{const match=atlasMatches(atlasCard(el.dataset.atlasCard));el.hidden=!match;if(match)count++});root.querySelector('[data-atlas-count]').textContent=count+'명';root.querySelectorAll('[data-atlas-filter]').forEach(b=>{const group=b.dataset.atlasGroup,value=b.dataset.atlasValue,selected=group==='all'?!Object.keys(atlasFilter).length:atlasFilter[group]===value;b.setAttribute('aria-pressed',String(selected));if(group!=='all'){const n=atlasCards().filter(c=>atlasMatches(c,group)&&(group==='fav'?atlas.favorites.includes(c.id):group==='folder'?(atlas.folders[value]||[]).includes(c.id):group==='game'?c.game===value:(c.filters?.[group]||'미확인')===value)).length;b.textContent=b.dataset.atlasLabel+' · '+n}})}
-function atlasFilters(){const groups=['game','category','sex','weapon','body_type'],fields=groups.flatMap(group=>[...new Set(atlasCards().map(c=>group==='game'?c.game:(c.filters?.[group]||'미확인')))].filter(Boolean).map(value=>({group,value})));const button=(filter,group,value,label)=>`<button data-atlas-filter="${esc(filter)}" data-atlas-group="${esc(group)}" data-atlas-value="${esc(value)}" data-atlas-label="${esc(label)}">${esc(label)}</button>`;return `<div class="atlas-filter-row"><div class="atlas-filters">${button('all','all','','전체')}${button('fav','fav','1','★')}${Object.keys(atlas.folders).map(f=>button('folder:'+f,'folder',f,f)).join('')}${fields.map(({group,value})=>button('field:'+value,group,value,group==='game'?studioGame(value):value)).join('')}</div><span class="atlas-filter-hint" aria-hidden="true">›</span><span data-atlas-count></span></div>`}
+function atlasFilterLabel(group,value){
+ if(group==='game')return studioGame(value);
+ const key=String(value||'').trim().toLowerCase();
+ const map={
+  male:'남성',female:'여성',unknown:'미상',none:'없음',
+  greatsword:'대검',great_sword:'대검',longsword:'태도',long_sword:'태도',
+  sword_and_shield:'한손검',dual_blades:'쌍검',hammer:'해머',hunting_horn:'수렵피리',
+  lance:'랜스',gunlance:'건랜스',switch_axe:'슬래시액스',charge_blade:'차지액스',
+  insect_glaive:'조충곤',light_bowgun:'라이트보우건',heavy_bowgun:'헤비보우건',bow:'활',sword:'검',
+ };
+ return map[key]||value;
+}
+function atlasFilters(){const groups=['game','category','sex','weapon','body_type'],fields=groups.flatMap(group=>[...new Set(atlasCards().map(c=>group==='game'?c.game:(c.filters?.[group]||'미확인')))].filter(Boolean).map(value=>({group,value})));const button=(filter,group,value,label)=>`<button data-atlas-filter="${esc(filter)}" data-atlas-group="${esc(group)}" data-atlas-value="${esc(value)}" data-atlas-label="${esc(label)}">${esc(label)}</button>`;return `<div class="atlas-filter-row"><div class="atlas-filters">${button('all','all','','전체')}${button('fav','fav','1','★')}${Object.keys(atlas.folders).map(f=>button('folder:'+f,'folder',f,f)).join('')}${fields.map(({group,value})=>button('field:'+value,group,value,atlasFilterLabel(group,value))).join('')}</div><span class="atlas-filter-hint" aria-hidden="true">›</span><span data-atlas-count></span>${hbSortButtonHTML('cards')}</div>`}
 function atlasRefreshList(){atlasUpdateBadges();atlasUpdateDock();atlasApplyFilter()}
 
 const studioPoseNames=['무기 없는 기본 자세','무기 든 대기 자세'];
@@ -3434,7 +3759,7 @@ function studioPoseOpen(button){
  const art=button.querySelector('.studio-pose-art'),ready=art.querySelector('.studio-ready');if(!ready)return;
  const metadata=art.querySelector('.studio-pose-board.studio-ready')?card.display.pose_board:null;
  const pane=document.createElement('div');pane.id='studio-lightbox';pane.className='studio-pose-view';
- pane.innerHTML=`<header><h2>${esc(card.name)}</h2><button type="button" data-studio-action="dismiss" aria-label="확대 사진 닫기">${hbIcon('x')}</button></header><div class="studio-pose-stage"><button type="button" data-sample-toggle="0" aria-label="두 자세 사진 확대"></button></div><footer>${studioPoseLabels(metadata)}<button type="button" data-studio-action="pose-reset" aria-label="사진 확대 초기화" disabled>1×</button></footer>`;
+ pane.innerHTML=`<header><h2>${esc(card.name)}</h2><button type="button" data-studio-action="dismiss" aria-label="확대 사진 닫기">${hbIcon('x')}</button></header><div class="studio-pose-stage"><button type="button" data-sample-toggle="0" aria-label="두 자세 사진 확대"></button>${hbMediaStampHTML(metadata?.media_updated_at||card.updated_at)}</div><footer>${studioPoseLabels(metadata)}<button type="button" data-studio-action="pose-reset" aria-label="사진 확대 초기화" disabled>1×</button></footer>`;
  const stage=pane.querySelector('.studio-pose-stage'),copy=art.cloneNode(true),board=copy.querySelector('.studio-pose-board.studio-ready');
  stage.prepend(copy);studioStage().append(pane);
  const state={picture:true,ready:true,panel:pane,stage,zoom:sampleZoomState(),views:[stage],videos:[copy],
@@ -3453,7 +3778,7 @@ function studioPoseClose(){
 }
 
 function studioPicture(asset,label){
- return `<figure class="studio-picture">${asset?.file?`<button type="button" data-studio-photo="${esc(asset.file)}" data-studio-label="${esc(label)}" aria-label="${esc(label)} 크게 보기"><img data-studio-file="${esc(asset.file)}" alt="${esc(label)}"><span>사진 불러오는 중</span></button>`:'<span>사진 준비 중</span>'}<figcaption>${esc(label)}</figcaption></figure>`;
+ return `<figure class="studio-picture">${asset?.file?`<button type="button" data-studio-photo="${esc(asset.file)}" data-studio-label="${esc(label)}" data-studio-updated="${esc(asset.media_updated_at||'')}" aria-label="${esc(label)} 크게 보기"><img data-studio-file="${esc(asset.file)}" alt="${esc(label)}"><span>사진 불러오는 중</span></button>`:'<span>사진 준비 중</span>'}<figcaption>${esc(label)}</figcaption></figure>`;
 }
 
 function studioStage(){return $('#hb-studio-lib')}
@@ -3548,18 +3873,19 @@ const weaponKinds={great_sword:'\uB300\uAC80',long_sword:'\uD0DC\uB3C4',sword_an
 const weaponRows=()=>studioData().weapons||[];
 function atlasReview(card){const review=card.review||{},status=review.status??card.status,passed=status?['approved','passed','complete','통과','완전 통과'].includes(status):(review.passed===true||card.passed===true),reason=review.pending_reason||review.reason||card.notice||card.review_notice||card.pending_reason||(typeof card.pending==='string'?card.pending:'');return {passed:!!(passed&&review.passed!==false&&card.passed!==false&&!review.pending&&!card.pending&&!reason),reason:reason||'검수 상태 또는 남은 확인 사항을 확인해 주세요.'}}
 function atlasReviewChip(card){const state=atlasReview(card);return state.passed?'':`<div class="atlas-review"><button type="button" data-atlas-review aria-expanded="false"><span>일부 통과</span></button><span class="atlas-review-reason" hidden>${esc(state.reason)}</span></div>`}
+function atlasReviewDot(card){const state=atlasReview(card);return state.passed?'':`<span class="atlas-review-dot" title="일부 통과" aria-label="일부 통과">!</span>`}
 let weaponType='',weaponSeries='';
 function weaponView(){
- const rows=weaponRows(),types=[...new Set(rows.map(x=>x.type))].sort(),series=[...new Set(rows.filter(x=>!weaponType||x.type===weaponType).map(x=>x.series).filter(Boolean))].sort();
+ const rows=hbSortList(weaponRows(),hbSortGet('weapons'),hbSortMetaWeapon),types=[...new Set(rows.map(x=>x.type))].sort(),series=[...new Set(rows.filter(x=>!weaponType||x.type===weaponType).map(x=>x.series).filter(Boolean))].sort();
  const options=(list,selected)=>list.map(v=>`<option value="${esc(v)}" ${selected===v?'selected':''}>${esc(weaponKinds[v]||v)}</option>`).join('');
- return `<div class="weapon-filters"><label>\uBB34\uAE30 \uC885\uB958 <select data-weapon-type><option value="">\uC804\uCCB4</option>${options(types,weaponType)}</select></label><label>\uC2DC\uB9AC\uC988 <select data-weapon-series><option value="">\uC804\uCCB4</option>${options(series,weaponSeries)}</select></label><span data-weapon-count></span></div><div class="studio-card-grid weapon-grid">${rows.map(card=>`<div class="atlas-card" data-weapon-card="${esc(card.id)}"><button type="button" class="atlas-card-main" data-weapon-open="${esc(card.id)}"><span class="atlas-picture">${card.solo?.file?`<img data-studio-file="${esc(card.solo.thumb?.file||card.solo.file)}" alt="">`:''}${card.held?.file?`<img data-studio-file="${esc(card.held.thumb?.file||card.held.file)}" alt="">`:card.held_preview?.file?`<span class="weapon-held-preview"><img data-studio-file="${esc(card.held_preview.thumb?.file||card.held_preview.file)}" alt=""><b class="weapon-unapproved">일부 통과</b></span>`:''}</span><strong>${esc(card.name)}</strong><small>${esc(weaponKinds[card.type]||card.type)} \u00B7 ${esc(card.series)}</small></button>${atlasReviewChip(card)}</div>`).join('')}</div>`;
+ return `<div class="weapon-filters"><label>\uBB34\uAE30 \uC885\uB958 <select data-weapon-type><option value="">\uC804\uCCB4</option>${options(types,weaponType)}</select></label><label>\uC2DC\uB9AC\uC988 <select data-weapon-series><option value="">\uC804\uCCB4</option>${options(series,weaponSeries)}</select></label><span data-weapon-count></span>${hbSortButtonHTML('weapons')}</div><div class="studio-card-grid weapon-grid">${rows.map(card=>`<div class="atlas-card" data-weapon-card="${esc(card.id)}"><button type="button" class="atlas-card-main" data-weapon-open="${esc(card.id)}"><span class="atlas-picture">${card.solo?.file?`<img data-studio-file="${esc(card.solo.thumb?.file||card.solo.file)}" alt="">`:''}${card.held?.file?`<img data-studio-file="${esc(card.held.thumb?.file||card.held.file)}" alt="">`:card.held_preview?.file?`<span class="weapon-held-preview"><img data-studio-file="${esc(card.held_preview.thumb?.file||card.held_preview.file)}" alt=""></span>`:''}${hbFreshDot(card.updated_at)}${atlasReviewDot(card)}</span><div class="atlas-card-head"><strong>${esc(card.name)}</strong>${hbCardDateHTML(card.updated_at)}</div></button></div>`).join('')}</div>`;
 }
 function weaponFilter(){let n=0;for(const el of studioStage().querySelectorAll('[data-weapon-card]')){const card=weaponRows().find(c=>c.id===el.dataset.weaponCard);el.hidden=!!(weaponType&&card.type!==weaponType||weaponSeries&&card.series!==weaponSeries);if(!el.hidden)n++}const count=studioStage().querySelector('[data-weapon-count]');if(count)count.textContent=n+'\uAC1C'}
-function weaponDetail(id){const card=weaponRows().find(c=>c.id===id);if(!card)return;const pane=document.createElement('div');pane.id='studio-lightbox';pane.className='weapon-detail';pane.innerHTML=`<header><strong>${esc(card.name)}</strong><button data-studio-action="dismiss" aria-label="\uB2EB\uAE30">\u2715</button></header><div class="weapon-photos">${card.solo?.file?`<img data-studio-file="${esc(card.solo.file)}" alt="">`:''}${card.held?.file?`<img data-studio-file="${esc(card.held.file)}" alt="">`:card.held_preview?.file?`<span class="weapon-held-preview"><img data-studio-file="${esc(card.held_preview.file)}" alt=""><b class="weapon-unapproved">일부 통과 · 검수 전 사진</b></span>`:''}</div>${card.held_preview?.file&&!card.held?.file?`<p class="weapon-pending">오른쪽 사진은 검수용 미승인 사진입니다${card.held_preview.caption?' · '+esc(card.held_preview.caption):''}${card.held_reason?' · '+esc(card.held_reason):''}</p>`:''}<p>${esc(weaponKinds[card.type]||card.type)} \u00B7 ${esc(card.series)}</p>${card.status==='approved'?'':`<p class="weapon-pending">\uC2B9\uC778 \uB300\uAE30</p>`}${card.notice?`<p class="weapon-notice">${esc(card.notice)}</p>`:''}${!card.held&&!card.held_preview&&card.held_reason?`<p>${esc(card.held_reason)}</p>`:''}`;studioStage().append(pane);studioAttachMedia(pane)}
+function weaponDetail(id){const card=weaponRows().find(c=>c.id===id);if(!card)return;const pane=document.createElement('div');pane.id='studio-lightbox';pane.className='weapon-detail';pane.innerHTML=`<header><strong>${esc(card.name)}</strong><button data-studio-action="dismiss" aria-label="\uB2EB\uAE30">\u2715</button></header><div class="weapon-photos">${card.solo?.file?`<span class="weapon-photo-slot"><img data-studio-file="${esc(card.solo.file)}" alt="">${hbMediaStampHTML(card.solo.media_updated_at||card.updated_at)}</span>`:''}${card.held?.file?`<span class="weapon-photo-slot"><img data-studio-file="${esc(card.held.file)}" alt="">${hbMediaStampHTML(card.held.media_updated_at||card.updated_at)}</span>`:card.held_preview?.file?`<span class="weapon-photo-slot weapon-held-preview"><img data-studio-file="${esc(card.held_preview.file)}" alt=""><b class="weapon-unapproved">일부 통과 · 검수 전 사진</b>${hbMediaStampHTML(card.held_preview.media_updated_at||card.updated_at)}</span>`:''}</div>${card.held_preview?.file&&!card.held?.file?`<p class="weapon-pending">오른쪽 사진은 검수용 미승인 사진입니다${card.held_preview.caption?' · '+esc(card.held_preview.caption):''}${card.held_reason?' · '+esc(card.held_reason):''}</p>`:''}<p>${esc(weaponKinds[card.type]||card.type)} \u00B7 ${esc(card.series)}</p>${hbUpdatedLine(card.updated_at)}${card.status==='approved'?'':`<p class="weapon-pending">\uC2B9\uC778 \uB300\uAE30</p>`}${card.notice?`<p class="weapon-notice">${esc(card.notice)}</p>`:''}${!card.held&&!card.held_preview&&card.held_reason?`<p>${esc(card.held_reason)}</p>`:''}`;studioStage().append(pane);studioAttachMedia(pane)}
 
 function studioCardView(){
- const cards=studioCards();
- return `${atlasFilters()}${cards.length?`<div class="studio-card-grid" style="--atlas-cols:${Number(atlas.cols)===3?3:2}">${cards.map(card=>`<div class="atlas-card studio-character" data-atlas-card="${esc(card.id)}"><button type="button" class="atlas-card-main" data-atlas-open="${esc(card.id)}"><span class="atlas-picture">${card.display?.pose_board?.version>=3&&card.display.pose_board.file?`<img class="atlas-board" data-studio-file="${esc(card.display.pose_board.file)}" alt="${esc(card.name)}">`:`${card.display?.base_pose?.file?`<img data-studio-file="${esc(card.display.base_pose.thumb?.file||card.display.base_pose.file)}" alt="${esc(card.name)}">`:''}${card.display?.idle_weapon?.file?`<img data-studio-file="${esc(card.display.idle_weapon.thumb?.file||card.display.idle_weapon.file)}" alt="">`:''}`}</span><span class="atlas-star" hidden>★</span><span class="atlas-badge" hidden></span><strong>${esc(card.name)}</strong><small>${esc(studioGame(card.game))} · ${esc(card.filters?.category||card.group||'미확인')}</small></button>${atlasReviewChip(card)}</div>`).join('')}</div>`:'<p class="studio-empty">캐릭터 도감 자료 동기화 대기</p>'}`;
+ const cards=hbSortList(studioCards(),hbSortGet('cards'),hbSortMetaCard);
+ return `${atlasFilters()}${cards.length?`<div class="studio-card-grid" style="--atlas-cols:${atlasCols()}">${cards.map(card=>{const pic=atlasListAsset(card);return `<div class="atlas-card studio-character" data-atlas-card="${esc(card.id)}"><button type="button" class="atlas-card-main" data-atlas-open="${esc(card.id)}"><span class="atlas-picture">${pic?`<img class="atlas-solo" data-studio-file="${esc(pic.file)}" alt="${esc(card.name)}">`:''}${hbFreshDot(card.updated_at)}${atlasReviewDot(card)}<span class="atlas-star" hidden>★</span><span class="atlas-badge" hidden></span></span><div class="atlas-card-head"><strong>${esc(card.name)}</strong>${hbCardDateHTML(card.updated_at)}</div></button></div>`}).join('')}</div>`:'<p class="studio-empty">캐릭터 도감 자료 동기화 대기</p>'}`;
 }
 
 function studioDock(){
@@ -3569,13 +3895,19 @@ function studioDock(){
 function atlasBindList(root){
  const grid=root.querySelector('.studio-card-grid');if(!grid)return;let pinch=0,timer=0;
  grid.addEventListener('touchstart',e=>{if(e.touches.length===2){clearTimeout(timer);pinch=Math.abs(e.touches[0].clientX-e.touches[1].clientX)}else if(e.touches.length===1){const card=e.target.closest('[data-atlas-card]');if(card)timer=setTimeout(()=>{atlasLong=true;atlasFolders(card.dataset.atlasCard)},600)}},{passive:true});
- grid.addEventListener('touchmove',e=>{clearTimeout(timer);if(pinch&&e.touches.length===2){const distance=Math.abs(e.touches[0].clientX-e.touches[1].clientX);if(Math.abs(distance-pinch)>55){atlas.cols=distance>pinch?Math.max(2,(atlas.cols||2)-1):Math.min(3,(atlas.cols||2)+1);grid.style.setProperty('--atlas-cols',atlas.cols);pinch=distance;atlasSave()}}},{passive:true});
+ grid.addEventListener('touchmove',e=>{clearTimeout(timer);if(pinch&&e.touches.length===2){const distance=Math.abs(e.touches[0].clientX-e.touches[1].clientX);if(Math.abs(distance-pinch)>55){const minC=window.innerWidth>=700?3:2,maxC=window.innerWidth>=700?6:4;atlas.soloCols=distance>pinch?Math.max(minC,atlasCols()-1):Math.min(maxC,atlasCols()+1);grid.style.setProperty('--atlas-cols',atlas.soloCols);pinch=distance;atlasSave()}}},{passive:true});
  grid.addEventListener('touchend',()=>{clearTimeout(timer);pinch=0},{passive:true});
 }
 const atlasView=p=>p?.detail?.file&&p.detail.sha256?p.detail:p?.file?{file:p.file,sha256:p.sha256||p.file.split('.')[0]}:null;
 const atlasQueue={items:[],busy:false};
+function atlasVisibleCards(){
+ const root=studioStage();
+ if(!root)return atlasCards();
+ const ordered=[...root.querySelectorAll('[data-atlas-card]')].filter(el=>!el.hidden).map(el=>atlasCard(el.dataset.atlasCard)).filter(Boolean);
+ return ordered.length?ordered:atlasCards();
+}
 function atlasPrefetch(card,index){
- const cards=atlasCards().filter(c=>{const e=studioStage().querySelector(`[data-atlas-card="${CSS.escape(c.id)}"]`);return e&&!e.hidden});
+ const cards=atlasVisibleCards();
  const at=cards.findIndex(c=>c.id===card.id),photos=atlasPhotos(card),want=[],seen=new Set();
  const add=v=>{if(v?.file&&v.sha256&&!seen.has(v.file)){seen.add(v.file);want.push(v)}};
  photos.forEach(p=>add(p.thumb));add(atlasView(photos[index+1]));add(atlasView(photos[index-1]));
@@ -3609,29 +3941,33 @@ function atlasBoardCrop(card,photo,stage,img){
  return true;
 }
 function atlasPreview(card,photo,stage,img){
- const exact=hbMediaMem.get(atlasView(photo)?.file)||hbMediaMem.get(photo?.thumb?.file);
+ const listPrev=photo?.id==='base_pose'?card.display?.base_preview:photo?.id==='idle_weapon'?card.display?.idle_preview:null;
+ const exact=hbMediaMem.get(atlasView(photo)?.file)||hbMediaMem.get(photo?.thumb?.file)||hbMediaMem.get(listPrev?.file);
  if(exact){img.src=URL.createObjectURL(exact);studioState.media.push(img.src);return true}
- if(atlasBoardCrop(card,photo,stage,img))return true;
- const same=[photo?.thumb?.file,photo?.file].filter(Boolean).map(file=>studioStage().querySelector(`[data-atlas-card="${CSS.escape(card.id)}"] img[data-studio-file="${CSS.escape(file)}"][src]`)).find(Boolean);
+ if(!photo?.detail?.framed&&atlasBoardCrop(card,photo,stage,img))return true;
+ const same=[photo?.thumb?.file,photo?.file,listPrev?.file].filter(Boolean).map(file=>studioStage().querySelector(`[data-atlas-card="${CSS.escape(card.id)}"] img[data-studio-file="${CSS.escape(file)}"][src]`)).find(Boolean);
  if(same){img.src=same.src;return true}
- if(photo?.thumb?.file)hbPrivateMedia(photo.thumb).then(url=>{if(!img.isConnected||stage.classList.contains('atlas-ready')){if(url.startsWith('blob:'))URL.revokeObjectURL(url);return}img.removeAttribute('style');img.classList.remove('atlas-board-crop');img.src=url;studioState.media.push(img.src);stage.classList.add('atlas-has-preview')}).catch(()=>{});
+ const fallback=photo?.thumb?.file?photo.thumb:listPrev?.file?listPrev:null;
+ if(fallback)hbPrivateMedia(fallback).then(url=>{if(!img.isConnected||stage.classList.contains('atlas-ready')){if(url.startsWith('blob:'))URL.revokeObjectURL(url);return}img.removeAttribute('style');img.classList.remove('atlas-board-crop');img.src=url;studioState.media.push(img.src);stage.classList.add('atlas-has-preview')}).catch(()=>{});
  return false;
 }
 function atlasDetail(id,index=0){
  const card=atlasCard(id);if(!card)return;studioPoseClose();$('#studio-lightbox')?.remove();atlasDetailId=id;atlasImageIndex=index;
  const photos=atlasPhotos(card);atlasImageIndex=Math.max(0,Math.min(index,photos.length-1));const photo=photos[atlasImageIndex];
+ const photoUpdated=photo?.media_updated_at||card.updated_at;
+ const rev=atlasReview(card);
  const pane=document.createElement('div');pane.id='studio-lightbox';pane.className='atlas-detail';pane.setAttribute('role','dialog');pane.setAttribute('aria-label',card.name+' 상세');
- pane.innerHTML=`<header><button data-atlas-action="close-detail" aria-label="상세 닫기">✕</button><strong>${esc(card.name)}</strong><button data-atlas-action="favorite">${atlas.favorites.includes(id)?'★':'☆'}</button><button data-atlas-action="folders">폴더</button></header><div class="atlas-stage"><img class="atlas-preview" alt=""><img class="atlas-original" ${photo?.file?`data-studio-file="${esc(atlasView(photo).file)}"`:''} alt="${esc(photo?.label||'사진 준비 중')}"><button data-sample-toggle="0" aria-label="사진 확대 및 이동"></button></div>${photo?.pose_kind==='idle_unarmed'?`<p class="atlas-pose-title">무기 없는 대기 자세</p>`:''}<div class="atlas-navrow"><button data-atlas-action="prev-photo" aria-label="이전 그림">‹</button><span aria-label="${photos.length?atlasImageIndex+1:0} / ${photos.length}">${photos.map((_,i)=>i===atlasImageIndex?'●':'○').join(' ')}</span><button data-atlas-action="next-photo" aria-label="다음 그림">›</button></div><div class="atlas-meta"><button class="atlas-nav" data-atlas-action="prev-card">↑ 이전</button><small>${esc(studioGame(card.game))} · ${esc(card.filters?.category||card.group||'미확인')}</small><button class="atlas-nav" data-atlas-action="next-card">다음 ↓</button></div><div class="atlas-chips" id="atlas-detail-chips"></div><details><summary>캐릭터 시트 · 출처</summary>${Object.entries(card.summary||{}).filter(([,v])=>v).map(([k,v])=>`<p>${esc(k)}: ${esc(v)}</p>`).join('')||'<p>확인된 정보 없음</p>'}</details><div class="atlas-dock"><button class="atlas-plan-name" data-atlas-action="basket"></button><button class="atlas-open-basket" data-atlas-action="basket"></button></div>`;
+ pane.innerHTML=`<header><button data-atlas-action="close-detail" aria-label="상세 닫기">✕</button><strong>${esc(card.name)}</strong><button data-atlas-action="favorite">${atlas.favorites.includes(id)?'★':'☆'}</button><button data-atlas-action="folders">폴더</button></header><div class="atlas-stage" data-atlas-photo-id="${esc(photo?.id||'')}"><img class="atlas-preview" alt=""><img class="atlas-original" ${photo?.file?`data-studio-file="${esc(atlasView(photo).file)}"`:''} alt="${esc(photo?.label||'사진 준비 중')}"><button data-sample-toggle="0" aria-label="사진 확대 및 이동"></button>${hbMediaStampHTML(photoUpdated)}</div><div class="atlas-navrow"><button data-atlas-action="prev-photo" aria-label="이전 그림">‹</button><span class="atlas-nav-center">${photo?.shortLabel?`<span class="atlas-slide-label">${esc(photo.shortLabel)}</span>`:''}<span class="atlas-dots" aria-label="${photos.length?atlasImageIndex+1:0} / ${photos.length}">${photos.map((_,i)=>i===atlasImageIndex?'●':'○').join(' ')}</span></span><button data-atlas-action="next-photo" aria-label="다음 그림">›</button></div><div class="atlas-meta"><button class="atlas-nav" data-atlas-action="prev-card">↑ 이전</button><small>${esc(studioGame(card.game))} · ${esc(card.filters?.category||card.group||'미확인')}</small><button class="atlas-nav" data-atlas-action="next-card">다음 ↓</button></div>${rev.passed?'':`<p class="atlas-detail-review"><strong>일부 통과</strong> · ${esc(rev.reason)}</p>`}${hbUpdatedLine(photoUpdated)}<div class="atlas-chips" id="atlas-detail-chips"></div><details><summary>캐릭터 시트 · 출처</summary>${Object.entries(card.summary||{}).filter(([,v])=>v).map(([k,v])=>`<p>${esc(k)}: ${esc(v)}</p>`).join('')||'<p>확인된 정보 없음</p>'}</details><div class="atlas-dock"><button class="atlas-plan-name" data-atlas-action="basket"></button><button class="atlas-open-basket" data-atlas-action="basket"></button></div>`;
  studioStage().append(pane);atlasRenderChips(card);const photoEl=pane.querySelector('.atlas-original'),stageEl=pane.querySelector('.atlas-stage');if(atlasPreview(card,photo,stageEl,pane.querySelector('.atlas-preview')))stageEl.classList.add('atlas-has-preview');let fetched=false;const settle=()=>{if(fetched)return;fetched=true;atlasPrefetch(card,atlasImageIndex)};photoEl.addEventListener('load',()=>{photoEl.classList.add('loaded');stageEl.classList.add('atlas-ready');settle()});photoEl.addEventListener('error',settle);setTimeout(settle,4000);if(photo?.file)studioLoad(photoEl);else settle();
  const stage=pane.querySelector('.atlas-stage'),reset=document.createElement('button');reset.hidden=true;
  const state={picture:true,atlas:true,ready:true,panel:pane,stage,zoom:sampleZoomState(),views:[stage],videos:[photoEl],zoomReset:reset};studioState.poseZoom=state;
  state.zoomObserver=new ResizeObserver(()=>sampleZoomMeasure(state));state.zoomObserver.observe(stage);
- pane.addEventListener('pointerdown',sampleZoomDown);pane.addEventListener('pointermove',e=>{sampleZoomMove(e);if(state.zoom.scale>1&&photo?.detail?.file&&!photoEl.dataset.originalRequested){photoEl.dataset.originalRequested='1';photoEl.dataset.studioFile=photo.file;studioLoad(photoEl)}});for(const type of ['pointerup','pointercancel','lostpointercapture'])pane.addEventListener(type,sampleZoomEnd);
+ pane.addEventListener('pointerdown',sampleZoomDown);pane.addEventListener('pointermove',e=>{sampleZoomMove(e);if(state.zoom.scale>1&&photo?.detail?.file&&!photo?.detail?.framed&&!photoEl.dataset.originalRequested){photoEl.dataset.originalRequested='1';photoEl.dataset.studioFile=photo.file;studioLoad(photoEl)}});for(const type of ['pointerup','pointercancel','lostpointercapture'])pane.addEventListener(type,sampleZoomEnd);
  let start=null;stage.addEventListener('touchstart',e=>{if(e.touches.length===1)start={x:e.touches[0].clientX,y:e.touches[0].clientY};else start=null},{passive:true});stage.addEventListener('touchend',e=>{if(!start||e.touches.length||state.zoom.scale>1)return;const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;start=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy))atlasDetail(id,atlasImageIndex+(dx<0?1:-1));else if(Math.abs(dy)>90&&Math.abs(dy)>Math.abs(dx)){if(dy>150)atlasCloseDetail();else atlasMoveCard(dy<0?1:-1)}},{passive:true});
  atlasUpdateDock();
 }
 function atlasCloseDetail(){studioPoseClose();$('#studio-lightbox')?.remove();atlasDetailId='';atlasRefreshList()}
-function atlasMoveCard(delta){const cards=atlasCards().filter(c=>{const el=studioStage().querySelector(`[data-atlas-card="${CSS.escape(c.id)}"]`);return el&&!el.hidden});const i=cards.findIndex(c=>c.id===atlasDetailId);if(cards[i+delta])atlasDetail(cards[i+delta].id)}
+function atlasMoveCard(delta){const cards=atlasVisibleCards();const i=cards.findIndex(c=>c.id===atlasDetailId);if(cards[i+delta])atlasDetail(cards[i+delta].id)}
 const atlasSentText=plan=>plan.request_id&&waitPend().some(a=>a.id===plan.request_id)?'보내는 중':'보냄';
 function atlasFolders(id){const card=atlasCard(id);if(!card)return;$('#studio-compose')?.remove();const pane=document.createElement('div');pane.id='studio-compose';pane.innerHTML=`<div id="studio-request"><header><h2>${esc(card.name)} 모으기</h2><button data-atlas-action="dismiss">✕</button></header><button data-atlas-action="favorite-card" data-atlas-id="${esc(id)}">${atlas.favorites.includes(id)?'★ 즐겨찾기 해제':'☆ 즐겨찾기'}</button><div>${Object.keys(atlas.folders).map(name=>`<div><label class="atlas-check"><input type="checkbox" data-atlas-folder="${esc(name)}" data-atlas-id="${esc(id)}" ${(atlas.folders[name]||[]).includes(id)?'checked':''}> ${esc(name)}</label><input data-atlas-rename-input="${esc(name)}" maxlength="80" value="${esc(name)}" aria-label="폴더 이름"><button data-atlas-action="rename-folder" data-atlas-folder-name="${esc(name)}" data-atlas-id="${esc(id)}">이름 변경</button><button data-atlas-action="delete-folder" data-atlas-folder-name="${esc(name)}" data-atlas-id="${esc(id)}">폴더 삭제</button></div>`).join('')}</div><label>새 폴더 <input id="atlas-new-folder" maxlength="80"></label><button data-atlas-action="new-folder" data-atlas-id="${esc(id)}">폴더 만들고 담기</button></div>`;studioStage().append(pane)}
 function atlasBasket(compare=false){
@@ -3692,13 +4028,13 @@ function studioPendingDesigns(){
 }
 
 function studioDesigns(){
- const rows=[...studioPendingDesigns(),...(studioData().designs||[]).slice().reverse()];
+ const rows=hbSortList([...studioPendingDesigns(),...(studioData().designs||[]).slice().reverse()],hbSortGet('designs'),hbSortMetaDesign);
  const states={pending:'PC 반영 대기',waiting:'PC 접수 · 결과 대기',needs_review:'결과 확인',done:'완료',failed:'확인 필요',doing:'제작 중'};
  const assetNames={moodboard:'참고판',character:'캐릭터',weapon:'무기',review:'검토판'};
  const chars=new Map(studioCards().map(card=>[card.id,card.name]));
  if(!rows.length)return '<p class="studio-empty">디자인 요청이 없습니다.</p>';
- return `<div class="studio-designs">${rows.map(row=>`<article class="studio-design"><header>
-  <div><h2>${esc(row.target?.mood&&row.target.mood!=='미정'?row.target.mood:row.variants?.map(p=>p.name).join(' · ')||'디자인 요청')}</h2><small>${esc([row.target?.weapon,row.id].filter(Boolean).join(' · '))}</small></div><span class="hb-pill">${esc(states[row.status]||row.status)}</span></header>
+ return `<div class="hb-sort-row"><span>${rows.length}건</span>${hbSortButtonHTML('designs')}</div><div class="studio-designs">${rows.map(row=>`<article class="studio-design" data-design-id="${esc(row.id)}"><header>
+  <div><h2>${hbFreshDot(row.updated_at,true)}${esc(row.target?.mood&&row.target.mood!=='미정'?row.target.mood:row.variants?.map(p=>p.name).join(' · ')||'디자인 요청')}</h2><small>${esc([row.target?.weapon,row.id].filter(Boolean).join(' · '))}</small>${hbUpdatedLine(row.updated_at)}</div><span class="hb-pill">${esc(states[row.status]||row.status)}</span></header>
   ${row.variants?.length?`<p>${row.variants.map(p=>`<b>${esc(p.name)}</b> · ${p.items.map(i=>`${esc(chars.get(i.char_id)||i.char_id)} ${esc(i.element)} (${esc(i.reference_id)})${i.note?' — '+esc(i.note):''}`).join(', ')}`).join('<br>')}</p>`:row.selections.length?`<p>${row.selections.map(ref=>`${esc(chars.get(ref.id)||ref.id)} · ${esc(ref.elements.join(', '))}`).join('<br>')}</p>`:''}
   ${Object.keys(row.images||{}).length?`<div class="studio-photos">${Object.entries(row.images).map(([key,value])=>studioPicture(value,assetNames[key])).join('')}</div>`:''}
   ${row.sources?.length?`<details class="studio-memo"><summary>참고한 요소</summary><ul>${row.sources.map(ref=>`<li>${esc([ref.name,ref.element].filter(Boolean).join(' · '))}</li>`).join('')}</ul></details>`:''}</article>`).join('')}</div>`;
@@ -3709,17 +4045,20 @@ function studioCombos(){
  if(!combo)return '<p class="studio-empty">콤보 자료 동기화 대기</p>';
  const video=combo.videos.find(row=>row.id===studioState.video)||combo.videos.find(row=>row.id==='full')||combo.videos[0];
  const kinds={original:'원본 키 · 렌더',reconstructed:'재현(조립)',reference:'재생 근거 확인 필요'};
- return `<article class="studio-combo"><header><div><h2>${esc(combo.name)}</h2><small>${esc(studioGame(combo.game))} · ${esc(combo.build)}</small></div>
+ const individual=hbSortList(combo.videos.filter(row=>row.item),hbSortGet('combo'),hbSortMetaComboVideo);
+ const videoUpdated=video.media_updated_at||video.updated_at||(video.item?D.by[video.item]?.hb?.media_updated_at||D.by[video.item]?.hb?.updated_at||D.by[video.item]?.hb?.updated:'')||combo.updated_at;
+ return `<article class="studio-combo"><header><div><h2>${esc(combo.name)}</h2><small>${esc(studioGame(combo.game))} · ${esc(combo.build)}</small>${hbUpdatedLine(videoUpdated)}</div>
  <span class="hb-pill">${kinds[video.kind]}${video.grade?' · '+esc(video.grade_basis?video.grade_basis+' '+video.grade:video.grade):''}</span></header>
- <div class="studio-combo-video">${video.file?`<video data-studio-file="${esc(video.file)}" autoplay loop muted playsinline disablepictureinpicture aria-label="${esc(video.name)}"></video><button type="button" data-studio-play aria-label="영상 재생·일시정지"></button><span data-studio-loading>영상 불러오는 중</span><span class="hb-play-feedback" aria-hidden="true"></span>`:'<span>영상 준비 중</span>'}</div>
+ <div class="studio-combo-video">${video.file?`<video data-studio-file="${esc(video.file)}" autoplay loop muted playsinline disablepictureinpicture aria-label="${esc(video.name)}"></video><button type="button" data-studio-play aria-label="영상 재생·일시정지"></button><span data-studio-loading>영상 불러오는 중</span><span class="hb-play-feedback" aria-hidden="true"></span>${hbMediaStampHTML(videoUpdated,true)}`:'<span>영상 준비 중</span>'}</div>
  ${video.file?`<div class="studio-combo-ctl">${hbRateHTML('data-studio-rate')}</div>`:''}
  <section><h3>콤보 모아보기</h3><div class="studio-combo-tabs">${combo.videos.filter(row=>!row.item).map(row=>studioComboButton(row,video,combo)).join('')}</div></section>
- <section><h3>개별 모션</h3><div class="studio-combo-tabs">${combo.videos.filter(row=>row.item).map(row=>studioComboButton(row,video,combo)).join('')}</div></section>
+ <section><div class="hb-sort-row"><h3>개별 모션</h3>${hbSortButtonHTML('combo')}</div><div class="studio-combo-tabs" data-combo-individual>${individual.map(row=>studioComboButton(row,video,combo)).join('')}</div></section>
  ${video.item&&D.by[video.item]?`<button type="button" data-studio-motion="${esc(video.item)}">개별 클립 상세</button>`:''}</article>`;
 }
 
 function studioComboButton(row,selected,combo){
- return `<button type="button" data-studio-combo="${esc(combo.id)}" data-studio-video="${esc(row.id)}" aria-pressed="${selected.id===row.id}">${esc(row.name)}</button>`;
+ const updated=row.updated_at||(row.item?D.by[row.item]?.hb?.updated_at||D.by[row.item]?.hb?.updated:'');
+ return `<button type="button" data-studio-combo="${esc(combo.id)}" data-studio-video="${esc(row.id)}" aria-pressed="${selected.id===row.id}">${hbFreshDot(updated,true)}${esc(row.name)}</button>`;
 }
 
 function studioComboLink(item){
@@ -3750,12 +4089,13 @@ function studioInput(event){
 function studioPhoto(button){
  const source=button.querySelector('img');if(!source?.src||!source.classList.contains('studio-ready'))return;
  const lightbox=document.createElement('div');lightbox.id='studio-lightbox';
- lightbox.innerHTML=`<button type="button" data-studio-action="dismiss" aria-label="확대 사진 닫기">${hbIcon('x')}</button><img alt="${esc(button.dataset.studioLabel)}">`;
+ lightbox.innerHTML=`<button type="button" data-studio-action="dismiss" aria-label="확대 사진 닫기">${hbIcon('x')}</button><img alt="${esc(button.dataset.studioLabel)}">${hbMediaStampHTML(button.dataset.studioUpdated||'')}`;
  lightbox.querySelector('img').src=source.src;studioStage().append(lightbox);
  lightbox.querySelector('button').focus({preventScroll:true});
 }
 
 function studioDismiss(){
+ if($('#hb-sort-sheet')){hbCloseSortSheet();return true}
  const pane=$('#studio-compose,#studio-lightbox');if(!pane)return false;
  studioPoseClose();pane.remove();hbMemoViewport();return true;
 }
@@ -4024,6 +4364,8 @@ const hbProblemLabels={
  wilds_quality_pilot_pending:'와일즈 검수 표본 대기',
  weapon_state_unverified:'무기 상태 미확인',
  common_weapon_use_unverified:'공용 모션의 무기 사용 미확인',
+ owner_visual_repair:'대표 수정 요청',
+ weapon_socket_unverified:'무기 부착 위치 확인 필요',
  failed:'처리 실패'
 };
 
@@ -4047,7 +4389,7 @@ function hbProblems(failures,held){
   const item=split<0?'':reason.slice(0,split),code=split<0?reason:reason.slice(split+3);
   const codes=code.split('|').map(part=>part.trim()).filter(Boolean);
   for(const raw of codes.length?codes:['사유 미확인']){
-   const label=hbProblemLabels[raw]||(raw.includes('영상 파일 대조 실패')?'영상 파일 대조 실패':'기타 확인 필요');
+   const label=hbProblemLabels[raw]||(raw.includes('영상 파일 대조 실패')?'영상 파일 대조 실패':'확인 필요(기타)');
    const detail=hbProblemLabels[raw]?null:raw;
    add(label,item||reason,detail&&detail!==reason?detail:null,f.resume);
   }
@@ -4316,7 +4658,8 @@ function calcScope1(it){const T=it.tags,F=it.folders.map(path);
  return ua||!ow}
 function ingest(ix){if(D.cfg&&JSON.stringify(D.cfg.thumb)!=JSON.stringify(ix.thumb)){B.bm.clear();B._pre=0;for(const k in B.names)if(k.indexOf('thumbs')>=0)delete B.names[k]}D.time=ix.time;D._tc=null;D.tags=ix.tags;D.cfg=ix;D.fby={};D.folderPaths=new Map();D.folders=ix.folders.map(f=>({id:f[0],name:f[1],parent:f[2],kids:[],n:0}));
  D.folders.forEach(f=>D.fby[f.id]=f);D.folders.forEach(f=>{if(f.parent&&D.fby[f.parent])D.fby[f.parent].kids.push(f)});
- D.items=ix.items.map(r=>({id:r[0],name:r[1],ext:r[2],dur:r[3],w:r[4],h:r[5],added:r[6],star:r[7],tags:r[8].map(i=>ix.tags[i]),folders:r[9].map(i=>ix.folders[i][0]),ann:r[10],thumb:r[11],scrub:r[12],fps:r[13]||0}));
+ D.items=ix.items.map((r,idx)=>({id:r[0],name:r[1],ext:r[2],dur:r[3],w:r[4],h:r[5],added:r[6],star:r[7],tags:r[8].map(i=>ix.tags[i]),folders:r[9].map(i=>ix.folders[i][0]),ann:r[10],thumb:r[11],scrub:r[12],fps:r[13]||0,_origIdx:idx}));
+ const og=$('#grid');if(og)og._cardPool=null;
  D.by={};D.hbReviewItems=[];D.items.forEach(it=>{D.by[it.id]=it;it.hb=(ix.hb||{})[it.id];if(it.hb&&hbDefault(it))D.hbReviewItems.push(it);it._s1=!!it.hb||calcScope1(it)});D.verify=ix.verify||{};markMo();
  const done=new Set(((D.status||{}).applied||[]).map(a=>a.id));PEND=PEND.filter(a=>!(done.has(a.id)&&(D.status.time||0)<=D.time+900));
  PEND.forEach(a=>applyLocal(a,1));LS.set('pend',PEND);count()}
@@ -4338,7 +4681,7 @@ function applyLocal(a,sign){const add=(a.type=='pf_add')==(sign>0);
  if(a.type=='memo'&&D.by[a.item]){const it=D.by[a.item],l=a.frame+'f '+a.text;if(sign>0)it.ann=(it.ann?it.ann+'\n':'')+l;else it.ann=it.ann.split('\n').filter(x=>x!=l).join('\n')}
  }
 // 새 버전 자동 적용: 켤 때·앱으로 돌아올 때·5분마다 확인 → 목록 화면에서 손 뗀 뒤 바로 새로 열림
-const BUILD=69,SHC=location.pathname.includes('/preview/')?'hb-preview-v4':'hb-shell-v4';
+const BUILD=75,SHC=location.pathname.includes('/preview/')?'hb-preview-v5':'hb-shell-v5';
 let hbReopened=false;
 let hbUpdateTimer=0;
 function hbApplyUpdate(){if(!updReady(true)){hbPullNotice('입력을 마친 뒤 새 버전을 적용합니다');return}location.replace(location.href)}
@@ -4391,7 +4734,10 @@ function compute(){let L=S.myNotes?D.items.filter(historyHasNote):D.items;const 
  if(S.not.length)L=L.filter(it=>!S.not.some(t=>it.tags.includes(t)));
  if(S.text){const q=S.text.toLowerCase();L=L.filter(it=>it.name.toLowerCase().includes(q))}
  V.baseN=L.length;if(S.scope1)L=L.filter(it=>it._s1);
- if(S.folder!='recent'){const k={name:it=>it.name.toLowerCase(),added:it=>it.added,dur:it=>it.dur,game:it=>gameOf(it)+it.name}[S.sort];L=L.slice().sort((a,b)=>{const x=k(a),y=k(b);return (x<y?-1:x>y?1:0)*S.dir})}
+ if(S.folder!='recent'){
+  if(S.sort==='dur'){L=L.slice().sort((a,b)=>(a.dur-b.dur)*S.dir)}
+  else{L=hbSortList(L,hbSortGet('library'),hbSortMetaLibrary)}
+ }
  V.list=L;return L}
 const searching=()=>S.tags.length||S.not.length||S.text;
 function tagCounts(L,max){const c=new Map();L.forEach(it=>it.tags.forEach(t=>c.set(t,(c.get(t)||0)+1)));return [...c].sort((a,b)=>b[1]-a[1]).slice(0,max)}
@@ -4403,7 +4749,7 @@ function thumbStyle(it){const c=D.cfg.thumb;if(it.thumb>=0&&c)return `data-sheet
 // 썸네일: 큰 묶음 그림을 통째로 깔지 않고, 화면 근처 카드만 작은 그림으로 잘라 그림(메모리·속도)
 const IOS=new Map();
 function ioFor(root){for(const [k,v] of IOS)if(k&&!k.isConnected){v.disconnect();IOS.delete(k)}let o=IOS.get(root);if(o)return o;
- o=new IntersectionObserver(es=>{for(const e of es){const el=e.target;if(!el.isConnected){o.unobserve(el);continue}if(e.isIntersecting)drawThumb(el);else if(el._cv&&!root?._pinching){el._cv.width=0;el._cv.remove();el._cv=null}}},{root:root||null,rootMargin:'900px 300px'});IOS.set(root,o);return o}
+ o=new IntersectionObserver(es=>{for(const e of es){const el=e.target;if(!el.isConnected){o.unobserve(el);continue}const grid=root||el.closest('#grid');if(e.isIntersecting){if(!el._cv&&!el._dr)drawThumb(el)}else if(el._cv&&!grid?._pinching&&!grid?._sorting){el._cv.width=0;el._cv.remove();el._cv=null}}},{root:root||null,rootMargin:'900px 300px'});IOS.set(root,o);return o}
 function paintSheets(root){root.querySelectorAll('[data-hb-thumb]').forEach(el=>hbThumbObserver.observe(el));root.querySelectorAll('[data-sheet]').forEach(el=>{if(el._io)return;el._io=1;if('IntersectionObserver' in window)ioFor(el.closest('#grid')).observe(el);else drawThumb(el)})}
 function thumbEmpty(cx,cv){try{for(const [x,y] of [[.5,.5],[.2,.3],[.8,.3],[.2,.7],[.8,.7],[.5,.15],[.5,.85]]){const d=cx.getImageData(Math.floor(cv.width*x),Math.floor(cv.height*y),1,1).data;if(Math.abs(d[0]-20)>5||Math.abs(d[1]-20)>5||Math.abs(d[2]-22)>5)return false}return true}catch(e){return false}}
 const SF={};
@@ -4450,7 +4796,9 @@ function cardHTML(it,i){const pf=it.folders.map(path).find(p=>p[0]&&p[0].startsW
  const label=suffix?.[1]||(it.hb?'HB':'');
  const duration=it.dur>=.05?it.dur.toFixed(1)+'s':'';
  const badge=isV(it)?(pendOf(it.id)?hbIcon('clock'):'')+(v?hbIcon(v[0]==='맞음'?'check':'x'):'')+duration:'';
- return `<div class="cd${V.sel.has(it.id)?' sel':''}" data-i="${i}" data-item="${esc(it.id)}"><div class="th" ${thumbStyle(it)}>${it.hb?`<span class="hb-placeholder">${hbDefault(it)?'썸네일 준비 중':'재생 영상 준비 중'}</span>`:''}<span class="ck">${hbIcon('check')}</span>${pf&&!V.selm?`<span class="pfb">${hbIcon('folder')}${hbLabel(pf[1])}</span>`:''}${isV(it)&&badge?`<span class="vd">${badge}</span>`:''}${it.mo?`<span class="mob">${hbIcon('check')}추출완료 ${it.mo}</span>`:''}${historyBadge(it)}<div class="sc"><b></b><u></u></div></div>${label?`<p class="hb-card-title"><span>${esc(title)}</span><b class="hb-card-badge">${esc(label)}</b></p>`:`<p>${esc(title)}</p>`}<small>${hbLabel(sub(it))}</small>${quality&&!quality.passed?(quality.partial?`<span class="motion-quality">일부 통과</span><span class="motion-quality-reason">${esc(quality.reason)}</span>`:`<span class="motion-quality unknown">미검수</span>`):''}</div>`}
+ const updatedIso=it.hb?.media_updated_at||it.hb?.updated_at||it.hb?.updated||(it.added?it.added:null);
+ const fresh=hbFreshDot(updatedIso);
+ return `<div class="cd${V.sel.has(it.id)?' sel':''}" data-i="${i}" data-item="${esc(it.id)}"><div class="th" ${thumbStyle(it)}>${fresh}${it.hb?`<span class="hb-placeholder">${hbDefault(it)?'썸네일 준비 중':'재생 영상 준비 중'}</span>`:''}<span class="ck">${hbIcon('check')}</span>${pf&&!V.selm?`<span class="pfb">${hbIcon('folder')}${hbLabel(pf[1])}</span>`:''}${isV(it)&&badge?`<span class="vd">${badge}</span>`:''}${it.mo?`<span class="mob">${hbIcon('check')}추출완료 ${it.mo}</span>`:''}${historyBadge(it)}<div class="sc"><b></b><u></u></div></div>${label?`<p class="hb-card-title"><span>${esc(title)}</span><b class="hb-card-badge">${esc(label)}</b></p>`:`<p>${esc(title)}</p>`}<div class="hb-card-subrow"><small>${hbLabel(sub(it))}</small>${hbCardDateHTML(updatedIso)}</div>${quality?(quality.passed?`<span class="motion-quality complete">검수 완료</span>`:quality.partial?`<span class="motion-quality">확인 필요</span><span class="motion-quality-reason">${esc(quality.reason)}</span>`:`<span class="motion-quality unknown">미검수</span>`):''}</div>`}
 function moreCards(){const g=$('#grid');if(!g)return;const L=V.list,n=Math.min(L.length,V.shown+cols()*12);if(n<=V.shown)return;const tmp=document.createElement('div'),hs=[];for(let i=V.shown;i<n;i++)hs.push(cardHTML(L[i],i));tmp.innerHTML=hs.join('');[...tmp.children].forEach((c,j)=>c._h=hs[j]);paintSheets(tmp);while(tmp.firstChild)g.appendChild(tmp.firstChild);V.shown=n}
 function toolbarHTML(targets){const p=pfInfo();if(!p||targets.some(it=>it.hb))return '';const multi=V.selm,one=!multi&&targets[0];
  const btn=f=>{const [,t]=emo(f.name);const on=one&&one.folders.includes(f.id);return `<i class="${on?'on':''}" data-pf="${f.id}"><em>${hbIcon('folder')}</em>${hbLabel(t)}</i>`};
@@ -4538,9 +4886,10 @@ function detailHTML(){const it=V.list[V.cur],wide=!narrow()&&!port();const fps=i
  const rail=it.hb?'':V.list.slice(Math.max(0,V.cur-1),V.cur+(wide?6:9)).map((x,k)=>{const i=Math.max(0,V.cur-1)+k;return `<div class="ri${i==V.cur?' cur':''}" data-go="${i}"><div class="th" ${thumbStyle(x)}></div><p>${esc(x.name)}</p></div>`}).join('');
  const info=it.hb?`<section class="hb-clip-panel" aria-label="클립 정보"><h3>클립 정보</h3>${hbDetail(it)}</section>`:'';
  const pv=V.list[V.cur-1],nx=V.list[V.cur+1];
- return `<div id="det"><div class="pgr" id="pgr">${pv?`<div class="th gh l" ${thumbStyle(pv)}></div>`:''}<div class="vid${V.flip?' flip':''}" id="vid"><div class="th ps" ${thumbStyle(it)}></div><button type="button" class="ib hb-icon-btn x" data-a="close" aria-label="상세 닫기">${hbIcon('x')}</button><span class="pg">${V.cur+1} / ${V.list.length}</span><div class="msg">불러오는 중…</div><span class="hb-play-feedback" aria-hidden="true"></span></div>${nx?`<div class="th gh r" ${thumbStyle(nx)}></div>`:''}</div>
+ const activeViewIso=it.hb?.views?.[hbDefault(it)]?.media_updated_at||it.hb?.media_updated_at||it.hb?.updated_at||it.hb?.updated||(it.added?it.added:null);
+ return `<div id="det"><div class="pgr" id="pgr">${pv?`<div class="th gh l" ${thumbStyle(pv)}></div>`:''}<div class="vid${V.flip?' flip':''}" id="vid"><div class="th ps" ${thumbStyle(it)}></div><button type="button" class="ib hb-icon-btn x" data-a="close" aria-label="상세 닫기">${hbIcon('x')}</button><span class="pg">${V.cur+1} / ${V.list.length}</span><div class="msg">불러오는 중…</div><span class="hb-play-feedback" aria-hidden="true"></span>${hbMediaStampHTML(activeViewIso,true)}</div>${nx?`<div class="th gh r" ${thumbStyle(nx)}></div>`:''}</div>
  ${isV(it)?`<div class="ctl">${hbRateHTML('data-a="rate"')}<button type="button" data-a="fb" aria-label="이전 프레임">−${fps?'1f':'1/30초'}</button><button type="button" data-a="ff" aria-label="다음 프레임">+${fps?'1f':'1/30초'}</button><button type="button" data-a="ab" class="${V.ab?'on':''}">${V.ab?(V.ab.b!=null?'A–B 해제':'끝점 지정'):'구간 반복'}</button><button type="button" data-a="flip" class="${V.flip?'on':''}">좌우 반전</button>${it.hb?'':'<button type="button" data-a="memo">메모</button>'}<span class="fr" id="fr"></span></div>`:''}
- <div class="dt"><div><h2>${esc(it.name)}</h2><p>${esc(sub(it))}${it.dur?' · '+(fps?Math.round(it.dur*fps)+'f @ '+fps+'fps':it.dur.toFixed(2)+'초'):''}${!it.hb&&pendOf(it.id)?' · PC 반영 대기':''}</p></div></div>
+ <div class="dt"><div><h2>${esc(it.name)}</h2><p>${esc(sub(it))}${it.dur?' · '+(fps?Math.round(it.dur*fps)+'f @ '+fps+'fps':it.dur.toFixed(2)+'초'):''}${!it.hb&&pendOf(it.id)?' · PC 반영 대기':''}</p>${hbUpdatedLine(activeViewIso)}</div></div>
  ${!it.hb?`<div class="dtags">${it.tags.map(t=>`<span class="tg" data-at="${esc(t)}">${hbLabel(t)}</span>`).join('')}</div>${it.ann?`<div class="ann">${esc(it.ann)}</div>`:''}<div id="memo"></div><div class="lbl">${it.folders.map(f=>esc(path(f).join(' › '))).join('<br>')}</div>`:''}
  ${wide?'':it.hb?info:`<div class="strip" aria-label="같은 목록의 클립">${rail}</div>`}</div>
  ${wide?`<div class="rail">${it.hb?info:`<h5>같은 목록 ${V.list.length}개</h5>${rail}`}</div>`:''}
@@ -4691,11 +5040,15 @@ function closeDetail(){
 }
 
 // 뒤로 가기(갤럭시 뒤로 제스처): 열린 것부터 하나씩 닫고, 닫을 게 없으면 앱 종료
-function backOnce(){if($('#hb-studio-lib')){if(!studioDismiss())studioClose();return true}if($('#hb-samples')){if(sampleSession?.fullscreen)sampleFullscreen(sampleSession,false);else sampleClose();return true}if($('#app').classList.contains('hb-sheet-open')){hbCloseReason(V.list[V.cur]);return true}if($('#hb-hint-sheet:not([hidden])')){hbHintClear();return true}if($('.sheet')){document.querySelectorAll('.sheet,.dim:not(.dd)').forEach(x=>x.remove());return true}if(V.pop){V.pop='';V._kept=V.shown;render();return true}if(V.drawer){V.drawer=false;V._kept=V.shown;render();return true}if(V.stat){V.stat=false;V._kept=V.shown;render();return true}
+function backOnce(){if($('#hb-sort-sheet')){hbCloseSortSheet();return true}if($('#hb-studio-lib')){if(!studioDismiss())studioClose();return true}if($('#hb-samples')){if(sampleSession?.fullscreen)sampleFullscreen(sampleSession,false);else sampleClose();return true}if($('#app').classList.contains('hb-sheet-open')){hbCloseReason(V.list[V.cur]);return true}if($('#hb-hint-sheet:not([hidden])')){hbHintClear();return true}if($('.sheet')){document.querySelectorAll('.sheet,.dim:not(.dd)').forEach(x=>x.remove());return true}if(V.pop){V.pop='';V._kept=V.shown;render();return true}if(V.drawer){V.drawer=false;V._kept=V.shown;render();return true}if(V.stat){V.stat=false;V._kept=V.shown;render();return true}
  if(V.view=='detail'){closeDetail();return true}if(V.selm){V.selm=false;V.sel.clear();V._kept=V.shown;render();return true}return false}
 if(!GAS){try{history.replaceState({eg:0},'');history.pushState({eg:1},'')}catch(e){}addEventListener('popstate',()=>{if(backOnce()){try{history.pushState({eg:1},'')}catch(e){}}else history.back()})}
 // ---------- 누름 처리 ----------
-document.addEventListener('click',e=>{const nav=e.target.closest('[data-hb-nav]');if(nav)return hbNavigate(nav.dataset.hbNav,nav);const el=e.target.closest('[data-a],[data-f],[data-tw],[data-at],[data-rt],[data-rn],[data-mode],[data-pf],[data-v],[data-pfs],[data-pfc],[data-sort],[data-cols],[data-go],[data-sv],[data-svx],[data-rc],[data-rs],[data-rq],[data-rsend],[data-qup],[data-qdn],[data-qtop],[data-qsel]');
+document.addEventListener('click',e=>{
+ const sortOpen=e.target.closest('[data-sort-open]');if(sortOpen){e.stopPropagation();return hbOpenSortSheet(sortOpen.dataset.sortOpen)}
+ const sortPick=e.target.closest('[data-sort-pick]');if(sortPick){e.stopPropagation();const tab=sortPick.dataset.sortTab;hbSortSet(tab,sortPick.dataset.sortPick);hbCloseSortSheet();hbApplyTabSort(tab);return}
+ if(e.target.closest('[data-sort-close]')){e.stopPropagation();return hbCloseSortSheet()}
+ const nav=e.target.closest('[data-hb-nav]');if(nav)return hbNavigate(nav.dataset.hbNav,nav);const el=e.target.closest('[data-a],[data-f],[data-tw],[data-at],[data-rt],[data-rn],[data-mode],[data-pf],[data-v],[data-pfs],[data-pfc],[data-sort],[data-cols],[data-go],[data-sv],[data-svx],[data-rc],[data-rs],[data-rq],[data-rsend],[data-qup],[data-qdn],[data-qtop],[data-qsel]');
  if(!el){if(V.pop&&!e.target.closest('.pop')){V.pop='';V._kept=V.shown;render()}return}const d=el.dataset;if(V.pop==='sort')V.tagPicker=!!$('.hb-tag-pick')?.open;const targets=V.selm?[...V.sel].map(id=>D.by[id]):V.view=='detail'?[V.list[V.cur]]:[];V._kept=V.shown;
  if(d.tw){S.open[d.tw]=!S.open[d.tw];save();e.stopPropagation();return render()}
  if(d.svx!=null){S.saved.splice(+d.svx,1);save();return render()}
@@ -4704,7 +5057,7 @@ document.addEventListener('click',e=>{const nav=e.target.closest('[data-hb-nav]'
  if(d.at){if(!S.tags.includes(d.at))S.tags.push(d.at);V.view='grid';V._kept=0;save();return render()}
  if(d.rt){S.tags=S.tags.filter(t=>t!=d.rt);V._kept=0;save();return render()}if(d.rn){S.not=S.not.filter(t=>t!=d.rn);V._kept=0;save();return render()}
  if(d.mode){S.mode=d.mode;V._kept=0;save();return render()}
- if(d.sort){if(S.sort==d.sort)S.dir=-S.dir;else{S.sort=d.sort;S.dir=1}V._kept=0;save();return render()}
+ if(d.sort){if(d.sort==='dur'){S.sort='dur';S.dir=S.dir?-S.dir:1;save();V.pop='';return render()}hbSortSet('library',d.sort);V.pop='';$('.hb-ui-sheet')?.remove();$('.hb-sheet-dim')?.remove();hbApplyTabSort('library');return}
  if(d.cols){setCols(+d.cols);return}
  if(d.go)return go(+d.go);
  if(d.pfs){S.pfs=d.pfs;V.pop='';save();return render()}if(d.pfc){S.pfc=d.pfc;V.pop='';save();return render()}
@@ -4759,7 +5112,7 @@ document.addEventListener('input',e=>{if(e.target.id!='q')return;const raw=e.tar
  const hit=[...hbTagCatalog()].filter(([t])=>t.toLowerCase().includes(q)&&!S.tags.includes(t)).sort((a,b)=>b[1]-a[1]).slice(0,8);const s=document.createElement('div');s.className='sug';
  s.innerHTML=hit.map(([t,n])=>`<div data-t="${esc(t)}">${neg?'제외: ':''}${hbLabel(t)}<span>${n}</span></div>`).join('')+`<div data-name="1">이름에 "${esc(raw)}" 포함<span>↵</span></div>`;$('.hb-search').appendChild(s);
  s.onclick=ev=>{const d=ev.target.closest('div[data-t],div[data-name]');if(!d)return;if(d.dataset.t)(neg?S.not:S.tags).push(d.dataset.t),S.text='';else S.text=raw;V._kept=0;save();render();ev.stopPropagation()}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(V.drawer||V.pop==='sort')&&!$('#hb-studio-lib')&&!$('#hb-samples')){e.preventDefault();return backOnce()}if(e.target.id==='q'&&e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){S.text=e.target.value.trim();V._kept=0;save();render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#hb-sort-sheet')){e.preventDefault();return hbCloseSortSheet()}if(e.key==='Escape'&&(V.drawer||V.pop==='sort')&&!$('#hb-studio-lib')&&!$('#hb-samples')){e.preventDefault();return backOnce()}if(e.target.id==='q'&&e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){S.text=e.target.value.trim();V._kept=0;save();render()}});
 // ---------- 추출 현황 ----------
 const gslug=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'').replace(/^the/,'');
 // ---------- 시작·주기 갱신 ----------
@@ -4787,7 +5140,7 @@ function setupView(msg){$('#app').innerHTML=`<div id="load" style="display:block
 window.onBridge=()=>{renderTop();refresh(!D.cfg).catch(()=>{})};
 addEventListener('message',e=>{const d=e.data;if(!d||d.walkBridge!==1)return;if(TESTB&&e.origin!==location.origin)return;if(!TESTB&&!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin)&&e.origin!=='https://script.google.com')return;B.onMsg(d)});
 (async()=>{// 폭이 바뀔 때만 다시 그림 — 키보드가 올라와 높이만 바뀌면 그리지 않음(검색칸 포커스 유지)
-let _rw=innerWidth,_rt=0;addEventListener('resize',()=>{clearTimeout(_rt);_rt=setTimeout(()=>{if(!D.cfg||Math.abs(innerWidth-_rw)<2)return;_rw=innerWidth;if(hbMemoEditorOpen()){hbMemoViewport();return}const q=$('#q'),f=q&&document.activeElement===q,ss=f?q.selectionStart:0,vv=f?q.value:'';V._kept=V.shown;render();if(f){const n=$('#q');if(n){n.value=vv;n.focus();try{n.setSelectionRange(ss,ss)}catch(e){}}}},120)});
+let _rw=innerWidth,_rt=0;addEventListener('resize',()=>{clearTimeout(_rt);_rt=setTimeout(()=>{if(!D.cfg||Math.abs(innerWidth-_rw)<2)return;_rw=innerWidth;atlasSyncCols();if(hbMemoEditorOpen()){hbMemoViewport();return}const q=$('#q'),f=q&&document.activeElement===q,ss=f?q.selectionStart:0,vv=f?q.value:'';V._kept=V.shown;render();if(f){const n=$('#q');if(n){n.value=vv;n.focus();try{n.setSelectionRange(ss,ss)}catch(e){}}}},120)});
  try{
   if(WEB){if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
    if(/[?&]reset\b/.test(location.search)){try{localStorage.removeItem('walk_gas_url')}catch(e){}}
