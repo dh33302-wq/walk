@@ -1161,7 +1161,7 @@ html:not(.hb-keyboard-open) #hb-detail-layer:has(.hb-clip-panel) #det>#pgr{posit
 #hb-detail-layer .hb-clip-history h3{font-size:12.5px;margin:4px 0 2px}
 #hb-detail-layer .hb-clip-panel .hb-detail details{padding:6px 8px;margin:4px 0 0}
 .hb-tl{flex:none;width:100%;box-sizing:border-box;margin:4px 0 0;position:relative;user-select:none;-webkit-user-select:none}
-.hb-tl-bar{position:relative;height:44px;min-height:44px;display:flex;align-items:center;padding:0 26px;box-sizing:border-box;touch-action:pan-y;cursor:pointer}
+.hb-tl-bar{position:relative;height:44px;min-height:44px;display:flex;align-items:center;margin:0 16px;padding:0 26px;box-sizing:border-box;touch-action:pan-y;cursor:pointer}
 .hb-tl-track{position:relative;width:100%;height:8px;border-radius:4px;background:#ffffff24;transition:height .12s,background-color .15s}
 .hb-tl.is-active .hb-tl-track{height:10px;background:#ffffff30}
 .hb-tl-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:4px;background:#ffffff73;pointer-events:none}
@@ -1174,9 +1174,9 @@ html:not(.hb-keyboard-open) #hb-detail-layer:has(.hb-clip-panel) #det>#pgr{posit
 .hb-tl.has-loop .hb-tl-handle,.hb-tl.is-active .hb-tl-handle{background:#d4af37;border-color:#d4af37;box-shadow:0 2px 6px #000a}
 .hb-tl-handle-a{transform:translate(-100%,-50%);left:0%}
 .hb-tl-handle-b{transform:translate(0%,-50%);left:100%}
-.hb-tl-handle::before{content:'';position:absolute;inset:-8px -12px}
-.hb-tl-handle-a::before{inset:-8px 0 -8px -12px}
-.hb-tl-handle-b::before{inset:-8px -12px -8px 0}
+.hb-tl-handle::before{content:'';position:absolute;inset:-8px 0}
+.hb-tl-handle-a::before{inset:-8px -14px -8px 0}
+.hb-tl-handle-b::before{inset:-8px 0 -8px -14px}
 .hb-tl-handle::after{content:'';position:absolute;left:50%;top:6px;bottom:6px;width:2px;border-radius:1px;background:#111;transform:translateX(-50%)}
 .hb-tl-handle.is-sel{background:#f3d778;border-color:#f3d778;box-shadow:0 0 0 2px #fff,0 0 10px #d4af37aa;z-index:5}
 .hb-tl-handle[hidden],.hb-tl-range[hidden],.hb-tl-shade-l[hidden],.hb-tl-shade-r[hidden],.hb-tl-bubble[hidden],.hb-tl-meta[hidden],.hb-tl-tip[hidden]{display:none}
@@ -5048,7 +5048,7 @@ function applyLocal(a,sign){const add=(a.type=='pf_add')==(sign>0);
  if(a.type=='memo'&&D.by[a.item]){const it=D.by[a.item],l=a.frame+'f '+a.text;if(sign>0)it.ann=(it.ann?it.ann+'\n':'')+l;else it.ann=it.ann.split('\n').filter(x=>x!=l).join('\n')}
  }
 // 새 버전 자동 적용: 켤 때·앱으로 돌아올 때·5분마다 확인 → 목록 화면에서 손 뗀 뒤 바로 새로 열림
-const BUILD=87,SHC=location.pathname.includes('/preview/')?'hb-preview-v5':'hb-shell-v5';
+const BUILD=88,SHC=location.pathname.includes('/preview/')?'hb-preview-v5':'hb-shell-v5';
 let hbReopened=false;
 let hbUpdateTimer=0;
 function hbApplyUpdate(){if(!updReady(true)){hbPullNotice('입력을 마친 뒤 새 버전을 적용합니다');return}location.replace(location.href)}
@@ -5373,19 +5373,20 @@ function bindDetail(){paintSheets($('#hb-detail-layer'));const it=V.list[V.cur],
     requestAnimationFrame(paint)};requestAnimationFrame(paint);
    if(tlBar){
     let st=null;
+    const EDGE_SAFE=24,inEdgeSafe=x=>x<EDGE_SAFE||x>window.innerWidth-EDGE_SAFE;
     const pickHandle=(clientX,target)=>{
-     if(!(v.duration>0)||!track)return '';
+     if(!(v.duration>0)||!track||inEdgeSafe(clientX))return '';
      const r=track.getBoundingClientRect(),d=v.duration;
      const direct=target.closest?.('[data-tl-handle]')?.dataset.tlHandle||'';
      if(!V.ab||V.ab.b==null){
       if(direct)return direct;
-      if(clientX>=r.left-28&&clientX<=r.left+6)return 'a';
-      if(clientX>=r.right-6&&clientX<=r.right+28)return 'b';
+      if(clientX>=r.left-14&&clientX<=r.left+14)return 'a';
+      if(clientX>=r.right-14&&clientX<=r.right+14)return 'b';
       return '';
      }
      const aX=r.left+V.ab.a/d*r.width,bX=r.left+V.ab.b/d*r.width;
      const da=Math.abs(clientX-aX),db=Math.abs(clientX-bX);
-     if(!direct&&Math.min(da,db)>26)return '';
+     if(!direct&&Math.min(da,db)>20)return '';
      const same=(V.ab.aF!=null&&V.ab.aF===V.ab.bF)||Math.abs(bX-aX)<1;
      if(same){
       if(Math.abs(clientX-aX)<=3)return 'ambiguous';
@@ -5414,6 +5415,7 @@ function bindDetail(){paintSheets($('#hb-detail-layer'));const it=V.list[V.cur],
     };
     const onDown=e=>{
      if(e.button&&e.button!==0)return;
+     if(inEdgeSafe(e.clientX))return;
      e.stopPropagation();
      const snap={time:v.currentTime||0,paused:v.paused&&!v._hbRewinding,ab:V.ab?Object.assign({},V.ab):null};
      if(v._hbRewinding)cancelRewind();
