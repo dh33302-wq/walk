@@ -1065,10 +1065,22 @@ html:not(.hb-keyboard-open) #hb-detail-layer:has(.hb-clip-panel) #det>#pgr{posit
 #hb-studio-lib .atlas-card .atlas-star{position:absolute;top:auto;bottom:6px;left:6px;color:#d4af37;z-index:3;text-shadow:0 1px 3px rgba(0,0,0,.85);pointer-events:none}
 #hb-studio-lib .atlas-card .atlas-badge{position:absolute;top:auto;bottom:6px;right:6px;z-index:3;pointer-events:none}
 .atlas-review-dot{position:absolute;top:6px;right:6px;z-index:3;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;background:#3a2f16eb;border:1px solid #d4af37;color:#f5d57e;font-size:10px;font-weight:800;line-height:1;pointer-events:none;box-shadow:0 0 0 1.5px rgba(10,10,12,.72)}
-.atlas-card-head{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:0 8px;height:36px;min-width:0}
-@media (min-width:700px){.atlas-card-head{height:40px}}
+.atlas-card-head{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:4px 8px 0;height:30px;min-width:0}
+@media (min-width:700px){.atlas-card-head{height:32px}}
 .atlas-card-head strong{padding-inline:0;min-width:0;flex:1;font-size:13px;line-height:1.2}
 .hb-card-date{flex:none;font-size:11px;color:var(--t2,#9a9aa1);white-space:nowrap;font-weight:400}
+/* BUILD 83: 도감 카드 게임·역할 한 줄 표시 + 역할 색 칩 */
+.atlas-card-meta{display:flex;align-items:center;gap:3px;flex-wrap:nowrap;padding:0 7px 6px;min-width:0;overflow:hidden;white-space:nowrap;line-height:1.25}
+.atlas-card-game{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:var(--t2,#9a9aa1);font-weight:400}
+.atlas-card-sep{flex:none;font-size:10.5px;color:#6e6e76}
+.atlas-role-chip{flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;font-weight:700;line-height:1.25;padding:1px 5px;border-radius:999px;border:1px solid transparent}
+.atlas-role-player{background:#332912;border-color:#d4af3799;color:#f2d071}
+.atlas-role-npc{background:#172733;border-color:#5a9bc488;color:#9ad0f5}
+.atlas-role-enemy{background:#33191d;border-color:#d4657288;color:#f5a0a8}
+.atlas-role-unknown{background:#252529;border-color:#6b6b7480;color:#b5b5be}
+.atlas-detail-title{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px}
+.atlas-detail-title strong{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;line-height:1.2}
+.atlas-detail-title .atlas-card-meta{padding:0}
 .atlas-detail .atlas-navrow{align-items:center}
 .atlas-nav-center{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:0;flex:1}
 .atlas-slide-label{flex:none;font-size:12px;font-weight:700;color:#d4af37;background:#241e10;border:1px solid #8f752570;border-radius:999px;padding:2px 9px;line-height:1.3;white-space:nowrap}
@@ -1087,6 +1099,67 @@ html:not(.hb-keyboard-open) #hb-detail-layer:has(.hb-clip-panel) #det>#pgr{posit
 #hb-detail-layer #vid .hb-media-stamp{bottom:32px;left:8px;right:auto}
 .hb-updated-line{margin:4px 0 0;font-size:12px;color:var(--t2,#9a9aa1);line-height:1.35}
 #studio-lightbox.atlas-detail .hb-updated-line{text-align:center;margin:0 0 4px}
+/* BUILD 76: SigLIP2 그림 검색 UI (412px 대응) */
+.hb-search .hb-img-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:44px;min-height:44px;padding:0 11px;border-radius:var(--hb-radius-pill);background:var(--hb-surface);border:1px solid var(--hb-line);color:var(--hb-ink);font-size:12px;font-weight:700;white-space:nowrap;flex:none}
+.hb-search .hb-img-btn[aria-pressed="true"]{background:var(--hb-gold);color:#111;border-color:var(--hb-gold)}
+.hb-img-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px var(--hb-pad,16px) 0;padding:6px 10px;border-radius:12px;background:var(--hb-surface);border:1px solid var(--hb-line);font-size:12px;color:#e7dcc4}
+.hb-img-bar .hb-img-msg{flex:1 1 140px;min-width:0;overflow-wrap:anywhere}
+.hb-img-bar button{min-height:36px;padding:0 10px;border-radius:999px;border:1px solid #555;background:#262626;color:#f3e9d2;font-size:12px;font-weight:700;white-space:nowrap}
+.hb-img-bar button[data-img-jump]{border-color:var(--hb-gold);color:var(--hb-gold)}
+.hb-atlas-search{display:flex;align-items:center;gap:6px;padding:6px 8px 2px;max-width:100%;box-sizing:border-box}
+.hb-atlas-search input{flex:1 1 auto;min-width:0;min-height:44px;padding:0 12px;border-radius:999px;border:1px solid #4a4a4a;background:#19191b;color:#f3f3f3;font-size:14px}
+.hb-atlas-search input:focus{outline:none;border-color:var(--hb-gold)}
+.hb-atlas-search button{flex:none;min-height:44px;padding:0 12px;border-radius:999px;border:1px solid #555;background:#262626;color:#f3e9d2;font-size:13px;font-weight:700;white-space:nowrap}
+.hb-atlas-search button[data-img-go]{background:var(--hb-gold);color:#111;border-color:var(--hb-gold)}
+.hb-atlas-search+.hb-img-bar{margin:4px 8px 4px}
+/* BUILD 77: 상세 화면(캐릭터·무기·모션) 사진 아래 설명 칸 축소 & 사진 확대 */
+#hb-studio-lib #studio-lightbox.atlas-detail{padding:4px 8px calc(6px + env(safe-area-inset-bottom,0px));gap:4px}
+#hb-studio-lib #studio-lightbox.atlas-detail header{gap:6px;min-height:36px}
+#hb-studio-lib #studio-lightbox.atlas-detail header button{min-width:36px;min-height:36px;height:36px;padding:0 10px}
+#hb-studio-lib #studio-lightbox.atlas-detail .atlas-navrow{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:34px}
+#hb-studio-lib #studio-lightbox.atlas-detail .atlas-navrow button:not(.atlas-review-chip){flex:none;width:auto;min-width:34px;min-height:34px;height:34px;padding:0 8px;font-size:14px;line-height:1}
+#hb-studio-lib #studio-lightbox.atlas-detail .atlas-nav-center{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;flex:1;overflow:hidden}
+#hb-studio-lib #studio-lightbox.atlas-detail .atlas-slide-label{font-size:11px;padding:2px 7px}
+#hb-studio-lib #studio-lightbox.atlas-detail .atlas-dots{font-size:10px;letter-spacing:.5px;flex:none}
+.atlas-meta-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:#c8c8ce}
+#hb-studio-lib #studio-lightbox .atlas-review-chip,#hb-detail-layer .dt button.atlas-review-chip{flex:none;width:auto;min-width:0;min-height:24px;height:24px;padding:0 8px;border-radius:999px;border:1px solid #a78031;background:#3a2f16;color:#f1cc72;font-size:11px;font-weight:700;line-height:1;white-space:nowrap;cursor:pointer}
+#hb-studio-lib #studio-lightbox .atlas-review-chip[aria-expanded="true"],#hb-detail-layer .dt button.atlas-review-chip[aria-expanded="true"]{background:#d4af37;color:#111;border-color:#d4af37}
+.atlas-review-reason[hidden]{display:none!important}
+#hb-studio-lib #studio-lightbox .atlas-review-reason,#hb-detail-layer .atlas-review-reason{white-space:normal;overflow:visible;text-overflow:clip}
+.atlas-detail-review{margin:0;padding:5px 8px;border-radius:8px;border:1px solid #8f752580;background:#2a2210;color:#f2d281;font-size:11.5px;line-height:1.35}
+.atlas-detail-review p{margin:0}.atlas-detail-review p+p{margin-top:3px}
+#hb-studio-lib #studio-lightbox.atlas-detail .atlas-chips{display:flex;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;gap:4px;padding:0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#hb-studio-lib #studio-lightbox.atlas-detail .atlas-chips button{height:30px;min-height:30px;min-width:34px;padding:0 9px;font-size:12px;border-radius:15px;background:#252525;color:#e8e8ec;flex:none}
+#hb-studio-lib #studio-lightbox.atlas-detail .atlas-chips button[aria-pressed="true"]{background:#d4af37;color:#111}
+#hb-studio-lib #studio-lightbox.atlas-detail details{margin:0;font-size:12px;color:#bbb}
+#hb-studio-lib #studio-lightbox.atlas-detail details>summary{min-height:26px;padding:2px 0;line-height:1.2}
+#hb-studio-lib #studio-lightbox.atlas-detail .atlas-dock{padding:4px 6px;gap:5px;border-radius:10px}
+#hb-studio-lib #studio-lightbox.atlas-detail .atlas-dock button{min-height:34px;height:34px;min-width:40px;padding:0 10px;font-size:12.5px;border-radius:8px}
+#hb-studio-lib #studio-lightbox.weapon-detail{padding:4px 8px calc(6px + env(safe-area-inset-bottom,0px));gap:4px}
+#hb-studio-lib #studio-lightbox.weapon-detail header{gap:6px;min-height:36px}
+#hb-studio-lib #studio-lightbox.weapon-detail header button{min-width:36px;min-height:36px;height:36px}
+#hb-studio-lib #studio-lightbox.weapon-detail .weapon-photos{flex:1;min-height:220px;height:auto;aspect-ratio:auto;margin-inline:-8px;width:calc(100% + 16px)}
+#hb-studio-lib #studio-lightbox.weapon-detail .weapon-photos .weapon-photo-slot:only-child{width:100%}
+#hb-studio-lib #studio-lightbox.weapon-detail .weapon-meta-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:30px;padding:0 2px}
+#hb-studio-lib #studio-lightbox.weapon-detail .weapon-meta-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;color:#d0d0d6}
+#hb-detail-layer #det{padding-top:4px}
+#hb-detail-layer #vid{max-height:78dvh}
+#hb-detail-layer .dt{margin:4px 2px 2px;gap:6px}
+#hb-detail-layer .dt h2{font-size:clamp(.96rem,2.5vw,1.14rem);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hb-detail-layer .dt .dt-sub{display:flex;align-items:center;gap:6px;min-width:0;margin-top:2px}
+#hb-detail-layer .dt .dt-sub p{margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--t2)}
+#hb-detail-layer .dtags{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;gap:4px;margin:3px 2px}
+#hb-detail-layer .dtags .tg{flex:none;font-size:11.5px;padding:2px 8px}
+#hb-detail-layer .lbl{font-size:11.5px;margin:2px 2px 0;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hb-detail-layer .hb-clip-panel{margin:3px 2px 0;padding:6px 10px}
+#hb-detail-layer .hb-clip-panel .hb-detail{margin:0}
+#hb-detail-layer .hb-clip-panel .hb-buttons{margin:0 0 4px;gap:4px}
+#hb-detail-layer .hb-clip-panel .hb-buttons button{min-height:30px;padding:2px 9px;font-size:12px}
+#hb-detail-layer .hb-clip-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 10px;font-size:11.5px}
+#hb-detail-layer .rail .hb-clip-facts{grid-template-columns:1fr}
+#hb-detail-layer .hb-clip-facts .row{padding:2px 0;gap:4px}
+#hb-detail-layer .hb-clip-history h3{font-size:12.5px;margin:4px 0 2px}
+#hb-detail-layer .hb-clip-panel .hb-detail details{padding:6px 8px;margin:4px 0 0}
 </style></head><body><div id="app"><div id="load"><img src="hbl-192.png" alt=""></div></div>
 <script>
 'use strict';
@@ -1365,7 +1438,231 @@ const hbView=it=>V.hbItem===it.id?V.hbView:it.hb.default;
 const hbActive=()=>D.status?.agent==='hb-library';
 const hbTime=seconds=>seconds?new Date(seconds*1000).toLocaleString('ko-KR'):'확인된 기록 없음';
 const hbRows=rows=>Object.entries(rows).map(([key,val])=>`<div class="row"><b>${esc(key)}</b><span>${esc(val==null||val===''?'확인 필요':val)}</span></div>`).join('');
-const hbTypes=new Set(['pf_add','pf_remove','verify','memo','extract','hb_verdict','hb_approve','hb_sample_answer','hb_hint_answer','hb_design_request','hb_voice_error','hb_atlas_preferences']);
+const hbTypes=new Set(['pf_add','pf_remove','verify','memo','extract','hb_verdict','hb_approve','hb_sample_answer','hb_hint_answer','hb_design_request','hb_voice_error','hb_atlas_preferences','hb_img_search']);
+// ---------- SigLIP2 그림 검색 (BUILD 76 · R2 BUILD 78 · R3 BUILD 79 · R4 BUILD 80 · R5 BUILD 81 · R6 BUILD 82 · R7 BUILD 83) ----------
+const IMG_SEARCH_ENABLED=false;
+const HB_IMG_MAX_WAIT_MS=180000;
+const HB_GAME_SHORT_NAMES={mhwilds:'몬헌 와일즈',ff7r:'FF7 리버스'};
+const HB_CHAR_ROLES={
+ player:{label:'플레이어',cls:'player'},
+ npc:{label:'NPC',cls:'npc'},
+ enemy:{label:'적',cls:'enemy'},
+};
+function hbGameShort(key){
+ const id=String(key||'').trim();
+ if(!id)return '미분류';
+ return HB_GAME_SHORT_NAMES[id]||id;
+}
+function hbCharRole(kind){
+ const k=String(kind||'').trim().toLowerCase();
+ return HB_CHAR_ROLES[k]||{label:'미분류',cls:'unknown'};
+}
+function hbCardMetaHTML(card,withRole=false){
+ const game=hbGameShort(card?.game);
+ if(!withRole)return `<div class="atlas-card-meta"><span class="atlas-card-game">${esc(game)}</span></div>`;
+ const role=hbCharRole(card?.kind);
+ return `<div class="atlas-card-meta"><span class="atlas-card-game">${esc(game)}</span><span class="atlas-card-sep" aria-hidden="true">·</span><span class="atlas-role-chip atlas-role-${esc(role.cls)}">${esc(role.label)}</span></div>`;
+}
+const hbImgSearch={
+ active:false,scope:'all',query:'',reqId:'',pending:false,error:'',device:'',elapsedMs:0,
+ results:[],byKind:{character:[],weapon:[],motion:[]},pollTimer:0,pollTimers:new Map(),deadlineTimers:new Map(),pollCount:0,startedAt:0,
+ studioQuery:{cards:'',weapons:''},studioRank:{cards:null,weapons:null},studioMeta:{cards:'',weapons:''}
+};
+function hbImgExpired(startedAt=hbImgSearch.startedAt){
+ return Boolean(startedAt)&&Date.now()-startedAt>=HB_IMG_MAX_WAIT_MS;
+}
+function hbImgSearchOnline(){
+ if(typeof navigator!=='undefined'&&navigator.onLine===false)return false;
+ const st=D.status;
+ if(!hbActive()||D.unresponsive||!st||!st.time)return false;
+ return (Date.now()/1000-st.time)<=300;
+}
+function hbImgClearPollTimer(targetReqId){
+ if(!targetReqId)return;
+ const tm=hbImgSearch.pollTimers.get(targetReqId);
+ if(tm){clearTimeout(tm);hbImgSearch.pollTimers.delete(targetReqId)}
+ if(hbImgSearch.reqId===targetReqId)hbImgSearch.pollTimer=0;
+}
+function hbImgStopPoll(targetReqId){
+ if(targetReqId){
+  hbImgClearPollTimer(targetReqId);
+  const dm=hbImgSearch.deadlineTimers.get(targetReqId);
+  if(dm){clearTimeout(dm);hbImgSearch.deadlineTimers.delete(targetReqId)}
+  return;
+ }
+ for(const tm of hbImgSearch.pollTimers.values())clearTimeout(tm);
+ hbImgSearch.pollTimers.clear();
+ for(const dm of hbImgSearch.deadlineTimers.values())clearTimeout(dm);
+ hbImgSearch.deadlineTimers.clear();
+ hbImgSearch.pollTimer=0;hbImgSearch.pollCount=0;
+}
+function hbImgInvalidate(scope='all'){
+ if(scope==='all'||hbImgSearch.scope===scope){
+  hbImgStopPoll();
+  hbImgSearch.reqId='';
+  hbImgSearch.pending=false;
+  hbImgSearch.startedAt=0;
+  if(scope==='all'){hbImgSearch.active=false;hbImgSearch.error=''}
+ }
+}
+function hbImgSearchClear(scope='all'){
+ hbImgInvalidate(scope);
+ if(scope==='character'){hbImgSearch.studioQuery.cards='';hbImgSearch.studioRank.cards=null;hbImgSearch.studioMeta.cards='';if(studioStage()&&studioState.tab==='cards')studioRender();return}
+ if(scope==='weapon'){hbImgSearch.studioQuery.weapons='';hbImgSearch.studioRank.weapons=null;hbImgSearch.studioMeta.weapons='';if(studioStage()&&studioState.tab==='weapons')studioRender();return}
+ hbImgSearch.active=false;hbImgSearch.pending=false;hbImgSearch.error='';hbImgSearch.reqId='';hbImgSearch.query='';hbImgSearch.startedAt=0;
+ hbImgSearch.results=[];hbImgSearch.byKind={character:[],weapon:[],motion:[]};
+ V._kept=0;render();
+}
+function hbImgSearchFail(reqId,reasonMsg){
+ if(!reqId||!hbImgSearch.pending||hbImgSearch.reqId!==reqId)return false;
+ const scope=hbImgSearch.scope;
+ hbImgStopPoll(reqId);
+ hbImgSearch.pending=false;hbImgSearch.active=false;hbImgSearch.reqId='';hbImgSearch.startedAt=0;
+ const raw=String(reasonMsg||'').trim();
+ const msg=raw?(raw.includes('이름·태그 검색')?raw:`${raw} · 기존 이름·태그 검색으로 표시합니다`):'그림 검색 실패 · 기존 이름·태그 검색으로 표시합니다';
+ if(scope==='character'){hbImgSearch.studioMeta.cards=msg;if(studioStage()&&studioState.tab==='cards')studioRender();return true}
+ if(scope==='weapon'){hbImgSearch.studioMeta.weapons=msg;if(studioStage()&&studioState.tab==='weapons')studioRender();return true}
+ hbImgSearch.error=msg;V._kept=0;render();
+ return true;
+}
+function hbImgSearchApply(rec){
+ if(!IMG_SEARCH_ENABLED)return false;
+ if(!rec||!hbImgSearch.reqId||!hbImgSearch.pending||rec.id!==hbImgSearch.reqId)return false;
+ if(hbImgExpired()){hbImgSearchFail(rec.id,'그림 검색 대기 시간 초과');return false}
+ hbImgStopPoll(rec.id);
+ hbImgSearch.pending=false;hbImgSearch.error='';hbImgSearch.startedAt=0;
+ hbImgSearch.device=rec.device||'';hbImgSearch.elapsedMs=Number(rec.elapsed_ms||0);
+ const rows=Array.isArray(rec.results)?rec.results:[];
+ hbImgSearch.results=rows;
+ hbImgSearch.byKind={
+  character:rows.filter(r=>r.kind==='character'),
+  weapon:rows.filter(r=>r.kind==='weapon'),
+  motion:rows.filter(r=>r.kind==='motion')
+ };
+ const metaText=`그림 검색 · ${rows.length}건${hbImgSearch.elapsedMs?` (${Math.round(hbImgSearch.elapsedMs)}ms${hbImgSearch.device?' · '+hbImgSearch.device:''})`:''}`;
+ if(rec.scope==='character'){
+  hbImgSearch.studioQuery.cards=rec.query||'';
+  hbImgSearch.studioRank.cards=new Map(hbImgSearch.byKind.character.map((r,i)=>[r.id,i]));
+  hbImgSearch.studioMeta.cards=metaText;
+  if(studioStage()&&studioState.tab==='cards')studioRender();
+  return true;
+ }
+ if(rec.scope==='weapon'){
+  hbImgSearch.studioQuery.weapons=rec.query||'';
+  hbImgSearch.studioRank.weapons=new Map(hbImgSearch.byKind.weapon.map((r,i)=>[r.id,i]));
+  hbImgSearch.studioMeta.weapons=metaText;
+  if(studioStage()&&studioState.tab==='weapons')studioRender();
+  return true;
+ }
+ hbImgSearch.active=true;hbImgSearch.query=rec.query||'';hbImgSearch.scope=rec.scope||'all';
+ V._kept=0;render();
+ return true;
+}
+function hbImgSearchSyncStatus(st){
+ if(!IMG_SEARCH_ENABLED)return;
+ const reqId=hbImgSearch.reqId;
+ if(!reqId||!hbImgSearch.pending)return;
+ if(hbImgExpired()){hbImgSearchFail(reqId,'그림 검색 대기 시간 초과');return}
+ const rec=st?.img_search?.results?.[reqId];
+ if(rec){hbImgSearchApply(rec);return}
+ const applied=Array.isArray(st?.applied)?st.applied:[];
+ const receipt=applied.find(r=>r&&r.id===reqId&&r.ok===false);
+ if(receipt)hbImgSearchFail(reqId,receipt.msg||'그림 검색 실패');
+}
+async function hbImgSearchStart(rawQuery,scope='all'){
+ const query=String(rawQuery||'').trim();
+ if(!query){hbImgSearchClear(scope);return}
+ if(!IMG_SEARCH_ENABLED){
+  hbImgInvalidate('all');
+  if(scope==='character'){hbImgSearch.studioQuery.cards=query;hbImgSearch.studioRank.cards=null;hbImgSearch.studioMeta.cards='';if(studioStage()&&studioState.tab==='cards')atlasApplyFilter();return}
+  if(scope==='weapon'){hbImgSearch.studioQuery.weapons=query;hbImgSearch.studioRank.weapons=null;hbImgSearch.studioMeta.weapons='';if(studioStage()&&studioState.tab==='weapons')weaponFilter();return}
+  S.text=query;hbImgSearch.active=false;V._kept=0;save();render();return;
+ }
+ hbImgInvalidate('all');
+ if(scope==='character'){hbImgSearch.studioQuery.cards=query;hbImgSearch.studioRank.cards=null;hbImgSearch.studioMeta.cards=''}
+ else if(scope==='weapon'){hbImgSearch.studioQuery.weapons=query;hbImgSearch.studioRank.weapons=null;hbImgSearch.studioMeta.weapons=''}
+ else{S.text=query;hbImgSearch.active=false;save()}
+ if(!hbImgSearchOnline()){
+  hbImgSearch.pending=false;hbImgSearch.active=false;hbImgSearch.reqId='';hbImgSearch.startedAt=0;
+  const msg='PC 오프라인 · 기존 이름·태그 검색으로 표시합니다';
+  if(scope==='character'){hbImgSearch.studioMeta.cards=msg;if(studioStage()&&studioState.tab==='cards')studioRender();return}
+  if(scope==='weapon'){hbImgSearch.studioMeta.weapons=msg;if(studioStage()&&studioState.tab==='weapons')studioRender();return}
+  hbImgSearch.error=msg;V._kept=0;render();return;
+ }
+ const now=Date.now();
+ const action={id:'is'+now.toString(36)+Math.random().toString(36).slice(2,6),type:'hb_img_search',query,scope,limit:60,t:now,expires_at:now+HB_IMG_MAX_WAIT_MS};
+ const reqId=action.id;
+ hbImgSearch.reqId=reqId;hbImgSearch.query=query;hbImgSearch.scope=scope;
+ hbImgSearch.pending=true;hbImgSearch.error='';hbImgSearch.startedAt=now;
+ const deadlineTimer=setTimeout(()=>{
+  if(hbImgSearch.deadlineTimers.get(reqId)===deadlineTimer)hbImgSearch.deadlineTimers.delete(reqId);
+  if(!hbImgSearch.pending||hbImgSearch.reqId!==reqId)return;
+  hbImgSearchFail(reqId,'그림 검색 대기 시간 초과');
+ },HB_IMG_MAX_WAIT_MS);
+ hbImgSearch.deadlineTimers.set(reqId,deadlineTimer);
+ const waitMsg='그림 검색 중 · 글자 검색 먼저 표시';
+ if(scope==='character'){hbImgSearch.studioMeta.cards=waitMsg;if(studioStage()&&studioState.tab==='cards')studioRender()}
+ else if(scope==='weapon'){hbImgSearch.studioMeta.weapons=waitMsg;if(studioStage()&&studioState.tab==='weapons')studioRender()}
+ else{V._kept=0;render()}
+ try{
+  await B.send(action);
+ }catch(e){
+  if(hbImgSearch.reqId!==reqId||!hbImgSearch.pending)return;
+  hbImgSearchFail(reqId,'PC 연결 실패');
+  return;
+ }
+ if(hbImgSearch.reqId!==reqId||!hbImgSearch.pending)return;
+ if(hbImgExpired()){hbImgSearchFail(reqId,'그림 검색 대기 시간 초과');return}
+ hbImgSearch.pollCount=0;
+ const scheduleNext=()=>{
+  if(!hbImgSearch.pending||hbImgSearch.reqId!==reqId){hbImgStopPoll(reqId);return}
+  const elapsed=Date.now()-hbImgSearch.startedAt;
+  if(elapsed>=HB_IMG_MAX_WAIT_MS){hbImgSearchFail(reqId,'그림 검색 대기 시간 초과');return}
+  const remaining=HB_IMG_MAX_WAIT_MS-elapsed;
+  const delay=Math.min(remaining,elapsed<20000?1200:elapsed<120000?2500:5000);
+  hbImgClearPollTimer(reqId);
+  const timer=setTimeout(async()=>{
+   if(hbImgSearch.pollTimers.get(reqId)===timer)hbImgSearch.pollTimers.delete(reqId);
+   if(!hbImgSearch.pending||hbImgSearch.reqId!==reqId)return;
+   if(hbImgExpired()){hbImgSearchFail(reqId,'그림 검색 대기 시간 초과');return}
+   hbImgSearch.pollCount++;
+   await refresh(false).catch(()=>{});
+   if(!hbImgSearch.pending||hbImgSearch.reqId!==reqId)return;
+   if(!hbImgSearchOnline()){hbImgSearchFail(reqId,'PC 응답 없음');return}
+   if(hbImgExpired()){hbImgSearchFail(reqId,'그림 검색 대기 시간 초과');return}
+   scheduleNext();
+  },delay);
+  hbImgSearch.pollTimers.set(reqId,timer);
+  hbImgSearch.pollTimer=timer;
+ };
+ scheduleNext();
+ refresh(false).catch(()=>{});
+}
+function hbImgSearchBarHTML(where){
+ if(!IMG_SEARCH_ENABLED)return '';
+ if(where==='cards'){
+  const msg=hbImgSearch.studioMeta.cards;
+  if(!msg&&!hbImgSearch.studioQuery.cards)return '';
+  return msg?`<div class="hb-img-bar" role="status"><span class="hb-img-msg">${esc(msg)}</span>${hbImgSearch.studioRank.cards||hbImgSearch.studioQuery.cards?'<button type="button" data-img-clear="character">초기화</button>':''}</div>`:'';
+ }
+ if(where==='weapons'){
+  const msg=hbImgSearch.studioMeta.weapons;
+  if(!msg&&!hbImgSearch.studioQuery.weapons)return '';
+  return msg?`<div class="hb-img-bar" role="status"><span class="hb-img-msg">${esc(msg)}</span>${hbImgSearch.studioRank.weapons||hbImgSearch.studioQuery.weapons?'<button type="button" data-img-clear="weapon">초기화</button>':''}</div>`:'';
+ }
+ const libPending=hbImgSearch.pending&&hbImgSearch.scope==='all';
+ if(!libPending&&!hbImgSearch.active&&!hbImgSearch.error)return '';
+ if(libPending)return `<div class="hb-img-bar" role="status"><span class="hb-img-msg">그림 검색 중 · "${esc(hbImgSearch.query)}" (글자 검색 먼저 표시)</span><button type="button" data-img-clear="all">취소</button></div>`;
+ if(hbImgSearch.error)return `<div class="hb-img-bar" role="status"><span class="hb-img-msg">${esc(hbImgSearch.error)}</span><button type="button" data-img-clear="all">닫기</button></div>`;
+ const cN=hbImgSearch.byKind.character.length,wN=hbImgSearch.byKind.weapon.length,mN=hbImgSearch.byKind.motion.length;
+ return `<div class="hb-img-bar" role="status"><span class="hb-img-msg">그림 검색 · "${esc(hbImgSearch.query)}" (${Math.round(hbImgSearch.elapsedMs)}ms${hbImgSearch.device?' · '+hbImgSearch.device:''}) · 모션 ${mN}</span>${cN?`<button type="button" data-img-jump="cards">도감 ${cN}</button>`:''}${wN?`<button type="button" data-img-jump="weapons">무기 ${wN}</button>`:''}<button type="button" data-img-clear="all">해제</button></div>`;
+}
+function hbAtlasSearchHTML(scope,value,placeholder,textPlaceholder='이름 검색'){
+ if(!IMG_SEARCH_ENABLED){
+  return `<div class="hb-atlas-search"><input type="search" data-img-input="${esc(scope)}" aria-label="이름 검색" placeholder="${esc(textPlaceholder)}" value="${esc(value||'')}" enterkeyhint="search" autocomplete="off">${value?`<button type="button" data-img-clear="${esc(scope)}" aria-label="검색 초기화">✕</button>`:''}</div>`;
+ }
+ return `<div class="hb-atlas-search"><input type="search" data-img-input="${esc(scope)}" aria-label="그림 검색" placeholder="${esc(placeholder)}" value="${esc(value||'')}" enterkeyhint="search" autocomplete="off"><button type="button" data-img-go="${esc(scope)}">그림 검색</button>${value?`<button type="button" data-img-clear="${esc(scope)}" aria-label="검색 초기화">✕</button>`:''}</div>`;
+}
 const hbValid=action=>hbTypes.has(action.type);
 const hbDefault=it=>it.hb?.views[it.hb.default];
 const hbPlan=()=>[D.status?.roadmap,D.cfg?.roadmap].find(p=>p&&Array.isArray(p.games));
@@ -1387,12 +1684,10 @@ function hbDetail(it){
  const motion=c.motion_class??(it.tags.includes('캐릭터 모션')?'캐릭터 모션':null);
  const aiTags=[...new Set([...(Array.isArray(c.ai_tags)?c.ai_tags:[]),...it.tags.filter(tag=>tag.startsWith('🤖')),
   ...(hbHintBundle(it)?.hints.map(hint=>hint.label)||[])])];
- return `<section class="hb-detail"><nav class="hb-buttons" aria-label="재생판">${Object.keys(hbLabels).filter(key=>c.views[key]).map(key=>`<button data-hb-view="${key}" aria-pressed="${key===view}">${key==='follow'?'카메라 따라가기':key==='fixed'?'카메라 고정':hbLabels[key]}</button>`).join('')}</nav>${c.views.follow?'<p class="hb-view-explanation">카메라 따라가기는 인물이 움직일 때 카메라도 따라갑니다.</p>':''}${studioComboLink(it.id)}
+ return `<section class="hb-detail"><nav class="hb-buttons" aria-label="재생판">${Object.keys(hbLabels).filter(key=>c.views[key]).map(key=>`<button data-hb-view="${key}" aria-pressed="${key===view}">${key==='follow'?'카메라 따라가기':key==='fixed'?'카메라 고정':hbLabels[key]}</button>`).join('')}</nav>${studioComboLink(it.id)}
  ${view==='approx'?'<p class="hb-note">근사 영상 · 물리 재계산</p>':view==='unknown'?'<p class="hb-note">원본 키 근거 확인 필요</p>':''}
  <div class="hb-clip-facts">${hbRows({'게임':c.game_name,'캐릭터':character,'동작 분류':motion,'무기':weapon,'단계':!c.phase||c.phase==='확인 필요'?'확인 필요 · 수집 단계 미기록':c.phase,
-  '원본 프레임':frames,'영상 프레임':c.video_frames,'접지':contact,'부착':c.evidence.weapon_attachment,
-  ...(c.quality?.status==='partial'?{'검수 사유':hbReadableReasons(c.quality.reason)}:{}),
-  ...(c.quality?.reason_raw?{'원본 코드':c.quality.reason_raw}:{})})}</div>
+  '원본 프레임':frames,'영상 프레임':c.video_frames,'접지':contact,'부착':c.evidence.weapon_attachment})}</div>
  <div class="dtags" aria-label="태그">${it.tags.map(t=>`<span class="tg">${hbLabel(t)}</span>`).join('')}</div>
  ${aiTags.length?hbRows({'AI 태그':aiTags.join(' · ')}):''}
  ${it.ann?`<div class="ann">${esc(it.ann)}</div>`:''}
@@ -1820,8 +2115,10 @@ function hbListTop(){
  const hasHB=Object.keys(D.cfg.hb||{}).length>0;
  return `<div class="hb-topbar" data-hb-swipe="library"><span class="hb-brand">${hbIcon('library-big')}<span class="hb-brand-name">HB Library</span><span class="hb-compact-title">${title}</span></span><span id="hb-pc-slot">${liveHTML()}</span></div>
  <div class="hb-list-tools"><header class="hb-hero" data-hb-swipe="library"><h1>${title}</h1><p>${hbLibraryMeta(V.list)}</p>${hbSortButtonHTML('library')}</header>
- <div class="hb-search"><label class="srch">${hbIcon('search')}<input id="q" type="search" name="eg-search" aria-label="태그·이름 검색" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" data-lpignore="true" placeholder="태그·이름 검색" value="${esc(S.text)}"></label>
+ <div class="hb-search"><label class="srch">${hbIcon('search')}<input id="q" type="search" name="eg-search" aria-label="${IMG_SEARCH_ENABLED?'태그·이름·그림 검색':'태그·이름 검색'}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" data-lpignore="true" placeholder="${IMG_SEARCH_ENABLED?'태그·이름·그림 검색':'태그·이름 검색'}" value="${esc(S.text)}"></label>
+ ${IMG_SEARCH_ENABLED?`<button type="button" class="hb-img-btn" data-a="img-search" aria-label="SigLIP2 그림 검색" aria-pressed="${!!(hbImgSearch.active||hbImgSearch.pending)}" title="SigLIP2 그림 검색">${hbIcon('image')}<span>그림</span></button>`:''}
  <button type="button" class="hb-icon-btn" data-a="sort" aria-label="필터와 정렬" aria-expanded="${V.pop==='sort'}">${hbIcon('sliders-horizontal')}</button></div>
+ ${hbImgSearchBarHTML('library')}
  <div class="hb-refine" aria-label="검색 필터">${chip('태그','tag','tags',null)}${chip('1차 범위','target','scope1',!!S.scope1)}${hasHB?chip('HB 클립','video','hbfilter',S.tags.includes('HB Library')):''}${hasHB?chip('완전 통과만','check','hbfull',!!S.hbFull):''}${chip('내 메모','pencil','mynotes',!!S.myNotes)}<div id="hb-road-slot">${hbRoadSmall()}</div>${tags}</div></div>`;
 }
 
@@ -3700,7 +3997,17 @@ function atlasToggle(card,element,append=false){
 function atlasUpdateBadges(){document.querySelectorAll('[data-atlas-card]').forEach(el=>{const id=el.dataset.atlasCard,items=atlasPlan().items.filter(i=>i.char_id===id),badge=el.querySelector('.atlas-badge');badge.textContent=items.map(i=>i.element).join('·');badge.hidden=!items.length;el.querySelector('.atlas-star').hidden=!atlas.favorites.includes(id)})}
 function atlasUpdateDock(){const items=atlasPlan().items;studioStage()?.querySelectorAll('.atlas-dock').forEach(dock=>{dock.hidden=false;dock.querySelector('.atlas-plan-name').textContent=atlasPlan().name;dock.querySelector('.atlas-open-basket').textContent=items.length?`🧺 ${items.length}개 · `+items.map(i=>`${atlasCard(i.char_id)?.name||i.char_id}·${i.element}`).join(', '):'🧺 캐릭터 상세에서 마음에 드는 부위를 담아 보세요'})}
 function atlasRenderChips(card){const el=$('#atlas-detail-chips');if(el)el.innerHTML=atlasChips(card).map(e=>{const names=atlasMembers(card,e);return `<button type="button" data-atlas-element="${esc(e)}" aria-pressed="${atlasPlan().items.some(i=>i.char_id===card.id&&i.element===e)}">${esc(e)}${names?' ✓ '+esc(names):''}</button>`}).join('')}
-function atlasMatches(c,except=''){return Object.entries(atlasFilter).every(([group,value])=>group===except||group==='fav'&&atlas.favorites.includes(c.id)||group==='folder'&&(atlas.folders[value]||[]).includes(c.id)||group==='game'&&c.game===value||['category','sex','weapon','body_type'].includes(group)&&(c.filters?.[group]||'미확인')===value)}
+function atlasMatches(c,except=''){
+ const ok=Object.entries(atlasFilter).every(([group,value])=>group===except||group==='fav'&&atlas.favorites.includes(c.id)||group==='folder'&&(atlas.folders[value]||[]).includes(c.id)||group==='game'&&c.game===value||['category','sex','weapon','body_type'].includes(group)&&(c.filters?.[group]||'미확인')===value);
+ if(!ok)return false;
+ if(except)return true;
+ const rank=hbImgSearch.studioRank.cards;
+ if(rank)return rank.has(c.id);
+ const q=hbImgSearch.studioQuery.cards.trim().toLowerCase();
+ if(!q)return true;
+ const hay=[c.name,c.id,c.group,c.game,hbGameShort(c.game),c.kind,hbCharRole(c.kind).label,c.filters?.weapon,c.filters?.sex,c.filters?.category,c.filters?.body_type,...(c.elements||[])].filter(Boolean).join(' ').toLowerCase();
+ return hay.includes(q);
+}
 function atlasApplyFilter(){const root=studioStage();let count=0;root.querySelectorAll('[data-atlas-card]').forEach(el=>{const match=atlasMatches(atlasCard(el.dataset.atlasCard));el.hidden=!match;if(match)count++});root.querySelector('[data-atlas-count]').textContent=count+'명';root.querySelectorAll('[data-atlas-filter]').forEach(b=>{const group=b.dataset.atlasGroup,value=b.dataset.atlasValue,selected=group==='all'?!Object.keys(atlasFilter).length:atlasFilter[group]===value;b.setAttribute('aria-pressed',String(selected));if(group!=='all'){const n=atlasCards().filter(c=>atlasMatches(c,group)&&(group==='fav'?atlas.favorites.includes(c.id):group==='folder'?(atlas.folders[value]||[]).includes(c.id):group==='game'?c.game===value:(c.filters?.[group]||'미확인')===value)).length;b.textContent=b.dataset.atlasLabel+' · '+n}})}
 function atlasFilterLabel(group,value){
  if(group==='game')return studioGame(value);
@@ -3876,16 +4183,29 @@ function atlasReviewChip(card){const state=atlasReview(card);return state.passed
 function atlasReviewDot(card){const state=atlasReview(card);return state.passed?'':`<span class="atlas-review-dot" title="일부 통과" aria-label="일부 통과">!</span>`}
 let weaponType='',weaponSeries='';
 function weaponView(){
- const rows=hbSortList(weaponRows(),hbSortGet('weapons'),hbSortMetaWeapon),types=[...new Set(rows.map(x=>x.type))].sort(),series=[...new Set(rows.filter(x=>!weaponType||x.type===weaponType).map(x=>x.series).filter(Boolean))].sort();
+ const baseRows=hbSortList(weaponRows(),hbSortGet('weapons'),hbSortMetaWeapon),rank=hbImgSearch.studioRank.weapons;
+ const rows=rank?baseRows.slice().sort((a,b)=>(rank.has(a.id)?rank.get(a.id):1e9)-(rank.has(b.id)?rank.get(b.id):1e9)):baseRows;
+ const types=[...new Set(baseRows.map(x=>x.type))].sort(),series=[...new Set(baseRows.filter(x=>!weaponType||x.type===weaponType).map(x=>x.series).filter(Boolean))].sort();
  const options=(list,selected)=>list.map(v=>`<option value="${esc(v)}" ${selected===v?'selected':''}>${esc(weaponKinds[v]||v)}</option>`).join('');
- return `<div class="weapon-filters"><label>\uBB34\uAE30 \uC885\uB958 <select data-weapon-type><option value="">\uC804\uCCB4</option>${options(types,weaponType)}</select></label><label>\uC2DC\uB9AC\uC988 <select data-weapon-series><option value="">\uC804\uCCB4</option>${options(series,weaponSeries)}</select></label><span data-weapon-count></span>${hbSortButtonHTML('weapons')}</div><div class="studio-card-grid weapon-grid">${rows.map(card=>`<div class="atlas-card" data-weapon-card="${esc(card.id)}"><button type="button" class="atlas-card-main" data-weapon-open="${esc(card.id)}"><span class="atlas-picture">${card.solo?.file?`<img data-studio-file="${esc(card.solo.thumb?.file||card.solo.file)}" alt="">`:''}${card.held?.file?`<img data-studio-file="${esc(card.held.thumb?.file||card.held.file)}" alt="">`:card.held_preview?.file?`<span class="weapon-held-preview"><img data-studio-file="${esc(card.held_preview.thumb?.file||card.held_preview.file)}" alt=""></span>`:''}${hbFreshDot(card.updated_at)}${atlasReviewDot(card)}</span><div class="atlas-card-head"><strong>${esc(card.name)}</strong>${hbCardDateHTML(card.updated_at)}</div></button></div>`).join('')}</div>`;
+ return `${hbAtlasSearchHTML('weapon',hbImgSearch.studioQuery.weapons,'모습으로 그림 검색 (예: 황금빛, 푸른 수정)','무기 이름·시리즈 검색')}${hbImgSearchBarHTML('weapons')}<div class="weapon-filters"><label>\uBB34\uAE30 \uC885\uB958 <select data-weapon-type><option value="">\uC804\uCCB4</option>${options(types,weaponType)}</select></label><label>\uC2DC\uB9AC\uC988 <select data-weapon-series><option value="">\uC804\uCCB4</option>${options(series,weaponSeries)}</select></label><span data-weapon-count></span>${hbSortButtonHTML('weapons')}</div><div class="studio-card-grid weapon-grid">${rows.map(card=>`<div class="atlas-card" data-weapon-card="${esc(card.id)}"><button type="button" class="atlas-card-main" data-weapon-open="${esc(card.id)}"><span class="atlas-picture">${card.solo?.file?`<img data-studio-file="${esc(card.solo.thumb?.file||card.solo.file)}" alt="">`:''}${card.held?.file?`<img data-studio-file="${esc(card.held.thumb?.file||card.held.file)}" alt="">`:card.held_preview?.file?`<span class="weapon-held-preview"><img data-studio-file="${esc(card.held_preview.thumb?.file||card.held_preview.file)}" alt=""></span>`:''}${hbFreshDot(card.updated_at)}${atlasReviewDot(card)}</span><div class="atlas-card-head"><strong>${esc(card.name)}</strong>${hbCardDateHTML(card.updated_at)}</div>${hbCardMetaHTML(card,false)}</button></div>`).join('')}</div>`;
 }
-function weaponFilter(){let n=0;for(const el of studioStage().querySelectorAll('[data-weapon-card]')){const card=weaponRows().find(c=>c.id===el.dataset.weaponCard);el.hidden=!!(weaponType&&card.type!==weaponType||weaponSeries&&card.series!==weaponSeries);if(!el.hidden)n++}const count=studioStage().querySelector('[data-weapon-count]');if(count)count.textContent=n+'\uAC1C'}
-function weaponDetail(id){const card=weaponRows().find(c=>c.id===id);if(!card)return;const pane=document.createElement('div');pane.id='studio-lightbox';pane.className='weapon-detail';pane.innerHTML=`<header><strong>${esc(card.name)}</strong><button data-studio-action="dismiss" aria-label="\uB2EB\uAE30">\u2715</button></header><div class="weapon-photos">${card.solo?.file?`<span class="weapon-photo-slot"><img data-studio-file="${esc(card.solo.file)}" alt="">${hbMediaStampHTML(card.solo.media_updated_at||card.updated_at)}</span>`:''}${card.held?.file?`<span class="weapon-photo-slot"><img data-studio-file="${esc(card.held.file)}" alt="">${hbMediaStampHTML(card.held.media_updated_at||card.updated_at)}</span>`:card.held_preview?.file?`<span class="weapon-photo-slot weapon-held-preview"><img data-studio-file="${esc(card.held_preview.file)}" alt=""><b class="weapon-unapproved">일부 통과 · 검수 전 사진</b>${hbMediaStampHTML(card.held_preview.media_updated_at||card.updated_at)}</span>`:''}</div>${card.held_preview?.file&&!card.held?.file?`<p class="weapon-pending">오른쪽 사진은 검수용 미승인 사진입니다${card.held_preview.caption?' · '+esc(card.held_preview.caption):''}${card.held_reason?' · '+esc(card.held_reason):''}</p>`:''}<p>${esc(weaponKinds[card.type]||card.type)} \u00B7 ${esc(card.series)}</p>${hbUpdatedLine(card.updated_at)}${card.status==='approved'?'':`<p class="weapon-pending">\uC2B9\uC778 \uB300\uAE30</p>`}${card.notice?`<p class="weapon-notice">${esc(card.notice)}</p>`:''}${!card.held&&!card.held_preview&&card.held_reason?`<p>${esc(card.held_reason)}</p>`:''}`;studioStage().append(pane);studioAttachMedia(pane)}
+function weaponFilter(){
+ let n=0;const rank=hbImgSearch.studioRank.weapons,q=hbImgSearch.studioQuery.weapons.trim().toLowerCase();
+ for(const el of studioStage().querySelectorAll('[data-weapon-card]')){
+  const card=weaponRows().find(c=>c.id===el.dataset.weaponCard);
+  const byType=!(weaponType&&card.type!==weaponType||weaponSeries&&card.series!==weaponSeries);
+  const bySearch=rank?rank.has(card.id):(!q||`${card.name} ${card.series} ${weaponKinds[card.type]||card.type} ${card.game||''} ${hbGameShort(card.game)} ${card.id}`.toLowerCase().includes(q));
+  el.hidden=!(byType&&bySearch);
+  if(!el.hidden)n++;
+ }
+ const count=studioStage().querySelector('[data-weapon-count]');if(count)count.textContent=n+'\uAC1C';
+}
+function weaponDetail(id){const card=weaponRows().find(c=>c.id===id);if(!card)return;const wReasons=[];if(card.held_preview?.file&&!card.held?.file)wReasons.push(`오른쪽 사진은 검수용 미승인 사진입니다${card.held_preview.caption?' · '+card.held_preview.caption:''}${card.held_reason?' · '+card.held_reason:''}`);else if(!card.held&&!card.held_preview&&card.held_reason)wReasons.push(card.held_reason);const hasReason=wReasons.length||card.notice;const chipLabel=card.held_preview?.file&&!card.held?.file?'일부 통과':card.status!=='approved'?'승인 대기':hasReason?'안내':'';const pane=document.createElement('div');pane.id='studio-lightbox';pane.className='weapon-detail';pane.innerHTML=`<header><div class="atlas-detail-title"><strong>${esc(card.name)}</strong>${hbCardMetaHTML(card,false)}</div><button data-studio-action="dismiss" aria-label="\uB2EB\uAE30">\u2715</button></header><div class="weapon-photos">${card.solo?.file?`<span class="weapon-photo-slot"><img data-studio-file="${esc(card.solo.file)}" alt="">${hbMediaStampHTML(card.solo.media_updated_at||card.updated_at)}</span>`:''}${card.held?.file?`<span class="weapon-photo-slot"><img data-studio-file="${esc(card.held.file)}" alt="">${hbMediaStampHTML(card.held.media_updated_at||card.updated_at)}</span>`:card.held_preview?.file?`<span class="weapon-photo-slot weapon-held-preview"><img data-studio-file="${esc(card.held_preview.file)}" alt=""><b class="weapon-unapproved">일부 통과 · 검수 전 사진</b>${hbMediaStampHTML(card.held_preview.media_updated_at||card.updated_at)}</span>`:''}</div><div class="weapon-meta-row"><span class="weapon-meta-text">${esc(weaponKinds[card.type]||card.type)} \u00B7 ${esc(card.series)}</span>${chipLabel?`<button type="button" class="atlas-review-chip${card.status==='approved'?'':' weapon-pending'}" data-atlas-review aria-expanded="false">${chipLabel}</button>`:''}</div>${hasReason?`<div class="atlas-review-reason atlas-detail-review" hidden>${wReasons.map(r=>`<p>${esc(r)}</p>`).join('')}${card.notice?`<p class="weapon-notice">${esc(card.notice)}</p>`:''}</div>`:''}`;studioStage().append(pane);studioAttachMedia(pane)}
 
 function studioCardView(){
- const cards=hbSortList(studioCards(),hbSortGet('cards'),hbSortMetaCard);
- return `${atlasFilters()}${cards.length?`<div class="studio-card-grid" style="--atlas-cols:${atlasCols()}">${cards.map(card=>{const pic=atlasListAsset(card);return `<div class="atlas-card studio-character" data-atlas-card="${esc(card.id)}"><button type="button" class="atlas-card-main" data-atlas-open="${esc(card.id)}"><span class="atlas-picture">${pic?`<img class="atlas-solo" data-studio-file="${esc(pic.file)}" alt="${esc(card.name)}">`:''}${hbFreshDot(card.updated_at)}${atlasReviewDot(card)}<span class="atlas-star" hidden>★</span><span class="atlas-badge" hidden></span></span><div class="atlas-card-head"><strong>${esc(card.name)}</strong>${hbCardDateHTML(card.updated_at)}</div></button></div>`}).join('')}</div>`:'<p class="studio-empty">캐릭터 도감 자료 동기화 대기</p>'}`;
+ const baseCards=hbSortList(studioCards(),hbSortGet('cards'),hbSortMetaCard),rank=hbImgSearch.studioRank.cards;
+ const cards=rank?baseCards.slice().sort((a,b)=>(rank.has(a.id)?rank.get(a.id):1e9)-(rank.has(b.id)?rank.get(b.id):1e9)):baseCards;
+ return `${hbAtlasSearchHTML('character',hbImgSearch.studioQuery.cards,'모습으로 그림 검색 (예: 붉은 갑옷, 투구)','캐릭터 이름·요소 검색')}${hbImgSearchBarHTML('cards')}${atlasFilters()}${cards.length?`<div class="studio-card-grid" style="--atlas-cols:${atlasCols()}">${cards.map(card=>{const pic=atlasListAsset(card);return `<div class="atlas-card studio-character" data-atlas-card="${esc(card.id)}"><button type="button" class="atlas-card-main" data-atlas-open="${esc(card.id)}"><span class="atlas-picture">${pic?`<img class="atlas-solo" data-studio-file="${esc(pic.file)}" alt="${esc(card.name)}">`:''}${hbFreshDot(card.updated_at)}${atlasReviewDot(card)}<span class="atlas-star" hidden>★</span><span class="atlas-badge" hidden></span></span><div class="atlas-card-head"><strong>${esc(card.name)}</strong>${hbCardDateHTML(card.updated_at)}</div>${hbCardMetaHTML(card,true)}</button></div>`}).join('')}</div>`:'<p class="studio-empty">캐릭터 도감 자료 동기화 대기</p>'}`;
 }
 
 function studioDock(){
@@ -3957,7 +4277,7 @@ function atlasDetail(id,index=0){
  const photoUpdated=photo?.media_updated_at||card.updated_at;
  const rev=atlasReview(card);
  const pane=document.createElement('div');pane.id='studio-lightbox';pane.className='atlas-detail';pane.setAttribute('role','dialog');pane.setAttribute('aria-label',card.name+' 상세');
- pane.innerHTML=`<header><button data-atlas-action="close-detail" aria-label="상세 닫기">✕</button><strong>${esc(card.name)}</strong><button data-atlas-action="favorite">${atlas.favorites.includes(id)?'★':'☆'}</button><button data-atlas-action="folders">폴더</button></header><div class="atlas-stage" data-atlas-photo-id="${esc(photo?.id||'')}"><img class="atlas-preview" alt=""><img class="atlas-original" ${photo?.file?`data-studio-file="${esc(atlasView(photo).file)}"`:''} alt="${esc(photo?.label||'사진 준비 중')}"><button data-sample-toggle="0" aria-label="사진 확대 및 이동"></button>${hbMediaStampHTML(photoUpdated)}</div><div class="atlas-navrow"><button data-atlas-action="prev-photo" aria-label="이전 그림">‹</button><span class="atlas-nav-center">${photo?.shortLabel?`<span class="atlas-slide-label">${esc(photo.shortLabel)}</span>`:''}<span class="atlas-dots" aria-label="${photos.length?atlasImageIndex+1:0} / ${photos.length}">${photos.map((_,i)=>i===atlasImageIndex?'●':'○').join(' ')}</span></span><button data-atlas-action="next-photo" aria-label="다음 그림">›</button></div><div class="atlas-meta"><button class="atlas-nav" data-atlas-action="prev-card">↑ 이전</button><small>${esc(studioGame(card.game))} · ${esc(card.filters?.category||card.group||'미확인')}</small><button class="atlas-nav" data-atlas-action="next-card">다음 ↓</button></div>${rev.passed?'':`<p class="atlas-detail-review"><strong>일부 통과</strong> · ${esc(rev.reason)}</p>`}${hbUpdatedLine(photoUpdated)}<div class="atlas-chips" id="atlas-detail-chips"></div><details><summary>캐릭터 시트 · 출처</summary>${Object.entries(card.summary||{}).filter(([,v])=>v).map(([k,v])=>`<p>${esc(k)}: ${esc(v)}</p>`).join('')||'<p>확인된 정보 없음</p>'}</details><div class="atlas-dock"><button class="atlas-plan-name" data-atlas-action="basket"></button><button class="atlas-open-basket" data-atlas-action="basket"></button></div>`;
+ pane.innerHTML=`<header><button data-atlas-action="close-detail" aria-label="상세 닫기">✕</button><div class="atlas-detail-title"><strong>${esc(card.name)}</strong>${hbCardMetaHTML(card,true)}</div><button data-atlas-action="favorite">${atlas.favorites.includes(id)?'★':'☆'}</button><button data-atlas-action="folders">폴더</button></header><div class="atlas-stage" data-atlas-photo-id="${esc(photo?.id||'')}"><img class="atlas-preview" alt=""><img class="atlas-original" ${photo?.file?`data-studio-file="${esc(atlasView(photo).file)}"`:''} alt="${esc(photo?.label||'사진 준비 중')}"><button data-sample-toggle="0" aria-label="사진 확대 및 이동"></button>${hbMediaStampHTML(photoUpdated)}</div><div class="atlas-navrow"><button class="atlas-nav" data-atlas-action="prev-card" aria-label="이전 캐릭터">↑</button><button data-atlas-action="prev-photo" aria-label="이전 그림">‹</button><span class="atlas-nav-center">${photo?.shortLabel?`<span class="atlas-slide-label">${esc(photo.shortLabel)}</span>`:''}<span class="atlas-dots" aria-label="${photos.length?atlasImageIndex+1:0} / ${photos.length}">${photos.map((_,i)=>i===atlasImageIndex?'●':'○').join(' ')}</span><small class="atlas-meta-text">${esc(card.filters?.category||card.group||'미확인')}</small>${rev.passed?'':`<button type="button" class="atlas-review-chip" data-atlas-review aria-expanded="false">일부 통과</button>`}</span><button data-atlas-action="next-photo" aria-label="다음 그림">›</button><button class="atlas-nav" data-atlas-action="next-card" aria-label="다음 캐릭터">↓</button></div>${rev.passed?'':`<p class="atlas-review-reason atlas-detail-review" hidden><strong>일부 통과</strong> · ${esc(rev.reason)}</p>`}<div class="atlas-chips" id="atlas-detail-chips"></div><details><summary>캐릭터 시트 · 출처</summary>${Object.entries(card.summary||{}).filter(([,v])=>v).map(([k,v])=>`<p>${esc(k)}: ${esc(v)}</p>`).join('')||'<p>확인된 정보 없음</p>'}</details><div class="atlas-dock"><button class="atlas-plan-name" data-atlas-action="basket"></button><button class="atlas-open-basket" data-atlas-action="basket"></button></div>`;
  studioStage().append(pane);atlasRenderChips(card);const photoEl=pane.querySelector('.atlas-original'),stageEl=pane.querySelector('.atlas-stage');if(atlasPreview(card,photo,stageEl,pane.querySelector('.atlas-preview')))stageEl.classList.add('atlas-has-preview');let fetched=false;const settle=()=>{if(fetched)return;fetched=true;atlasPrefetch(card,atlasImageIndex)};photoEl.addEventListener('load',()=>{photoEl.classList.add('loaded');stageEl.classList.add('atlas-ready');settle()});photoEl.addEventListener('error',settle);setTimeout(settle,4000);if(photo?.file)studioLoad(photoEl);else settle();
  const stage=pane.querySelector('.atlas-stage'),reset=document.createElement('button');reset.hidden=true;
  const state={picture:true,atlas:true,ready:true,panel:pane,stage,zoom:sampleZoomState(),views:[stage],videos:[photoEl],zoomReset:reset};studioState.poseZoom=state;
@@ -4073,6 +4393,13 @@ function studioOpenCombo(item,opener){
 
 function studioInput(event){
  const input=event.target;
+ if(input.hasAttribute('data-img-input')){
+  const sc=input.dataset.imgInput;
+  hbImgInvalidate(sc);
+  if(sc==='character'){hbImgSearch.studioQuery.cards=input.value;hbImgSearch.studioRank.cards=null;hbImgSearch.studioMeta.cards='';const bar=studioStage()?.querySelector('.hb-img-bar');if(bar)bar.remove();atlasApplyFilter()}
+  else if(sc==='weapon'){hbImgSearch.studioQuery.weapons=input.value;hbImgSearch.studioRank.weapons=null;hbImgSearch.studioMeta.weapons='';const bar=studioStage()?.querySelector('.hb-img-bar');if(bar)bar.remove();weaponFilter()}
+  return;
+ }
  if(input.hasAttribute('data-weapon-type')){weaponType=input.value;weaponSeries='';return studioRender()}
  if(input.hasAttribute('data-weapon-series')){weaponSeries=input.value;return weaponFilter()}
  if(input.hasAttribute('data-atlas-compare')){const index=Number(input.dataset.atlasCompare);if(input.checked&&!atlasCompareIds.includes(index)){if(atlasCompareIds.length>=3){input.checked=false;return}atlasCompareIds.push(index)}else if(!input.checked)atlasCompareIds=atlasCompareIds.filter(i=>i!==index);atlasBasket(true);return}
@@ -4103,7 +4430,9 @@ function studioDismiss(){
 function studioClick(event){
  const button=event.target.closest('button');if(!button||button.disabled)return;
  const data=button.dataset;
- if(data.atlasReview!==undefined){const reason=button.parentElement.querySelector('.atlas-review-reason');reason.hidden=!reason.hidden;button.setAttribute('aria-expanded',String(!reason.hidden));return}
+ if(data.imgGo){if(!IMG_SEARCH_ENABLED)return;const inp=studioStage()?.querySelector(`[data-img-input="${data.imgGo}"]`);return hbImgSearchStart(inp?inp.value:'',data.imgGo)}
+ if(data.imgClear){return hbImgSearchClear(data.imgClear)}
+ if(data.atlasReview!==undefined){const reason=button.parentElement.querySelector('.atlas-review-reason')||button.closest('#studio-lightbox,#hb-detail-layer')?.querySelector('.atlas-review-reason');if(reason){reason.hidden=!reason.hidden;button.setAttribute('aria-expanded',String(!reason.hidden))}return}
  if(data.weaponOpen)return weaponDetail(data.weaponOpen);
  if(atlasLong){atlasLong=false;if(data.atlasOpen||data.atlasElement)return}
  if(data.atlasOpen)return atlasDetail(data.atlasOpen);
@@ -4177,7 +4506,7 @@ function studioRefresh(){
 }
 
 const studioStates={done:'완료',doing:'진행 중',todo:'아직',missing:'누락',unsupported:'미지원'};
-function studioGame(key){return hbPlan()?.games.find(game=>game.id===key)?.name||key}
+function studioGame(key){return hbPlan()?.games.find(game=>game.id===key)?.name||HB_GAME_SHORT_NAMES[key]||key}
 
 function studioProgress(entry){
  if(!Number.isInteger(entry.total))return `${Number.isInteger(entry.n)?hbNum(entry.n)+'개 · ':''}분모 미확인`;
@@ -4681,7 +5010,7 @@ function applyLocal(a,sign){const add=(a.type=='pf_add')==(sign>0);
  if(a.type=='memo'&&D.by[a.item]){const it=D.by[a.item],l=a.frame+'f '+a.text;if(sign>0)it.ann=(it.ann?it.ann+'\n':'')+l;else it.ann=it.ann.split('\n').filter(x=>x!=l).join('\n')}
  }
 // 새 버전 자동 적용: 켤 때·앱으로 돌아올 때·5분마다 확인 → 목록 화면에서 손 뗀 뒤 바로 새로 열림
-const BUILD=75,SHC=location.pathname.includes('/preview/')?'hb-preview-v5':'hb-shell-v5';
+const BUILD=83,SHC=location.pathname.includes('/preview/')?'hb-preview-v5':'hb-shell-v5';
 let hbReopened=false;
 let hbUpdateTimer=0;
 function hbApplyUpdate(){if(!updReady(true)){hbPullNotice('입력을 마친 뒤 새 버전을 적용합니다');return}location.replace(location.href)}
@@ -4732,9 +5061,12 @@ function compute(){let L=S.myNotes?D.items.filter(historyHasNote):D.items;const 
  if(S.folder=='recent'){const o=new Map(S.recent.map((id,i)=>[id,i]));L=L.filter(it=>o.has(it.id)).sort((a,b)=>o.get(a.id)-o.get(b.id))}
  if(S.tags.length)L=L.filter(it=>S.mode=='and'?S.tags.every(t=>it.tags.includes(t)):S.tags.some(t=>it.tags.includes(t)));
  if(S.not.length)L=L.filter(it=>!S.not.some(t=>it.tags.includes(t)));
- if(S.text){const q=S.text.toLowerCase();L=L.filter(it=>it.name.toLowerCase().includes(q))}
+ const useImgRank=hbImgSearch.active&&S.text&&S.text===hbImgSearch.query&&hbImgSearch.byKind.motion.length>0;
+ if(useImgRank){const rk=new Map(hbImgSearch.byKind.motion.map((r,i)=>[r.id,i]));L=L.filter(it=>rk.has(it.id))}
+ else if(S.text){const q=S.text.toLowerCase();L=L.filter(it=>it.name.toLowerCase().includes(q))}
  V.baseN=L.length;if(S.scope1)L=L.filter(it=>it._s1);
- if(S.folder!='recent'){
+ if(useImgRank){const rk=new Map(hbImgSearch.byKind.motion.map((r,i)=>[r.id,i]));L=L.slice().sort((a,b)=>(rk.get(a.id)??1e9)-(rk.get(b.id)??1e9))}
+ else if(S.folder!='recent'){
   if(S.sort==='dur'){L=L.slice().sort((a,b)=>(a.dur-b.dur)*S.dir)}
   else{L=hbSortList(L,hbSortGet('library'),hbSortMetaLibrary)}
  }
@@ -4884,12 +5216,14 @@ function renderTop(){
 
 function detailHTML(){const it=V.list[V.cur],wide=!narrow()&&!port();const fps=it.fps||0;
  const rail=it.hb?'':V.list.slice(Math.max(0,V.cur-1),V.cur+(wide?6:9)).map((x,k)=>{const i=Math.max(0,V.cur-1)+k;return `<div class="ri${i==V.cur?' cur':''}" data-go="${i}"><div class="th" ${thumbStyle(x)}></div><p>${esc(x.name)}</p></div>`}).join('');
- const info=it.hb?`<section class="hb-clip-panel" aria-label="클립 정보"><h3>클립 정보</h3>${hbDetail(it)}</section>`:'';
+ const info=it.hb?`<section class="hb-clip-panel" aria-label="클립 정보">${hbDetail(it)}</section>`:'';
  const pv=V.list[V.cur-1],nx=V.list[V.cur+1];
  const activeViewIso=it.hb?.views?.[hbDefault(it)]?.media_updated_at||it.hb?.media_updated_at||it.hb?.updated_at||it.hb?.updated||(it.added?it.added:null);
+ const mPartial=it.hb?.quality?.status==='partial';
+ const mReason=mPartial?[hbReadableReasons(it.hb.quality.reason),it.hb.quality.reason_raw].filter(Boolean).join(' · '):'';
  return `<div id="det"><div class="pgr" id="pgr">${pv?`<div class="th gh l" ${thumbStyle(pv)}></div>`:''}<div class="vid${V.flip?' flip':''}" id="vid"><div class="th ps" ${thumbStyle(it)}></div><button type="button" class="ib hb-icon-btn x" data-a="close" aria-label="상세 닫기">${hbIcon('x')}</button><span class="pg">${V.cur+1} / ${V.list.length}</span><div class="msg">불러오는 중…</div><span class="hb-play-feedback" aria-hidden="true"></span>${hbMediaStampHTML(activeViewIso,true)}</div>${nx?`<div class="th gh r" ${thumbStyle(nx)}></div>`:''}</div>
  ${isV(it)?`<div class="ctl">${hbRateHTML('data-a="rate"')}<button type="button" data-a="fb" aria-label="이전 프레임">−${fps?'1f':'1/30초'}</button><button type="button" data-a="ff" aria-label="다음 프레임">+${fps?'1f':'1/30초'}</button><button type="button" data-a="ab" class="${V.ab?'on':''}">${V.ab?(V.ab.b!=null?'A–B 해제':'끝점 지정'):'구간 반복'}</button><button type="button" data-a="flip" class="${V.flip?'on':''}">좌우 반전</button>${it.hb?'':'<button type="button" data-a="memo">메모</button>'}<span class="fr" id="fr"></span></div>`:''}
- <div class="dt"><div><h2>${esc(it.name)}</h2><p>${esc(sub(it))}${it.dur?' · '+(fps?Math.round(it.dur*fps)+'f @ '+fps+'fps':it.dur.toFixed(2)+'초'):''}${!it.hb&&pendOf(it.id)?' · PC 반영 대기':''}</p>${hbUpdatedLine(activeViewIso)}</div></div>
+ <div class="dt"><div><h2>${esc(it.name)}</h2><div class="dt-sub"><p>${esc(sub(it))}${it.dur?' · '+(fps?Math.round(it.dur*fps)+'f @ '+fps+'fps':it.dur.toFixed(2)+'초'):''}${!it.hb&&pendOf(it.id)?' · PC 반영 대기':''}</p>${mPartial?`<button type="button" class="atlas-review-chip" data-a="motion-review" aria-expanded="false">일부 통과</button>`:''}</div></div></div>${mPartial&&mReason?`<p class="atlas-review-reason atlas-detail-review" hidden><strong>일부 통과</strong> · ${esc(mReason)}</p>`:''}
  ${!it.hb?`<div class="dtags">${it.tags.map(t=>`<span class="tg" data-at="${esc(t)}">${hbLabel(t)}</span>`).join('')}</div>${it.ann?`<div class="ann">${esc(it.ann)}</div>`:''}<div id="memo"></div><div class="lbl">${it.folders.map(f=>esc(path(f).join(' › '))).join('<br>')}</div>`:''}
  ${wide?'':it.hb?info:`<div class="strip" aria-label="같은 목록의 클립">${rail}</div>`}</div>
  ${wide?`<div class="rail">${it.hb?info:`<h5>같은 목록 ${V.list.length}개</h5>${rail}`}</div>`:''}
@@ -5082,6 +5416,7 @@ document.addEventListener('click',e=>{
  if(a=='stat'){V.stat=true;V.drawer=false;V.pop='';return render()}if(a=='statx'){V.stat=false;return render()}
  if(a=='ok'){V.pop='';act({type:'verify',items:targets.map(t=>t.id),result:'맞음',reason:''},'검수: 맞음'+(targets.length>1?' · '+targets.length+'개':''));autoNext();return}
  if(a==='sort'){V.tagPicker=false;V.pop=V.pop===a?'':a;return render()}
+ if(a==='img-search'){if(!IMG_SEARCH_ENABLED)return;const q=$('#q');const val=(q?q.value:S.text||'').trim();if(!val){if(q)q.focus();return}return hbImgSearchStart(val,'all')}
  if(a=='rv'||a=='who'){V.pop=V.pop==a?'':a;return render()}
  if(a=='selx'){V.selm=false;V.sel.clear();return render()}if(a=='selall'){V.list.forEach(it=>V.sel.add(it.id));return render()}if(a=='selinv'){const n=new Set();V.list.forEach(it=>{if(!V.sel.has(it.id))n.add(it.id)});V.sel=n;return render()}
  if(a=='close'){return closeDetail()}
@@ -5093,6 +5428,7 @@ document.addEventListener('click',e=>{
  const v=document.querySelector('#vid video'),it=V.list[V.cur],step=it&&it.fps?1/it.fps:1/30;
  if(a=='rate'){hbRateNext();if(v)hbApplyRate(v);return}
  if((a=='fb'||a=='ff')&&v){v.pause();v.currentTime=Math.max(0,Math.min(v.duration,v.currentTime+(a=='ff'?step:-step)));return}
+ if(a=='motion-review'){const r=$('#hb-detail-layer .atlas-review-reason');if(r){r.hidden=!r.hidden;el.setAttribute('aria-expanded',String(!r.hidden))}return}
  if(a=='flip'){V.flip=!V.flip;$('#vid').classList.toggle('flip',V.flip);$('#vid').hbZoomRedraw?.();el.classList.toggle('on',V.flip);return}
  if(a=='ab'&&v){if(V.ab?.hint)hbHintClear();if(!V.ab)V.ab={a:v.currentTime,b:null};else if(V.ab.b==null){if(v.currentTime>V.ab.a+0.05)V.ab.b=v.currentTime}else V.ab=null;el.className=V.ab?'on':'';el.textContent=V.ab?(V.ab.b!=null?'A–B 해제':'B 지정'):'A–B 반복';return}
  if(a=='memo'&&v){
@@ -5108,11 +5444,18 @@ document.addEventListener('click',e=>{
   return
  }});
 // 검색 입력: 태그 추천 (앞에 - 를 붙이면 제외)
-document.addEventListener('input',e=>{if(e.target.id!='q')return;const raw=e.target.value,neg=raw.startsWith('-'),q=raw.replace(/^-/,'').trim().toLowerCase();document.querySelectorAll('.sug').forEach(x=>x.remove());if(!q)return;
+document.addEventListener('input',e=>{if(e.target.id!='q')return;if(hbImgSearch.scope==='all'&&(hbImgSearch.pending||hbImgSearch.active||hbImgSearch.error)){hbImgInvalidate('all');$('.hb-list-tools .hb-img-bar')?.remove();const btn=$('[data-a="img-search"]');if(btn)btn.setAttribute('aria-pressed','false')}const raw=e.target.value,neg=raw.startsWith('-'),q=raw.replace(/^-/,'').trim().toLowerCase();document.querySelectorAll('.sug').forEach(x=>x.remove());if(!q)return;
  const hit=[...hbTagCatalog()].filter(([t])=>t.toLowerCase().includes(q)&&!S.tags.includes(t)).sort((a,b)=>b[1]-a[1]).slice(0,8);const s=document.createElement('div');s.className='sug';
  s.innerHTML=hit.map(([t,n])=>`<div data-t="${esc(t)}">${neg?'제외: ':''}${hbLabel(t)}<span>${n}</span></div>`).join('')+`<div data-name="1">이름에 "${esc(raw)}" 포함<span>↵</span></div>`;$('.hb-search').appendChild(s);
- s.onclick=ev=>{const d=ev.target.closest('div[data-t],div[data-name]');if(!d)return;if(d.dataset.t)(neg?S.not:S.tags).push(d.dataset.t),S.text='';else S.text=raw;V._kept=0;save();render();ev.stopPropagation()}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#hb-sort-sheet')){e.preventDefault();return hbCloseSortSheet()}if(e.key==='Escape'&&(V.drawer||V.pop==='sort')&&!$('#hb-studio-lib')&&!$('#hb-samples')){e.preventDefault();return backOnce()}if(e.target.id==='q'&&e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){S.text=e.target.value.trim();V._kept=0;save();render()}});
+ s.onclick=ev=>{const d=ev.target.closest('div[data-t],div[data-name]');if(!d)return;hbImgInvalidate('all');if(d.dataset.t)(neg?S.not:S.tags).push(d.dataset.t),S.text='';else S.text=raw;V._kept=0;save();render();ev.stopPropagation()}});
+document.addEventListener('click',e=>{
+ const clr=e.target.closest('[data-img-clear]');if(clr&&!clr.closest('#hb-studio-lib')){e.preventDefault();hbImgSearchClear(clr.dataset.imgClear||'all');return}
+ const jmp=e.target.closest('[data-img-jump]');if(jmp){e.preventDefault();const target=jmp.dataset.imgJump;
+  if(target==='cards'){hbImgSearch.studioQuery.cards=hbImgSearch.query;hbImgSearch.studioRank.cards=new Map(hbImgSearch.byKind.character.map((r,i)=>[r.id,i]));hbImgSearch.studioMeta.cards=`그림 검색 · ${hbImgSearch.byKind.character.length}건 (${Math.round(hbImgSearch.elapsedMs)}ms)`;studioOpen('cards',jmp)}
+  else if(target==='weapons'){hbImgSearch.studioQuery.weapons=hbImgSearch.query;hbImgSearch.studioRank.weapons=new Map(hbImgSearch.byKind.weapon.map((r,i)=>[r.id,i]));hbImgSearch.studioMeta.weapons=`그림 검색 · ${hbImgSearch.byKind.weapon.length}건 (${Math.round(hbImgSearch.elapsedMs)}ms)`;studioOpen('weapons',jmp)}
+  return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#hb-sort-sheet')){e.preventDefault();return hbCloseSortSheet()}if(e.key==='Escape'&&(V.drawer||V.pop==='sort')&&!$('#hb-studio-lib')&&!$('#hb-samples')){e.preventDefault();return backOnce()}if(e.target.hasAttribute?.('data-img-input')&&e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();hbImgSearchStart(e.target.value,e.target.dataset.imgInput);return}if(e.target.id==='q'&&e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){hbImgInvalidate('all');S.text=e.target.value.trim();V._kept=0;save();render()}});
 // ---------- 추출 현황 ----------
 const gslug=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'').replace(/^the/,'');
 // ---------- 시작·주기 갱신 ----------
@@ -5127,7 +5470,7 @@ async function liveStatus(st){try{if(!DRV||!B.ids.root)return st;if(B.liveRoot!=
  if(B.liveId)return combineStatus(st,await B.get(B.liveId,'json'))}catch(e){B.liveId=undefined}return st}
 function hbRefreshChanges(oldIndex,newIndex,oldStatus,newStatus){const old=new Map((oldIndex?.items||[]).map(row=>[row[0],JSON.stringify(row)])),next=new Map((newIndex?.items||[]).map(row=>[row[0],JSON.stringify(row)])),changed=new Set();for(const id of new Set([...old.keys(),...next.keys()]))if(old.get(id)!==next.get(id))changed.add(id);for(const id of new Set([...Object.keys(oldIndex?.hb||{}),...Object.keys(newIndex?.hb||{})]))if(JSON.stringify(oldIndex?.hb?.[id]??null)!==JSON.stringify(newIndex?.hb?.[id]??null))changed.add(id);let count=changed.size;for(const key of new Set([...Object.keys(oldIndex||{}),...Object.keys(newIndex||{})]))if(!['time','items','hb'].includes(key)&&JSON.stringify(oldIndex?.[key]??null)!==JSON.stringify(newIndex?.[key]??null))count++;for(const key of new Set([...Object.keys(oldStatus||{}),...Object.keys(newStatus||{})]))if(!['time','scan_time','hb_time'].includes(key)&&JSON.stringify(oldStatus?.[key]??null)!==JSON.stringify(newStatus?.[key]??null))count++;return count}
 async function refresh(first,manual=false){try{const oldStatus=D.status,oldIndex=D.cfg;const pc=manual?await B.get(B.ids.status,'json'):await B.get(B.ids.status,'json').catch(()=>null);const st=await liveStatus(pc);if(manual&&!st)throw new Error('상태 없음');const newer=st&&(!D.status||st.time!=D.status.time);let fetchedIndex=null;
-  if(st){D.status=st;const dn=doneIds();sampleStatus(st);historyReceipt(st);studioReceipt(st);hbPruneHintAnswers(st);PEND=PEND.filter(a=>hbValid(a)&&!(dn.has(a.id)&&a.type.startsWith('hb_'))&&!sampleStored(st,a));LS.set('pend',PEND);D.live=true;if(WEB)LS.set('status',st)}
+  if(st){D.status=st;const dn=doneIds();sampleStatus(st);historyReceipt(st);studioReceipt(st);hbPruneHintAnswers(st);hbImgSearchSyncStatus(st);PEND=PEND.filter(a=>hbValid(a)&&!(dn.has(a.id)&&a.type.startsWith('hb_'))&&!sampleStored(st,a));LS.set('pend',PEND);D.live=true;if(WEB)LS.set('status',st)}
   D.unresponsive=!st;
   const quiet=V.view=='grid'&&!V.selm&&!V.pop&&(manual||!V.stat)&&!$('#hb-samples')&&!$('#hb-studio-lib')&&document.activeElement!==$('#q');
   if(first||!D.cfg||(newer&&st.scan_time&&st.scan_time*1>D.time-600&&quiet)){const ix=await B.get(B.ids.index,'json');fetchedIndex=ix;if(!D.cfg||ix.time!=D.time){if(WEB)CS.put('index',ix);
