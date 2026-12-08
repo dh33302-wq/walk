@@ -229,6 +229,7 @@ input{user-select:text;-webkit-user-select:text;font:inherit;color:var(--t1)}
 .hb-issue{border-top:1px solid var(--hb-line);padding:9px 0;color:var(--t1)}
 .hb-issue:last-child{padding-bottom:2px}.hb-issue-name{flex:1;overflow-wrap:anywhere}
 .hb-resume,.hb-empty,.hb-notice{margin:7px 0;color:var(--hb-muted);font-size:12px;line-height:1.45}
+.hb-anchor-warn{margin:4px 12px 0;padding:6px 10px;border-radius:8px;border:1px solid #b84a4a;background:#2b1212;color:#ffb4b4;font-size:12px;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hb-resume strong{color:var(--t1);margin-right:3px}
 .hb-issue-items li{break-inside:avoid;overflow-wrap:anywhere;padding:4px 0;font-size:12px;border-bottom:1px solid var(--hb-line)}
 .hb-issue-items small{color:var(--hb-muted)}
@@ -771,6 +772,7 @@ html.hb-keyboard-open #hb-samples :is(.sample-header,.sample-modes,.sample-trans
 #hb-studio-lib .atlas-review{padding:4px 10px 8px}#hb-studio-lib .atlas-review button{min-height:44px;border:0;background:transparent;color:#f1cc72;padding:2px 0;text-align:left}#hb-studio-lib .atlas-review button span{background:#3a2f16;border:1px solid #a78031;border-radius:999px;padding:3px 8px;font-size:11px}#hb-studio-lib .atlas-review-reason{display:block;color:#ddd1ad;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#hb-studio-lib .atlas-review-reason[hidden]{display:none}
 .motion-quality{display:inline-block;margin:3px 8px;padding:3px 8px;border:1px solid #a78031;border-radius:999px;background:#3a2f16;color:#f1cc72;font-size:11px}.motion-quality.unknown{border-color:#777;background:#303030;color:#e0e0e0}.motion-quality-reason{display:block;margin:0 8px;color:#ddd1ad;white-space:normal;overflow-wrap:anywhere;font-size:11px}
 .motion-quality.complete{border-color:#397d5c;background:#153929;color:#a8e9c4}
+.motion-quality.owner-confirmed{border-color:#4b7bb8;background:#172a42;color:#b8d7ff}
 .atlas-badge{position:absolute;top:9px;right:9px;background:#d4af37;color:#111;border-radius:8px;padding:2px 5px;font-size:11px}.atlas-star{position:absolute;top:9px;left:9px;color:#d4af37}
 #hb-studio-lib .atlas-dock{display:flex;align-items:center;gap:6px;padding:7px;background:#211b0b;border:1px solid #a48628;border-radius:12px;min-width:0}
 #hb-studio-lib .atlas-dock button{width:auto;min-width:44px;min-height:44px}.atlas-dock .atlas-open-basket{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
@@ -2143,13 +2145,22 @@ function hbLibraryMeta(list){
  return [folder,filter,count].filter(Boolean).map(hbLabel).join(' · ');
 }
 
+function hbAnchorWarning(){
+ const msg='검수 등록부가 설치 기록과 달라요';
+ if((D.status?.problems||[]).includes(msg))return msg;
+ const fails=hbPlan()?.failures||[];
+ if(fails.some(f=>f&&(f.kind==='anchor_mismatch'||f.reason===msg)))return msg;
+ return '';
+}
 function hbListTop(){
  const title=hbLabel(hbLibraryTitle());
  const chip=(label,icon,action,on)=>`<button type="button" class="hb-ui-chip" data-a="${action}" ${on==null?'':`aria-pressed="${on}"`}>${hbIcon(icon)}${label}</button>`;
  const tags=[...S.tags.filter(tag=>tag!=='HB Library').map(tag=>`<button type="button" class="hb-ui-chip" data-rt="${esc(tag)}" aria-label="${hbLabel(tag)} 태그 제거" aria-pressed="true">${hbLabel(tag)}${hbIcon('x')}</button>`),
   ...S.not.map(tag=>`<button type="button" class="hb-ui-chip is-excluded" data-rn="${esc(tag)}" aria-label="${hbLabel(tag)} 제외 해제">제외 ${hbLabel(tag)}${hbIcon('x')}</button>`)].join('');
  const hasHB=Object.keys(D.cfg.hb||{}).length>0;
+ const anchorWarn=hbAnchorWarning();
  return `<div class="hb-topbar" data-hb-swipe="library"><span class="hb-brand">${hbIcon('library-big')}<span class="hb-brand-name">HB Library</span><span class="hb-compact-title">${title}</span></span><span id="hb-pc-slot">${liveHTML()}</span></div>
+ ${anchorWarn?`<div class="hb-anchor-warn" role="alert">${esc(anchorWarn)}</div>`:''}
  <div class="hb-list-tools"><header class="hb-hero" data-hb-swipe="library"><h1>${title}</h1><p>${hbLibraryMeta(V.list)}</p>${hbSortButtonHTML('library')}</header>
  <div class="hb-search"><label class="srch">${hbIcon('search')}<input id="q" type="search" name="eg-search" aria-label="${IMG_SEARCH_ENABLED?'태그·이름·그림 검색':'태그·이름 검색'}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" data-lpignore="true" placeholder="${IMG_SEARCH_ENABLED?'태그·이름·그림 검색':'태그·이름 검색'}" value="${esc(S.text)}"></label>
  ${IMG_SEARCH_ENABLED?`<button type="button" class="hb-img-btn" data-a="img-search" aria-label="SigLIP2 그림 검색" aria-pressed="${!!(hbImgSearch.active||hbImgSearch.pending)}" title="SigLIP2 그림 검색">${hbIcon('image')}<span>그림</span></button>`:''}
@@ -5048,7 +5059,7 @@ function applyLocal(a,sign){const add=(a.type=='pf_add')==(sign>0);
  if(a.type=='memo'&&D.by[a.item]){const it=D.by[a.item],l=a.frame+'f '+a.text;if(sign>0)it.ann=(it.ann?it.ann+'\n':'')+l;else it.ann=it.ann.split('\n').filter(x=>x!=l).join('\n')}
  }
 // 새 버전 자동 적용: 켤 때·앱으로 돌아올 때·5분마다 확인 → 목록 화면에서 손 뗀 뒤 바로 새로 열림
-const BUILD=88,SHC=location.pathname.includes('/preview/')?'hb-preview-v5':'hb-shell-v5';
+const BUILD=100,SHC=location.pathname.includes('/preview/')?'hb-preview-v5':'hb-shell-v5';
 let hbReopened=false;
 let hbUpdateTimer=0;
 function hbApplyUpdate(){if(!updReady(true)){hbPullNotice('입력을 마친 뒤 새 버전을 적용합니다');return}location.replace(location.href)}
@@ -5168,7 +5179,7 @@ function cardHTML(it,i){const pf=it.folders.map(path).find(p=>p[0]&&p[0].startsW
  const badge=isV(it)?(pendOf(it.id)?hbIcon('clock'):'')+(v?hbIcon(v[0]==='맞음'?'check':'x'):'')+duration:'';
  const updatedIso=it.hb?.media_updated_at||it.hb?.updated_at||it.hb?.updated||(it.added?it.added:null);
  const fresh=hbFreshDot(updatedIso);
- return `<div class="cd${V.sel.has(it.id)?' sel':''}" data-i="${i}" data-item="${esc(it.id)}"><div class="th" ${thumbStyle(it)}>${fresh}${it.hb?`<span class="hb-placeholder">${hbDefault(it)?'썸네일 준비 중':'재생 영상 준비 중'}</span>`:''}<span class="ck">${hbIcon('check')}</span>${pf&&!V.selm?`<span class="pfb">${hbIcon('folder')}${hbLabel(pf[1])}</span>`:''}${isV(it)&&badge?`<span class="vd">${badge}</span>`:''}${it.mo?`<span class="mob">${hbIcon('check')}추출완료 ${it.mo}</span>`:''}${historyBadge(it)}<div class="sc"><b></b><u></u></div></div>${label?`<p class="hb-card-title"><span>${esc(title)}</span><b class="hb-card-badge">${esc(label)}</b></p>`:`<p>${esc(title)}</p>`}<div class="hb-card-subrow"><small>${hbLabel(sub(it))}</small>${hbCardDateHTML(updatedIso)}</div>${quality?(quality.passed?`<span class="motion-quality complete">검수 완료</span>`:quality.partial?`<span class="motion-quality">확인 필요</span><span class="motion-quality-reason">${esc(quality.reason)}</span>`:`<span class="motion-quality unknown">미검수</span>`):''}</div>`}
+ return `<div class="cd${V.sel.has(it.id)?' sel':''}" data-i="${i}" data-item="${esc(it.id)}"><div class="th" ${thumbStyle(it)}>${fresh}${it.hb?`<span class="hb-placeholder">${hbDefault(it)?'썸네일 준비 중':'재생 영상 준비 중'}</span>`:''}<span class="ck">${hbIcon('check')}</span>${pf&&!V.selm?`<span class="pfb">${hbIcon('folder')}${hbLabel(pf[1])}</span>`:''}${isV(it)&&badge?`<span class="vd">${badge}</span>`:''}${it.mo?`<span class="mob">${hbIcon('check')}추출완료 ${it.mo}</span>`:''}${historyBadge(it)}<div class="sc"><b></b><u></u></div></div>${label?`<p class="hb-card-title"><span>${esc(title)}</span><b class="hb-card-badge">${esc(label)}</b></p>`:`<p>${esc(title)}</p>`}<div class="hb-card-subrow"><small>${hbLabel(sub(it))}</small>${hbCardDateHTML(updatedIso)}</div>${quality?(quality.passed?`<span class="motion-quality complete">검수 완료</span>`:quality.partial?`<span class="motion-quality">확인 필요</span><span class="motion-quality-reason">${esc(quality.reason)}</span>`:`<span class="motion-quality unknown">미검수</span>`):''}${it.hb?.quality?.owner_confirmed===true?`<span class="motion-quality owner-confirmed">대표 확인</span>`:''}</div>`}
 function moreCards(){const g=$('#grid');if(!g)return;const L=V.list,n=Math.min(L.length,V.shown+cols()*12);if(n<=V.shown)return;const tmp=document.createElement('div'),hs=[];for(let i=V.shown;i<n;i++)hs.push(cardHTML(L[i],i));tmp.innerHTML=hs.join('');[...tmp.children].forEach((c,j)=>c._h=hs[j]);paintSheets(tmp);while(tmp.firstChild)g.appendChild(tmp.firstChild);V.shown=n}
 function toolbarHTML(targets){const p=pfInfo();if(!p||targets.some(it=>it.hb))return '';const multi=V.selm,one=!multi&&targets[0];
  const btn=f=>{const [,t]=emo(f.name);const on=one&&one.folders.includes(f.id);return `<i class="${on?'on':''}" data-pf="${f.id}"><em>${hbIcon('folder')}</em>${hbLabel(t)}</i>`};
