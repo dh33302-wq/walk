@@ -1058,7 +1058,7 @@ html:not(.hb-keyboard-open) #hb-detail-layer:has(.hb-clip-panel) #det>#pgr{posit
 .hb-fresh-dot-inline{position:static;display:inline-block;vertical-align:middle;margin-right:6px;flex:none}
 .atlas-card .atlas-picture{position:relative}
 #hb-studio-lib .studio-character .atlas-picture{aspect-ratio:7/8}
-#hb-studio-lib .atlas-card img.atlas-solo{width:100%;height:100%;object-fit:contain;object-position:center}
+#hb-studio-lib .atlas-card img.atlas-solo,#hb-studio-lib .atlas-card img.weapon-list-preview{width:100%;height:100%;object-fit:contain;object-position:center}
 #hb-studio-lib .weapon-grid .atlas-picture img:only-child{width:100%;object-position:center}
 #hb-studio-lib .atlas-card .atlas-star{position:absolute;top:auto;bottom:6px;left:6px;color:#d4af37;z-index:3;text-shadow:0 1px 3px rgba(0,0,0,.85);pointer-events:none}
 #hb-studio-lib .atlas-card .atlas-badge{position:absolute;top:auto;bottom:6px;right:6px;z-index:3;pointer-events:none}
@@ -4039,16 +4039,16 @@ const atlasPhotos=card=>{
  return [...primary,...orderedRefs].filter(p=>p&&p.file);
 };
 const WEAPON_DEFAULT_ELEMENTS=['실루엣','날·몸체','손잡이·장식','재질·색감','부품'];
-const weaponCompositeView=v=>{const s=String(v||'').trim().toLowerCase();return /^(pair|paired|composite|board|pose_board|side_by_side|parallel|panel|contact_sheet|comparison)$/.test(s)||/(composite|side_by_side|parallel)/.test(s)};
+const weaponCompositeView=v=>{const s=String(v||'').trim().toLowerCase();return /^(pair|paired|composite|board|pose_board|side_by_side|parallel|panel|contact_sheet|comparison|list_preview|list_pair)$/.test(s)||/(composite|side_by_side|parallel|list_pair|list_preview)/.test(s)};
 function weaponViewRank(view,idx){
  const v=String(view||'').trim().toLowerCase();
- if(v==='held'||v==='held_preview'||v==='idle'||v==='idle_weapon')return [10,idx];
- if(v==='front'||v==='solo')return [20,idx];
- if(v==='left')return [30,idx];
- if(v==='right')return [40,idx];
- if(v==='back')return [50,idx];
- if(v==='top')return [55,idx];
- if(v.startsWith('part')||v==='scabbard'||v==='shield'||v==='sheath'||v==='kinsect')return [60,idx];
+ if(v==='front'||v==='solo')return [10,idx];
+ if(v==='left')return [20,idx];
+ if(v==='right')return [30,idx];
+ if(v==='back')return [40,idx];
+ if(v==='top')return [45,idx];
+ if(v.startsWith('part')||v==='scabbard'||v==='shield'||v==='sheath'||v==='kinsect')return [50,idx];
+ if(v==='held'||v==='held_preview'||v==='idle'||v==='idle_weapon')return [60,idx];
  if(v.startsWith('detail'))return [70,idx];
  return [80,idx];
 }
@@ -4094,27 +4094,28 @@ const weaponPhotos=card=>{
  if(!card)return [];
  const rawDetails=Array.isArray(card.detail_images)?card.detail_images.filter(p=>p&&p.file&&!weaponCompositeView(p.view||p.id)):[];
  if(rawDetails.length){
-  const ordered=rawDetails.map((item,idx)=>({item,idx,rank:weaponViewRank(item.view||item.id,idx)}))
-   .sort((a,b)=>a.rank[0]-b.rank[0]||a.rank[1]-b.rank[1]);
   let detSeq=0;
-  const list=ordered.map(({item,idx})=>{
+  const list=rawDetails.map((item,idx)=>{
    const view=String(item.view||item.id||'').trim().toLowerCase();
    if(view.startsWith('detail'))detSeq++;
    const meta=weaponViewMeta(view,item.label_ko||item.label,item.short_label||item.shortLabel,detSeq||1);
    return {...item,id:item.id||view||`img:${idx}`,view,label:meta.label,shortLabel:meta.shortLabel,detailNote:meta.detailNote,media_updated_at:item.media_updated_at||card.media_updated_at||''};
   });
-  const hasHeld=list.some(p=>['held','held_preview','idle','idle_weapon'].includes(p.view));
-  if(!hasHeld&&card.held?.file){
-   list.unshift({id:'held',view:'held',label:'무기 든 대기',shortLabel:'무기 든 대기',detailNote:'',...card.held,media_updated_at:card.held.media_updated_at||card.media_updated_at||''});
-  }else if(!hasHeld&&card.held_preview?.file){
-   list.unshift({id:'held_preview',view:'held_preview',label:'무기 든 대기 (검수 전)',shortLabel:'대기 · 검수 전',detailNote:'',unapproved:true,...card.held_preview,media_updated_at:card.held_preview.media_updated_at||card.media_updated_at||''});
-  }
   const hasFront=list.some(p=>['front','solo'].includes(p.view));
   if(!hasFront&&card.solo?.file){
-   const soloPhoto={id:'solo',view:'front',label:'무기 정면',shortLabel:'앞',detailNote:'',...card.solo,media_updated_at:card.solo.media_updated_at||card.media_updated_at||''};
-   const insertAt=list.findIndex(p=>!['held','held_preview','idle','idle_weapon'].includes(p.view));
-   if(insertAt<0)list.push(soloPhoto);
-   else list.splice(insertAt,0,soloPhoto);
+   list.unshift({id:'solo',view:'front',label:'무기 정면',shortLabel:'앞',detailNote:'',...card.solo,media_updated_at:card.solo.media_updated_at||card.media_updated_at||''});
+  }
+  const hasHeld=list.some(p=>['held','held_preview','idle','idle_weapon'].includes(p.view));
+  let heldFallback=null;
+  if(!hasHeld&&card.held?.file){
+   heldFallback={id:'held',view:'held',label:'무기 든 대기',shortLabel:'무기 든 대기',detailNote:'',...card.held,media_updated_at:card.held.media_updated_at||card.media_updated_at||''};
+  }else if(!hasHeld&&card.held_preview?.file){
+   heldFallback={id:'held_preview',view:'held_preview',label:'무기 든 대기 (검수 전)',shortLabel:'대기 · 검수 전',detailNote:'',unapproved:true,...card.held_preview,media_updated_at:card.held_preview.media_updated_at||card.media_updated_at||''};
+  }
+  if(heldFallback){
+   const insertAt=list.findIndex(p=>p.view.startsWith('detail'));
+   if(insertAt<0)list.push(heldFallback);
+   else list.splice(insertAt,0,heldFallback);
   }
   return list;
  }
@@ -4336,6 +4337,7 @@ async function studioLoad(element){
  }catch(error){
   if(element.isConnected&&element.classList.contains('studio-pose-board'))return studioPoseFallback(element);
   if(element.isConnected&&element.classList.contains('atlas-board')){const card=atlasCard(element.closest('[data-atlas-card]')?.dataset.atlasCard),parent=element.parentElement;if(card){parent.innerHTML=[card.display?.base_pose,card.display?.idle_weapon].filter(v=>v?.file).map(v=>`<img data-studio-file="${esc(v.thumb?.file||v.file)}" alt="">`).join('');parent.querySelectorAll('img').forEach(studioLoad)}return}
+  if(element.isConnected&&element.classList.contains('weapon-list-preview')){const card=weaponRows().find(c=>c.id===element.closest('[data-weapon-card]')?.dataset.weaponCard);if(card){const tpl=document.createElement('template');tpl.innerHTML=weaponCardLegacyImagesHTML(card);const imgs=[...tpl.content.querySelectorAll('img')];element.replaceWith(tpl.content);imgs.forEach(studioLoad)}return}
   const placeholder=element.matches('video')?element.parentElement.querySelector('[data-studio-loading]'):element.nextElementSibling;if(element.isConnected&&placeholder&&!element.closest('.atlas-stage,.atlas-card,.atlas-item,.weapon-photos'))placeholder.textContent='자료 동기화 대기';
  }
 }
@@ -4404,10 +4406,19 @@ function weaponFiltersHTML(baseRows=weaponRows()){
  const folderBtns=Object.keys(atlas.folders).map(f=>`<button type="button" class="weapon-filter-chip" data-weapon-folder="${esc(f)}" aria-pressed="${weaponFolder===f}">${esc(f)}</button>`).join('');
  return `<div class="weapon-filters"><label>\uBB34\uAE30 \uC885\uB958 <select data-weapon-type><option value="">\uC804\uCCB4</option>${options(types,weaponType)}</select></label><label>\uC2DC\uB9AC\uC988 <select data-weapon-series><option value="">\uC804\uCCB4</option>${options(series,weaponSeries)}</select></label><button type="button" class="weapon-filter-chip" data-weapon-fav aria-pressed="${weaponFavOnly}" aria-label="즐겨찾기만 보기">★</button>${folderBtns}<span data-weapon-count></span>${hbSortButtonHTML('weapons')}</div>`;
 }
+function weaponListPreview(card){
+ const lp=card?.list_preview||card?.display?.list_preview;
+ if(!lp)return null;
+ const file=lp.thumb?.file||lp.file;
+ return file?{file,w:lp.w||1200,h:lp.h||620}:null;
+}
+function weaponCardLegacyImagesHTML(card){
+ return `${card.solo?.file?`<img data-studio-file="${esc(card.solo.thumb?.file||card.solo.file)}" alt="">`:''}${card.held?.file?`<img data-studio-file="${esc(card.held.thumb?.file||card.held.file)}" alt="">`:card.held_preview?.file?`<span class="weapon-held-preview"><img data-studio-file="${esc(card.held_preview.thumb?.file||card.held_preview.file)}" alt=""></span>`:''}`;
+}
 function weaponView(){
  const baseRows=hbSortList(weaponRows(),hbSortGet('weapons'),hbSortMetaWeapon),rank=hbImgSearch.studioRank.weapons;
  const rows=rank?baseRows.slice().sort((a,b)=>(rank.has(a.id)?rank.get(a.id):1e9)-(rank.has(b.id)?rank.get(b.id):1e9)):baseRows;
- return `${hbAtlasSearchHTML('weapon',hbImgSearch.studioQuery.weapons,'모습으로 그림 검색 (예: 황금빛, 푸른 수정)','무기 이름·시리즈 검색')}${hbImgSearchBarHTML('weapons')}${weaponFiltersHTML(baseRows)}<div class="studio-card-grid weapon-grid">${rows.map(card=>{const dt=hbResolveDate(card,'사진');return `<div class="atlas-card" data-weapon-card="${esc(card.id)}"><button type="button" class="atlas-card-main" data-weapon-open="${esc(card.id)}"><span class="atlas-picture">${card.solo?.file?`<img data-studio-file="${esc(card.solo.thumb?.file||card.solo.file)}" alt="">`:''}${card.held?.file?`<img data-studio-file="${esc(card.held.thumb?.file||card.held.file)}" alt="">`:card.held_preview?.file?`<span class="weapon-held-preview"><img data-studio-file="${esc(card.held_preview.thumb?.file||card.held_preview.file)}" alt=""></span>`:''}${hbFreshDot(dt.iso)}${atlasReviewDot(card)}<span class="atlas-star" hidden>★</span><span class="atlas-badge" hidden></span></span><div class="atlas-card-head"><strong>${esc(card.name)}</strong>${hbCardDateHTML(card,'사진')}</div>${hbCardMetaHTML(card,false)}</button></div>`}).join('')}</div>`;
+ return `${hbAtlasSearchHTML('weapon',hbImgSearch.studioQuery.weapons,'모습으로 그림 검색 (예: 황금빛, 푸른 수정)','무기 이름·시리즈 검색')}${hbImgSearchBarHTML('weapons')}${weaponFiltersHTML(baseRows)}<div class="studio-card-grid weapon-grid">${rows.map(card=>{const dt=hbResolveDate(card,'사진'),lp=weaponListPreview(card);return `<div class="atlas-card" data-weapon-card="${esc(card.id)}"><button type="button" class="atlas-card-main" data-weapon-open="${esc(card.id)}"><span class="atlas-picture">${lp?`<img class="atlas-solo weapon-list-preview" data-studio-file="${esc(lp.file)}" alt="${esc(card.name)}">`:weaponCardLegacyImagesHTML(card)}${hbFreshDot(dt.iso)}${atlasReviewDot(card)}<span class="atlas-star" hidden>★</span><span class="atlas-badge" hidden></span></span><div class="atlas-card-head"><strong>${esc(card.name)}</strong>${hbCardDateHTML(card,'사진')}</div>${hbCardMetaHTML(card,false)}</button></div>`}).join('')}</div>`;
 }
 function weaponFilter(){
  const root=studioStage();if(!root)return;
@@ -5313,7 +5324,7 @@ function applyLocal(a,sign){const add=(a.type=='pf_add')==(sign>0);
  if(a.type=='memo'&&D.by[a.item]){const it=D.by[a.item],l=a.frame+'f '+a.text;if(sign>0)it.ann=(it.ann?it.ann+'\n':'')+l;else it.ann=it.ann.split('\n').filter(x=>x!=l).join('\n')}
  }
 // 새 버전 자동 적용: 켤 때·앱으로 돌아올 때·5분마다 확인 → 목록 화면에서 손 뗀 뒤 바로 새로 열림
-const BUILD=102,SHC=location.pathname.includes('/preview/')?'hb-preview-v5':'hb-shell-v5';
+const BUILD=103,SHC=location.pathname.includes('/preview/')?'hb-preview-v5':'hb-shell-v5';
 let hbReopened=false;
 let hbUpdateTimer=0;
 function hbApplyUpdate(){if(!updReady(true)){hbPullNotice('입력을 마친 뒤 새 버전을 적용합니다');return}location.replace(location.href)}
