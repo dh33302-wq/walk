@@ -1,8 +1,8 @@
 // HB Library 앱 껍데기 저장: 저장본으로 바로 열고, 뒤에서 새 버전을 받음(?v= 로 서버 캐시 우회). 적용은 index.html 의 checkUpd
-// HB Library BUILD 105 — 설치 앱과 일반 주소는 같은 최신 화면을 사용한다.
+// HB Library BUILD 107 — 설치 앱과 일반 주소는 같은 최신 화면을 사용한다.
 const PREV = self.location.pathname.includes('/preview/');
-const C = PREV ? 'hb-preview-v5' : 'hb-shell-v5', BASE = new URL('./', self.location).pathname;
-const FILES = ['manifest.webmanifest', 'hbl-192.png', 'hbl-512.png', 'hbl-maskable-512.png', 'favicon-48.png', 'apple-touch-icon.png'];
+const C = PREV ? 'hb-preview-v6' : 'hb-shell-v6', BASE = new URL('./', self.location).pathname;
+const FILES = ['manifest.webmanifest', 'hbl-192.png?v=107', 'hbl-512.png?v=107', 'hbl-maskable-512.png?v=107', 'favicon-48.png?v=107', 'apple-touch-icon.png?v=107'];
 const FRESH = /(manifest\.webmanifest|\.png)$/;
 const version = async response => response?.ok
   ? Number((await response.clone().text()).match(/const BUILD=(\d+)/)?.[1]) || 0 : 0;
