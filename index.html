@@ -1296,6 +1296,72 @@ html:not(.hb-keyboard-open) #hb-detail-layer:has(.hb-clip-panel) #det>#pgr{posit
 #hb-help-layer kbd{display:inline-block;padding:2px 7px;border-radius:6px;border:1px solid #d4af3755;background:#26231a;color:#f5de96;font:600 12px/1.25 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:nowrap}
 #hb-help-layer .hb-help-desc{text-align:right;color:var(--hb-text,#f7f4ed);min-width:0;overflow-wrap:anywhere}
 #hb-help-layer .hb-help-note{margin:8px 0 0;padding-top:7px;border-top:1px solid #ffffff14;font-size:11.5px;color:var(--hb-muted,#bdbaaf);line-height:1.4}
+/* BUILD 109 (N4): 대검 모션 카드 분석 정보 · 타임라인 타격/구간 표시 */
+.hb-tl-track .hb-mc-tl{position:absolute;inset:0;border-radius:4px;overflow:hidden;pointer-events:none;z-index:0}
+.hb-tl-track .hb-mc-seg{position:absolute;top:0;bottom:0;display:block;pointer-events:none}
+.hb-tl-track .hb-mc-seg.is-startup{background:rgba(91,155,213,.46)}
+.hb-tl-track .hb-mc-seg.is-follow_through{background:rgba(230,162,60,.52)}
+.hb-tl-track .hb-mc-seg.is-recovery{background:rgba(76,175,130,.42)}
+.hb-tl-track .hb-mc-tl-hits{position:absolute;inset:0;pointer-events:none;z-index:1}
+.hb-tl-track .hb-mc-hitbar{position:absolute;top:-2px;bottom:-2px;min-width:3px;border-radius:2px;background:#ff5252;box-shadow:0 0 4px #ff5252aa;display:block;pointer-events:none}
+.hb-mc{margin:6px 0 8px;padding:8px 9px;border-radius:11px;border:1px solid #d4af3744;background:#161511;box-sizing:border-box;min-width:0;max-width:100%;color:var(--hb-text,#f5f2ea)}
+.hb-mc-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.hb-mc-title{display:inline-flex;align-items:center;gap:5px;min-width:0}
+.hb-mc-title h3{margin:0;font-size:13px;font-weight:700;color:var(--hb-gold,#d4af37)}
+.hb-mc-base{font-size:10.5px;color:var(--t2,#a9a59b);white-space:nowrap}
+.hb-mc-qbtn,.hb-mc-term{border:0;background:transparent;color:inherit;font:inherit;padding:0;margin:0;cursor:pointer;display:inline-flex;align-items:center;gap:4px;min-width:0;text-align:left;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.hb-detail .hb-mc button.hb-mc-term{border:0;border-radius:4px;background:transparent;padding:2px 0;min-height:22px;font-size:11.5px;color:#d8d3c5;line-height:1.25;word-break:keep-all}
+.hb-detail .hb-mc button.hb-mc-term:hover,.hb-detail .hb-mc button.hb-mc-term:focus-visible{color:#f6df96}
+.hb-detail .hb-mc button.hb-mc-term:focus-visible,.hb-detail .hb-mc button.hb-mc-qbtn:focus-visible,.hb-detail .hb-mc button.hb-mc-jump:focus-visible,.hb-detail .hb-mc button.hb-mc-next-hit:focus-visible,.hb-detail .hb-mc button.hb-mc-seek-link:focus-visible{outline:1.5px solid var(--hb-gold,#d4af37);outline-offset:2px;border-radius:5px}
+.hb-mc-q,.hb-detail .hb-mc button.hb-mc-qbtn{display:inline-grid;place-items:center;width:16px;height:16px;min-width:16px;min-height:16px;padding:0;border-radius:999px;border:1px solid #d4af3766;background:#242014;color:#f3d778;font-size:10px;font-weight:700;font-style:normal;line-height:1;flex:none}
+.hb-mc-tip{margin:0 0 7px;padding:7px 9px;border-radius:9px;border:1px solid #d4af3777;background:#211d12;font-size:11.5px;line-height:1.42;color:#f4eee0;overflow-wrap:anywhere}
+.hb-mc-tip[hidden]{display:none}
+.hb-mc-tip-head{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;margin-bottom:3px}
+.hb-mc-tip-head strong{color:#f6df96;font-size:12px}
+.hb-mc-tip-en{display:block;font-size:10.5px;color:#c9b882;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.hb-detail .hb-mc button.hb-mc-tip-close{width:24px;height:24px;min-width:24px;min-height:24px;padding:0;border-radius:999px;border:1px solid #ffffff24;background:#2b271c;color:#f3efe6;font-size:12px;cursor:pointer;flex:none;display:grid;place-items:center}
+.hb-mc-tip p{margin:3px 0 0}
+.hb-mc-tip-conf{color:#d2c5a0;font-size:11px;border-top:1px solid #ffffff16;padding-top:4px;margin-top:5px}
+.hb-mc-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:6px}
+.rail .hb-mc-kpis{grid-template-columns:1fr;gap:4px}
+.hb-mc-kpi{padding:5px 7px;border-radius:8px;background:#1f1d18;border:1px solid #ffffff14;display:flex;flex-direction:column;gap:2px;min-width:0}
+.rail .hb-mc-kpi{flex-direction:row;align-items:center;justify-content:space-between;gap:6px;padding:4px 7px}
+.hb-mc-val{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;min-width:0}
+.rail .hb-mc-val{justify-content:flex-end}
+.hb-mc-val strong{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:#fff}
+.hb-mc-badge{display:inline-flex;align-items:center;padding:1px 6px;border-radius:999px;font-size:10px;font-weight:700;line-height:1.35;white-space:nowrap;flex:none}
+.hb-mc-badge.is-judged{background:#153626;color:#93ebb8;border:1px solid #35835c}
+.hb-mc-badge.is-est{background:#2d2314;color:#f1c770;border:1px dashed #a88232}
+.hb-mc-derived{display:inline-flex;align-items:center;padding:1px 5px;border-radius:999px;font-size:9.5px;font-weight:600;background:#242429;color:#beb9ad;border:1px solid #484852;white-space:nowrap;flex:none}
+.hb-mc-hit{padding:6px 7px;border-radius:8px;background:#1d1a16;border:1px solid #ffffff14;margin-bottom:6px;min-width:0}
+.hb-mc-rowhead{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;margin-bottom:4px}
+.hb-mc-hit-chips{display:flex;align-items:center;flex-wrap:wrap;gap:5px;min-width:0}
+.hb-detail .hb-mc button.hb-mc-jump{min-height:24px;padding:2px 7px;border-radius:7px;border:1px solid #ff525277;background:#351818;color:#ffb4b4;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;white-space:nowrap}
+.hb-detail .hb-mc button.hb-mc-jump:hover{background:#472020;border-color:#ff7070}
+.hb-mc-sum{font-size:11px;color:#ccc6b8;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hb-detail .hb-mc button.hb-mc-next-hit{margin-left:auto;min-height:24px;padding:2px 7px;border-radius:7px;border:1px solid #d4af3766;background:#262013;color:#f5de96;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.hb-mc-next-hit kbd{padding:0 4px;border-radius:4px;border:1px solid #d4af3755;background:#16130b;color:#f5de96;font:700 10px/1.35 ui-monospace,SFMono-Regular,Consolas,monospace}
+.hb-mc-est-val{font-size:11.5px;color:#d9be83;line-height:1.35}
+.hb-mc-note{margin:4px 0 0;font-size:11px;color:#e7c986;line-height:1.38;overflow-wrap:anywhere}
+.hb-mc-phases{display:flex;flex-direction:column;gap:4px;min-width:0}
+.hb-mc-phase{display:flex;align-items:center;flex-wrap:wrap;gap:2px 5px;padding:4px 6px;border-radius:7px;background:#1b1a17;border:1px solid #ffffff0f;min-width:0}
+.hb-mc-dot{width:7px;height:7px;border-radius:999px;flex:none}
+.hb-mc-phase.is-startup .hb-mc-dot{background:#5b9bd5}
+.hb-mc-phase.is-active .hb-mc-dot{background:#ff5252}
+.hb-mc-phase.is-follow_through .hb-mc-dot{background:#e6a23c}
+.hb-mc-phase.is-recovery .hb-mc-dot{background:#4caf82}
+.hb-mc-phase-right{margin-left:auto;display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end;min-width:0}
+.hb-detail .hb-mc button.hb-mc-seek-link{border:0;border-radius:4px;background:transparent;min-height:20px;padding:1px 3px;color:#f7f3e8;font:600 11.5px/1.25 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums;cursor:pointer;text-decoration:underline;text-decoration-color:#ffffff33;text-underline-offset:2px}
+.hb-detail .hb-mc button.hb-mc-seek-link:hover{color:#f6df96;text-decoration-color:#d4af37}
+.hb-mc-zero{font-size:11px;color:#b8b3a6;font-variant-numeric:tabular-nums}
+.hb-mc-na{font-size:11px;color:#b9a476}
+.hb-mc-limit{margin:6px 0 0;padding:5px 7px;border-radius:7px;background:#211c12;border:1px dashed #8a6c2d66;font-size:11px;color:#dec48b;line-height:1.38;overflow-wrap:anywhere}
+.hb-mc-extra{margin-top:6px;padding:5px 7px!important;border-radius:8px;background:#191815;border:1px solid #ffffff12;font-size:11.5px}
+.hb-mc-extra>summary{cursor:pointer;color:#cfc9ba;font-weight:600;font-size:11.5px;min-height:24px;line-height:1.4}
+.hb-mc-extra-list{display:flex;flex-direction:column;gap:4px;margin-top:5px}
+.hb-mc-extra-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 6px;padding-top:4px;border-top:1px solid #ffffff10;min-width:0}
+.hb-mc-extra-row:first-child{border-top:0;padding-top:0}
+.hb-mc-extra-val{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:11px;color:#ebe6da;font-variant-numeric:tabular-nums;margin-left:auto}
 </style></head><body><div id="app"><div id="load"><img src="hbl-192.png?v=107" alt=""></div></div>
 <script>
 'use strict';
@@ -1890,6 +1956,253 @@ function hbFpsLabel(v){
  const n=Number(v);
  return Number.isFinite(n)&&n>0?String(Math.round(n*100)/100):'';
 }
+// ---------- BUILD 109 (N4): 대검 모션 카드 분석 정보 · 용어표 v0 · 타임라인 표시 ----------
+const HB_MC_TERMS={
+ total_frames:{ko:'총 프레임',en:'Total Frames',def:'원본 모션 헤더·SQLite 색인 기준 전체 프레임 수입니다.',conf:'원본 프레임(60fps) vs 미리보기 영상 프레임(30fps): 미리보기 MP4는 절반 길이이므로 프레임 계산에 쓰지 않습니다.'},
+ original_fps:{ko:'원본 FPS',en:'Original FPS',def:'게임 엔진 원본 모션의 초당 프레임 수입니다(와일즈 대검 60fps).',conf:'원본 FPS vs 재생/미리보기 FPS: 카드 표시와 프레임 이동은 항상 원본 FPS 기준입니다.'},
+ hit_frames:{ko:'타격 프레임 (판정 프레임)',en:'Active Frames / Hit Frames',def:'실제 공격 충돌 판정(AttackCollision._On)이 켜져 있는 프레임 구간입니다. 다단 히트는 타수별로 분리합니다.',conf:'판정 프레임(시간) vs 히트박스(공간 충돌체) · HitEffect 트랙은 이펙트 각도·범위용이라 충돌 판정으로 보지 않습니다.'},
+ startup:{ko:'선딜 (예비 동작)',en:'Startup / Anticipation',def:'공격 입력(0f)부터 첫 타격 판정이 열리기 직전까지의 준비 구간입니다.',conf:'선딜 vs 예비동작: 기획자는 입력~첫 판정 직전(선딜), 애니메이터는 힘을 모으는 포즈(예비동작)로 씁니다.'},
+ active:{ko:'타격 (판정 프레임)',en:'Active Frames',def:'공격 충돌 판정(히트박스)이 실제로 활성화되어 타격이 발생하는 구간입니다.',conf:'판정 프레임 vs 히트박스 범위 / HitEffect: 충돌 이벤트 없이 이펙트 트랙만 있으면 추정으로 구분합니다.'},
+ follow_through:{ko:'팔로스루 (경직 후딜)',en:'Follow-through (Uninterruptible Recovery)',def:'타격 판정 종료 후 관성으로 무기를 휘두르며 아직 캔슬이 열리지 않은 경직 구간입니다(마지막 타격 다음~첫 캔슬 직전, HB 파생 규칙).',conf:'팔로스루 vs 후딜(회복): 팔로스루(캔슬 불가) + 회복(캔슬 가능)의 합이 전체 후딜입니다.'},
+ recovery:{ko:'회복 (후딜)',en:'Recovery',def:'타격 이후 자세를 되돌리거나 회피·가드·연계·이동으로 캔슬 가능한 정리 구간입니다.',conf:'후딜 전체 vs 캔슬 가능 회복: 캔슬 이벤트가 있으면 첫 캔슬~끝을 캔슬 가능 회복으로 분리합니다.'},
+ cancel:{ko:'캔슬 구간',en:'Cancel Window',def:'남은 후딜을 끊고 다음 공격·회피·가드·이동으로 전환할 수 있는 구간입니다(_Pre* 선입력 트랙 제외).',conf:'캔슬 구간 vs 선입력(Input Buffer) · 콤보 이음 지점은 자세 연속 지점이지 캔슬 첫 프레임이 아닙니다.'},
+ input_buffer:{ko:'선입력',en:'Input Buffer',def:'캔슬 구간이 열리기 전 사용자 입력을 미리 받아 예약해 두는 허용 구간(_Pre* 트랙)입니다.',conf:'선입력 vs 캔슬 구간: _Pre* 트랙을 실제 캔슬 시작으로 읽으면 팔로스루가 지나치게 짧아집니다.'},
+ super_armor:{ko:'슈퍼아머',en:'Super Armor',def:'공격받는 중에도 경직·움찔거림 없이 동작을 유지하는 상태 구간(_SuperArmor)입니다.',conf:'슈퍼아머 vs 하이퍼아머 vs 강인도(Poise): 회사마다 정의가 달라 와일즈 원문 트랙명 그대로 구분합니다.'},
+ hyper_armor:{ko:'하이퍼아머',en:'Hyper Armor',def:'상위 경직 저항 상태 구간(_HyperArmor)입니다.',conf:'슈퍼아머 vs 하이퍼아머 vs 강인도(Poise): 원문 트랙명을 그대로 구분 유지합니다.'},
+ motion_end:{ko:'모션 종료 표지',en:'Motion End Marker',def:'게임 로직상 모션 완료로 간주하는 프레임 표지(_MotionEnd)입니다.',conf:'모션 종료(_MotionEnd) vs 총 프레임(header_frames): 애니메이션 여유 프레임보다 일찍 찍히는 경우가 많습니다.'},
+ mot_speed_scale:{ko:'재생 배속 트랙',en:'Motion Speed Scale',def:'구간별로 모션 재생 속도를 가감하는 게임 이벤트 트랙(MotSpeedScale)입니다.',conf:'배속 트랙 vs 원본 FPS: 원본 FPS(60fps)는 고정이며 게임 내 체감 시간만 달라질 수 있습니다.'},
+ badge:{ko:'출처 배지 (판정 / 추정)',en:'Source Badge (Game Event vs Estimated)',def:'판정은 게임 원본 헤더·SQLite·임베디드 이벤트에서 직접 읽은 확정 수치이고, 추정은 해당 이벤트 트랙이 없어 영상·포즈 분석 추정이 필요하거나 경계를 확정할 수 없는 상태입니다. 파생은 이벤트 경계로부터 HB 4단계 규칙으로 나눈 구간입니다.',conf:'추정값은 절대 판정으로 표기하지 않습니다. 역경직(Hitstop) vs 피격 경직(Hitstun)처럼 혼동 짝은 영문을 병기합니다.'}
+};
+function hbMcData(it){
+ const mc=it?.hb?.motion_card;
+ return mc&&typeof mc==='object'&&mc.total_frames&&mc.original_fps?mc:null;
+}
+function hbOrigFps(it){
+ const mc=hbMcData(it);
+ const v=Number(mc?.original_fps?.value||it?.hb?.fps||it?.fps||0);
+ return Number.isFinite(v)&&v>0?v:0;
+}
+function hbOrigTotalFrames(it){
+ const mc=hbMcData(it);
+ const v=Number(mc?.total_frames?.value||it?.hb?.frames||0);
+ return Number.isFinite(v)&&v>0?Math.round(v):0;
+}
+function hbMcBadge(raw,allowJudged=true){
+ return allowJudged&&raw==='판정'?'판정':'추정';
+}
+function hbMcBadgeHTML(badge){
+ const isJ=badge==='판정';
+ return `<span class="hb-mc-badge ${isJ?'is-judged':'is-est'}" data-mc-badge="${isJ?'판정':'추정'}">${isJ?'판정':'추정'}</span>`;
+}
+function hbMcTermBtn(key,label){
+ return `<button type="button" class="hb-mc-term" data-mc-term="${esc(key)}" aria-label="${esc(label)} 용어 설명 (누르거나 길게 누르기)"><span>${esc(label)}</span><i class="hb-mc-q" aria-hidden="true">?</i></button>`;
+}
+function hbMcHitTargets(it){
+ const mc=hbMcData(it),hf=mc?.hit_frames;
+ if(!hf||hbMcBadge(hf.badge,Array.isArray(hf.windows)&&hf.windows.length>0)!=='판정')return [];
+ const seen=new Set(),out=[];
+ hf.windows.forEach((w,idx)=>{
+  if(typeof w?.start==='number'&&Number.isFinite(w.start)&&!seen.has(w.start)){
+   seen.add(w.start);
+   out.push({frame:Math.round(w.start),end:typeof w.end==='number'?Math.round(w.end):Math.round(w.start),index:idx+1,total:hf.windows.length});
+  }
+ });
+ return out.sort((a,b)=>a.frame-b.frame);
+}
+function hbMcHideTerm(){
+ const tip=$('#hb-mc-tip');
+ if(!tip)return false;
+ tip.hidden=true;tip.dataset.termKey='';
+ return true;
+}
+function hbMcShowTerm(key,forceOpen=false){
+ const tip=$('#hb-mc-tip'),t=HB_MC_TERMS[key];
+ if(!tip||!t)return false;
+ if(!forceOpen&&!tip.hidden&&tip.dataset.termKey===key)return hbMcHideTerm();
+ tip.dataset.termKey=key;
+ tip.innerHTML=`<div class="hb-mc-tip-head"><div><strong>${esc(t.ko)}</strong><span class="hb-mc-tip-en">${esc(t.en)}</span></div><button type="button" class="hb-mc-tip-close" data-mc-tip-close aria-label="용어 설명 닫기">✕</button></div><p>${esc(t.def)}</p>${t.conf?`<p class="hb-mc-tip-conf"><b>혼동 주의</b> · ${esc(t.conf)}</p>`:''}`;
+ tip.hidden=false;
+ tip.scrollIntoView?.({block:'nearest'});
+ return true;
+}
+let hbMcBubbleTimer=0;
+function hbSeekOrigFrame(frame,label=''){
+ const v=document.querySelector('#vid video'),box=$('#vid'),it=V.list[V.cur];
+ if(!v||!it)return false;
+ const fps=hbOrigFps(it)||30,d=v.duration||0;
+ if(!(d>0))return false;
+ const origTotal=hbOrigTotalFrames(it);
+ const maxF=origTotal>0?origTotal:Math.max(1,Math.round(d*fps));
+ const targetF=Math.max(0,Math.min(maxF,Math.round(Number(frame)||0)));
+ box?.classList.add('hb-inspected');
+ v._hbCancelRewind?.();v.pause();
+ const targetT=Math.max(0,Math.min(d*0.9999,targetF/fps));
+ v.currentTime=targetT;
+ window.hbLoopSync?.();
+ const bub=$('#hb-tl-bubble');
+ if(bub&&label){
+  const pct=Math.max(10,Math.min(90,(targetT/d)*100));
+  bub.textContent=label;bub.style.left=pct+'%';bub.hidden=false;
+  clearTimeout(hbMcBubbleTimer);
+  hbMcBubbleTimer=setTimeout(()=>{const b=$('#hb-tl-bubble');if(b&&!$('#hb-tl.is-active'))b.hidden=true},1200);
+ }
+ return true;
+}
+function hbJumpHitFrame(dir=1){
+ const v=document.querySelector('#vid video'),it=V.list[V.cur];
+ if(!v||!it)return false;
+ const targets=hbMcHitTargets(it);
+ if(!targets.length){
+  const bub=$('#hb-tl-bubble');
+  if(bub&&hbMcData(it)){
+   bub.textContent='타격 판정 없음 (추정 클립)';bub.style.left='50%';bub.hidden=false;
+   clearTimeout(hbMcBubbleTimer);
+   hbMcBubbleTimer=setTimeout(()=>{const b=$('#hb-tl-bubble');if(b&&!$('#hb-tl.is-active'))b.hidden=true},1200);
+  }
+  return false;
+ }
+ const fps=hbOrigFps(it)||30;
+ const curF=Math.round((v.currentTime||0)*fps);
+ let pick=null;
+ if(dir>=0){
+  pick=targets.find(t=>t.frame>curF)||targets[0];
+ }else{
+  for(let i=targets.length-1;i>=0;i--){if(targets[i].frame<curF){pick=targets[i];break}}
+  if(!pick)pick=targets[targets.length-1];
+ }
+ const tag=pick.total>1?`${pick.index}타 ${pick.frame}f`:`타격 ${pick.frame}f`;
+ return hbSeekOrigFrame(pick.frame,tag);
+}
+function hbMcTimeline(it,track,video){
+ if(!track)return;
+ track.querySelectorAll('.hb-mc-tl,.hb-mc-tl-hits').forEach(el=>el.remove());
+ const mc=hbMcData(it);
+ if(!mc)return;
+ const origFps=hbOrigFps(it),origTotal=hbOrigTotalFrames(it);
+ if(!origFps||!origTotal)return;
+ const d=video&&Number.isFinite(video.duration)&&video.duration>0?video.duration:0;
+ const denomFrames=d>0?Math.max(origTotal,d*origFps):origTotal;
+ const toLeft=f=>Math.max(0,Math.min(100,(f/denomFrames)*100));
+ const toSpan=(s,e)=>{const l=toLeft(s),r=Math.max(l,Math.min(100,((e+1)/denomFrames)*100));return [l,Math.max(0,r-l)]};
+ const phases=mc.phases||{},segs=[];
+ for(const key of ['startup','follow_through','recovery']){
+  const p=phases[key];
+  if(!p||hbMcBadge(p.badge,p.start!=null&&p.end!=null)!=='판정')continue;
+  const [l,w]=toSpan(p.start,p.end);
+  if(w>0)segs.push(`<i class="hb-mc-seg is-${key}" data-mc-tl-phase="${key}" data-start="${p.start}" data-end="${p.end}" style="left:${l.toFixed(3)}%;width:${w.toFixed(3)}%"></i>`);
+ }
+ if(segs.length){
+  const bar=document.createElement('div');
+  bar.className='hb-mc-tl';bar.setAttribute('aria-hidden','true');
+  bar.innerHTML=segs.join('');
+  track.prepend(bar);
+ }
+ const hf=mc.hit_frames;
+ const wins=hbMcBadge(hf?.badge,Array.isArray(hf?.windows)&&hf.windows.length>0)==='판정'?hf.windows:[];
+ if(wins.length){
+  const hits=document.createElement('div');
+  hits.className='hb-mc-tl-hits';hits.setAttribute('aria-hidden','true');
+  hits.innerHTML=wins.map((w,idx)=>{
+   const [l,wd]=toSpan(w.start,w.end);
+   return `<i class="hb-mc-hitbar" data-mc-tl-hit="${idx}" data-start="${w.start}" data-end="${w.end}" style="left:${l.toFixed(3)}%;width:${wd.toFixed(3)}%"></i>`;
+  }).join('');
+  const fillEl=track.querySelector('.hb-tl-fill');
+  if(fillEl)fillEl.after(hits);else track.appendChild(hits);
+ }
+}
+function hbMotionCardHTML(it){
+ const mc=hbMcData(it);
+ if(!mc)return '';
+ const tfVal=hbOrigTotalFrames(it);
+ const fpsVal=hbOrigFps(it);
+ const fpsTxt=hbFpsLabel(fpsVal)||String(fpsVal);
+ const tfBadge=hbMcBadge(mc.total_frames?.badge,tfVal>0);
+ const fpsBadge=hbMcBadge(mc.original_fps?.badge,fpsVal>0);
+ const hf=mc.hit_frames||{};
+ const wins=Array.isArray(hf.windows)?hf.windows:[];
+ const hitJudged=hbMcBadge(hf.badge,wins.length>0&&hf.first_hit_frame!=null)==='판정';
+ const hitBadge=hitJudged?'판정':'추정';
+ const ex=mc.events_extra||{};
+ let hitBody='';
+ if(hitJudged){
+  const chips=wins.map((w,idx)=>{
+   const tag=wins.length>1?`${idx+1}타 ${w.start}–${w.end}f (${w.frames}f)`:`${w.start}–${w.end}f (${w.frames}f)`;
+   const lbl=wins.length>1?`${idx+1}타 ${w.start}f`:`타격 ${w.start}f`;
+   return `<button type="button" class="hb-mc-jump" data-mc-seek="${w.start}" data-mc-seek-label="${esc(lbl)}" title="${w.start}f로 이동">${esc(tag)}</button>`;
+  }).join('');
+  const sumTxt=wins.length>1&&hf.active_frame_count!=null?`<span class="hb-mc-sum">총 ${hf.active_frame_count}f</span>`:'';
+  hitBody=`<div class="hb-mc-hit-chips">${chips}${sumTxt}<button type="button" class="hb-mc-next-hit" data-a="mc-next-hit" title="다음 타격 프레임으로 이동 (단축키 H)">타격 이동 <kbd>H</kbd></button></div>${hf.note?`<p class="hb-mc-note">${esc(hf.note)}</p>`:''}`;
+ }else{
+  hitBody=`<div class="hb-mc-est-val">없음 · 영상 추정 필요${ex.has_hit_effect_track?' (HitEffect 이펙트 트랙만 있음 · 충돌 판정 아님)':''}</div>`;
+ }
+ const phaseOrder=[
+  ['startup','선딜 (예비 동작)'],
+  ['active','타격 (판정 프레임)'],
+  ['follow_through','팔로스루 (경직 후딜)'],
+  ['recovery','회복 (후딜)']
+ ];
+ const phasesHTML=phaseOrder.map(([key,defKo])=>{
+  const p=mc.phases?.[key]||{};
+  const label=p.label_ko||defKo;
+  const hasSpan=p.start!=null&&p.end!=null;
+  const isZero=!hasSpan&&p.frames===0&&p.badge==='판정';
+  const pBadge=hbMcBadge(p.badge,hasSpan||isZero);
+  let valHTML='';
+  if(hasSpan){
+   const frTxt=p.frames!=null?(p.multi_hit?`판정 ${p.frames}f`:`${p.frames}f`):`${p.end-p.start+1}f`;
+   valHTML=`<button type="button" class="hb-mc-seek-link" data-mc-seek="${p.start}" data-mc-seek-label="${esc(label.split(' ')[0]+' '+p.start+'f')}" title="${p.start}f로 이동">${p.start}–${p.end}f (${esc(frTxt)})</button>`;
+  }else if(isZero){
+   valHTML=`<span class="hb-mc-zero" title="${esc(p.note||'')}">없음 (0f)</span>`;
+  }else{
+   valHTML='<span class="hb-mc-na">미확정</span>';
+  }
+  const derivedHTML=p.derived&&pBadge==='판정'?'<span class="hb-mc-derived" title="게임 이벤트 경계에서 나눈 HB 파생 규칙">파생</span>':'';
+  return `<div class="hb-mc-phase is-${key}" data-mc-phase="${key}" data-mc-phase-badge="${pBadge}"><span class="hb-mc-dot" aria-hidden="true"></span>${hbMcTermBtn(key,label)}<span class="hb-mc-phase-right">${valHTML}${hbMcBadgeHTML(pBadge)}${derivedHTML}</span></div>`;
+ }).join('');
+
+ const extraRows=[];
+ if(ex.cancel?.count){
+  const cB=hbMcBadge(ex.cancel.badge,true);
+  const topActs=(ex.cancel.windows||[]).slice(0,3).map(w=>w.action).filter(Boolean).join(', ');
+  extraRows.push(`<div class="hb-mc-extra-row">${hbMcTermBtn('cancel','캔슬 구간')}<span class="hb-mc-extra-val"><button type="button" class="hb-mc-seek-link" data-mc-seek="${ex.cancel.earliest}" data-mc-seek-label="캔슬 ${ex.cancel.earliest}f">${ex.cancel.earliest}f~ (${ex.cancel.count}종)</button>${topActs?`<small>${esc(topActs)}</small>`:''}${hbMcBadgeHTML(cB)}</span></div>`);
+ }
+ if(ex.input_buffer?.count){
+  const bB=hbMcBadge(ex.input_buffer.badge,true);
+  extraRows.push(`<div class="hb-mc-extra-row">${hbMcTermBtn('input_buffer','선입력')}<span class="hb-mc-extra-val"><button type="button" class="hb-mc-seek-link" data-mc-seek="${ex.input_buffer.earliest}" data-mc-seek-label="선입력 ${ex.input_buffer.earliest}f">${ex.input_buffer.earliest}f~ (${ex.input_buffer.count}종)</button>${hbMcBadgeHTML(bB)}</span></div>`);
+ }
+ if(Array.isArray(ex.super_armor)&&ex.super_armor.length){
+  const sB=hbMcBadge(ex.super_armor[0].badge,true);
+  const txt=ex.super_armor.map(w=>`${w.start}–${w.end}f`).join(', ');
+  extraRows.push(`<div class="hb-mc-extra-row">${hbMcTermBtn('super_armor','슈퍼아머')}<span class="hb-mc-extra-val"><button type="button" class="hb-mc-seek-link" data-mc-seek="${ex.super_armor[0].start}" data-mc-seek-label="슈퍼아머 ${ex.super_armor[0].start}f">${esc(txt)}</button>${hbMcBadgeHTML(sB)}</span></div>`);
+ }
+ if(Array.isArray(ex.hyper_armor)&&ex.hyper_armor.length){
+  const hB=hbMcBadge(ex.hyper_armor[0].badge,true);
+  const txt=ex.hyper_armor.map(w=>`${w.start}–${w.end}f`).join(', ');
+  extraRows.push(`<div class="hb-mc-extra-row">${hbMcTermBtn('hyper_armor','하이퍼아머')}<span class="hb-mc-extra-val"><button type="button" class="hb-mc-seek-link" data-mc-seek="${ex.hyper_armor[0].start}" data-mc-seek-label="하이퍼아머 ${ex.hyper_armor[0].start}f">${esc(txt)}</button>${hbMcBadgeHTML(hB)}</span></div>`);
+ }
+ if(Array.isArray(ex.motion_end_frames)&&ex.motion_end_frames.length){
+  const txt=ex.motion_end_frames.map(f=>`${f}f`).join(', ');
+  extraRows.push(`<div class="hb-mc-extra-row">${hbMcTermBtn('motion_end','모션 종료 표지')}<span class="hb-mc-extra-val"><button type="button" class="hb-mc-seek-link" data-mc-seek="${ex.motion_end_frames[0]}" data-mc-seek-label="종료 ${ex.motion_end_frames[0]}f">${esc(txt)}</button>${hbMcBadgeHTML('판정')}</span></div>`);
+ }
+ if(Array.isArray(ex.mot_speed_scale)&&ex.mot_speed_scale.length){
+  const mB=hbMcBadge(ex.mot_speed_scale[0].badge,true);
+  const txt=ex.mot_speed_scale.map(w=>`${w.start}–${w.end}f`).join(', ');
+  extraRows.push(`<div class="hb-mc-extra-row">${hbMcTermBtn('mot_speed_scale','재생 배속 트랙')}<span class="hb-mc-extra-val"><button type="button" class="hb-mc-seek-link" data-mc-seek="${ex.mot_speed_scale[0].start}" data-mc-seek-label="배속 ${ex.mot_speed_scale[0].start}f">${esc(txt)}</button>${hbMcBadgeHTML(mB)}</span></div>`);
+ }
+
+ return `<section class="hb-mc" id="hb-mc-panel" aria-label="분석 정보" data-mc-coverage="${esc(mc.event_coverage||'')}">
+  <div class="hb-mc-head"><div class="hb-mc-title"><h3>분석 정보</h3><button type="button" class="hb-mc-qbtn" data-mc-term="badge" aria-label="출처 배지 설명">?</button></div><span class="hb-mc-base">0f 기준 · 끝 포함 · 용어 길게 누르기/?</span></div>
+  <div class="hb-mc-tip" id="hb-mc-tip" role="region" aria-label="용어 설명" hidden></div>
+  <div class="hb-mc-kpis">
+   <div class="hb-mc-kpi" data-mc-field="total_frames">${hbMcTermBtn('total_frames','총 프레임')}<div class="hb-mc-val"><strong>${tfVal}f</strong>${hbMcBadgeHTML(tfBadge)}</div></div>
+   <div class="hb-mc-kpi" data-mc-field="original_fps">${hbMcTermBtn('original_fps','원본 FPS')}<div class="hb-mc-val"><strong>${esc(fpsTxt)}fps</strong>${hbMcBadgeHTML(fpsBadge)}</div></div>
+  </div>
+  <div class="hb-mc-hit" data-mc-field="hit_frames"><div class="hb-mc-rowhead">${hbMcTermBtn('hit_frames','타격 프레임 (판정 프레임)')}${hbMcBadgeHTML(hitBadge)}</div>${hitBody}</div>
+  <div class="hb-mc-phases" aria-label="공격 4단계 구간">${phasesHTML}</div>
+  ${mc.limitation?`<p class="hb-mc-limit">${esc(mc.limitation)}</p>`:''}
+  ${extraRows.length?`<details class="hb-mc-extra"><summary>추가 게임 이벤트 (${extraRows.length}종)</summary><div class="hb-mc-extra-list">${extraRows.join('')}</div></details>`:''}
+ </section>`;
+}
 function hbItemGame(it){
  const raw=String(it?.hb?.game||it?.game||'').trim();
  if(raw)return raw;
@@ -1911,8 +2224,9 @@ function hbOrderedGames(items){
 function hbDetail(it){
  const c=it.hb,view=hbView(it);
  const clipNum=String(c.clip||'').match(/(?:^|_)(\d{3})(?:_|$)/)?.[1];
- const fpsLabel=hbFpsLabel(c.fps);
- const frames=c.frames&&fpsLabel?`${c.frames}f · ${fpsLabel}fps`:c.frames;
+ const origFps=hbOrigFps(it),origFrames=hbOrigTotalFrames(it);
+ const fpsLabel=hbFpsLabel(origFps||c.fps);
+ const frames=(origFrames||c.frames)&&fpsLabel?`${origFrames||c.frames}f · ${fpsLabel}fps`:(origFrames||c.frames);
  const contact=c.evidence.ground_contact??(c.metrics['접지 표본 수']!=null?
   `${c.metrics['1cm 이내 접지 표본']??'—'} / ${c.metrics['접지 표본 수']} 표본 (1cm 이내)`:null);
  const motionFolder=it.folders.map(path).find(branch=>branch[0]?.startsWith('🗂')&&branch[2]);
@@ -1924,6 +2238,7 @@ function hbDetail(it){
   ...(hbHintBundle(it)?.hints.map(hint=>hint.label)||[])])];
  return `<section class="hb-detail"><nav class="hb-buttons" aria-label="재생판">${Object.keys(hbLabels).filter(key=>c.views[key]).map(key=>`<button data-hb-view="${key}" aria-pressed="${key===view}">${key==='follow'?'카메라 따라가기':key==='fixed'?'카메라 고정':hbLabels[key]}</button>`).join('')}</nav>${studioComboLink(it.id)}
  ${view==='approx'?'<p class="hb-note">근사 영상 · 물리 재계산</p>':view==='unknown'?'<p class="hb-note">원본 키 근거 확인 필요</p>':''}
+ ${hbMotionCardHTML(it)}
  <div class="hb-clip-facts">${hbRows({'게임':c.game_name||(c.game?hbGameShort(c.game):null),'캐릭터':character,'동작 분류':motion,'무기':weapon,'단계':!c.phase||c.phase==='확인 필요'?'확인 필요 · 수집 단계 미기록':c.phase,
   '원본 프레임':frames,'영상 프레임':c.video_frames,'접지':contact,'부착':c.evidence.weapon_attachment})}</div>
  ${hbDetailDatesHTML(it,'영상')}
@@ -6068,7 +6383,7 @@ function applyLocal(a,sign){const add=(a.type=='pf_add')==(sign>0);
  if(a.type=='memo'&&D.by[a.item]){const it=D.by[a.item],l=a.frame+'f '+a.text;if(sign>0)it.ann=(it.ann?it.ann+'\n':'')+l;else it.ann=it.ann.split('\n').filter(x=>x!=l).join('\n')}
  }
 // 새 버전 자동 적용: 켤 때·앱으로 돌아올 때·5분마다 확인 → 목록 화면에서 손 뗀 뒤 바로 새로 열림
-const BUILD=108,SHC=location.pathname.includes('/preview/')?'hb-preview-v6':'hb-shell-v6';
+const BUILD=109,SHC=location.pathname.includes('/preview/')?'hb-preview-v6':'hb-shell-v6';
 let hbReopened=false;
 let hbUpdateTimer=0;
 function hbApplyUpdate(){if(!updReady(true)){hbPullNotice('입력을 마친 뒤 새 버전을 적용합니다');return}location.replace(location.href)}
@@ -6283,7 +6598,7 @@ function renderTop(){
 
 // ---------- 상세 ----------
 
-function detailHTML(){const it=V.list[V.cur],wide=!narrow()&&!port();const fps=it.fps||0;
+function detailHTML(){const it=V.list[V.cur],wide=!narrow()&&!port();const fps=hbOrigFps(it),origFrames=hbOrigTotalFrames(it);
  const rail=it.hb?'':V.list.slice(Math.max(0,V.cur-1),V.cur+(wide?6:9)).map((x,k)=>{const i=Math.max(0,V.cur-1)+k;return `<div class="ri${i==V.cur?' cur':''}" data-go="${i}"><div class="th" ${thumbStyle(x)}></div><p>${esc(x.name)}</p></div>`}).join('');
  const info=it.hb?`<section class="hb-clip-panel" aria-label="클립 정보">${hbDetail(it)}</section>`:'';
  const pv=V.list[V.cur-1],nx=V.list[V.cur+1];
@@ -6293,9 +6608,10 @@ function detailHTML(){const it=V.list[V.cur],wide=!narrow()&&!port();const fps=i
  const activeViewLabel=activeViewMedia?'영상':(detDt.label||'영상');
  const mPartial=it.hb?.quality?.status==='partial';
  const mReason=mPartial?[hbReadableReasons(it.hb.quality.reason),it.hb.quality.reason_raw].filter(Boolean).join(' · '):'';
+ const detDurTxt=origFrames&&fps?origFrames+'f @ '+(hbFpsLabel(fps)||fps)+'fps':(it.dur?(fps?Math.round(it.dur*fps)+'f @ '+(hbFpsLabel(fps)||fps)+'fps':it.dur.toFixed(2)+'초'):'');
  return `<div id="det"><div class="pgr" id="pgr">${pv?`<div class="th gh l" ${thumbStyle(pv)}></div>`:''}<div class="vid${V.flip?' flip':''}" id="vid"><div class="th ps" ${thumbStyle(it)}></div><button type="button" class="ib hb-icon-btn x" data-a="close" aria-label="상세 닫기">${hbIcon('x')}</button><span class="pg">${V.cur+1} / ${V.list.length}</span><div class="msg">불러오는 중…</div><span class="hb-play-feedback" aria-hidden="true"></span>${hbMediaStampHTML(activeViewIso,true,activeViewLabel)}</div>${nx?`<div class="th gh r" ${thumbStyle(nx)}></div>`:''}</div>
  ${isV(it)?`<div class="hb-tl" id="hb-tl" role="group" aria-label="재생 타임라인 및 반복 구간"><div class="hb-tl-bar" id="hb-tl-bar"><div class="hb-tl-track"><div class="hb-tl-fill"></div><div class="hb-tl-shade-l" hidden></div><div class="hb-tl-shade-r" hidden></div><div class="hb-tl-range" hidden></div><div class="hb-tl-playhead"></div><button type="button" class="hb-tl-handle hb-tl-handle-a" data-tl-handle="a" aria-label="반복 시작 손잡이" aria-pressed="false"></button><button type="button" class="hb-tl-handle hb-tl-handle-b" data-tl-handle="b" aria-label="반복 끝 손잡이" aria-pressed="false"></button></div><div class="hb-tl-bubble" id="hb-tl-bubble" hidden></div></div><div class="hb-tl-meta" id="hb-tl-meta" hidden><button type="button" class="hb-tl-badge" id="hb-tl-badge" data-a="ab-desel" title="손잡이 선택 해제"></button><button type="button" class="hb-tl-clear" data-a="ab-clear" aria-label="구간 반복 해제">×</button></div>${hbHintLoopSeen()?'':'<div class="hb-tl-tip" id="hb-tl-tip"><span>양 끝 손잡이를 안쪽으로 끌면 그 구간만 반복돼요</span><button type="button" data-a="tl-tip-close" aria-label="안내 닫기">×</button></div>'}</div><div class="ctl">${hbRateHTML('data-a="rate"')}<button type="button" data-a="fb" aria-label="이전 프레임">−${fps?'1f':'1/30초'}</button><button type="button" data-a="ff" aria-label="다음 프레임">+${fps?'1f':'1/30초'}</button><button type="button" data-a="ab-start" aria-label="지금 위치를 반복 시작으로">시작</button><button type="button" data-a="ab-end" aria-label="지금 위치를 반복 끝으로">끝</button><button type="button" data-a="flip" class="${V.flip?'on':''}">좌우 반전</button>${it.hb?'':'<button type="button" data-a="memo">메모</button>'}<span class="fr" id="fr"></span></div>`:''}
- <div class="dt"><div><h2>${esc(it.name)}</h2><div class="dt-sub"><p>${esc(sub(it))}${it.dur?' · '+(fps?Math.round(it.dur*fps)+'f @ '+(hbFpsLabel(fps)||fps)+'fps':it.dur.toFixed(2)+'초'):''}${!it.hb&&pendOf(it.id)?' · PC 반영 대기':''}</p>${mPartial?`<button type="button" class="atlas-review-chip" data-a="motion-review" aria-expanded="false">일부 통과</button>`:''}</div></div><button type="button" class="hb-motion-board-btn${atlasPlan().items.some(x=>x.char_id===it.id)?' added':''}" data-a="board-add-motion" aria-label="개인 보드에 담기">${atlasPlan().items.some(x=>x.char_id===it.id)?'🧺 담김 ✓':'🧺 담기'}</button></div>${mPartial&&mReason?`<p class="atlas-review-reason atlas-detail-review" hidden><strong>일부 통과</strong> · ${esc(mReason)}</p>`:''}
+ <div class="dt"><div><h2>${esc(it.name)}</h2><div class="dt-sub"><p>${esc(sub(it))}${detDurTxt?' · '+detDurTxt:''}${!it.hb&&pendOf(it.id)?' · PC 반영 대기':''}</p>${mPartial?`<button type="button" class="atlas-review-chip" data-a="motion-review" aria-expanded="false">일부 통과</button>`:''}</div></div><button type="button" class="hb-motion-board-btn${atlasPlan().items.some(x=>x.char_id===it.id)?' added':''}" data-a="board-add-motion" aria-label="개인 보드에 담기">${atlasPlan().items.some(x=>x.char_id===it.id)?'🧺 담김 ✓':'🧺 담기'}</button></div>${mPartial&&mReason?`<p class="atlas-review-reason atlas-detail-review" hidden><strong>일부 통과</strong> · ${esc(mReason)}</p>`:''}
  ${!it.hb?`${hbDetailDatesHTML(it,'영상')}<div class="dtags">${it.tags.map(t=>`<span class="tg" data-at="${esc(t)}">${hbLabel(t)}</span>`).join('')}</div>${it.ann?`<div class="ann">${esc(it.ann)}</div>`:''}<div id="memo"></div><div class="lbl">${it.folders.map(f=>esc(path(f).join(' › '))).join('<br>')}</div>`:''}
  ${wide?'':it.hb?info:`<div class="strip" aria-label="같은 목록의 클립">${rail}</div>`}</div>
  ${wide?`<div class="rail">${it.hb?info:`<h5>같은 목록 ${V.list.length}개</h5>${rail}`}</div>`:''}
@@ -6314,8 +6630,9 @@ function bindDetail(){paintSheets($('#hb-detail-layer'));const it=V.list[V.cur],
  });
  const show=url=>{if(V.list[V.cur]!==it||!$('#vid')||$('#vid')!==box)return;if(isV(it)){const v=document.createElement('video');v.loop=true;v.muted=true;v.autoplay=true;v.playsInline=true;v.controls=false;v.disablePictureInPicture=true;v.setAttribute('playsinline','');v.setAttribute('muted','');hbApplyRate(v);
    const tl=$('#hb-tl'),tlBar=$('#hb-tl-bar'),track=tl?.querySelector('.hb-tl-track'),fill=tl?.querySelector('.hb-tl-fill'),head=tl?.querySelector('.hb-tl-playhead'),rng=tl?.querySelector('.hb-tl-range'),shL=tl?.querySelector('.hb-tl-shade-l'),shR=tl?.querySelector('.hb-tl-shade-r'),hA=tl?.querySelector('[data-tl-handle="a"]'),hB=tl?.querySelector('[data-tl-handle="b"]'),bub=$('#hb-tl-bubble'),meta=$('#hb-tl-meta'),badge=$('#hb-tl-badge');
-   const fps=it.fps||30;
-   const maxF=()=>{const d=v.duration||0;return Math.max(1,Math.round(d*fps))};
+   const origFps=hbOrigFps(it),fps=origFps||30,origTotal=hbOrigTotalFrames(it);
+   const maxF=()=>{if(origTotal>0)return origTotal;const d=v.duration||0;return Math.max(1,Math.round(d*fps))};
+   if(track)hbMcTimeline(it,track,v);
    const timeOf=f=>{const d=v.duration||0;if(!d)return 0;const m=maxF();return f>=m?d:Math.max(0,Math.min(d*0.9999,f/fps))};
    const frameAt=clientX=>{if(!track)return 0;const r=track.getBoundingClientRect();const k=Math.max(0,Math.min(1,(clientX-r.left)/Math.max(1,r.width)));return Math.round(k*maxF())};
    const pctOf=f=>Math.max(0,Math.min(100,f/maxF()*100));
@@ -6325,6 +6642,8 @@ function bindDetail(){paintSheets($('#hb-detail-layer'));const it=V.list[V.cur],
     const d=v.duration||0,t=v.currentTime||0,p=d?Math.max(0,Math.min(100,t/d*100)):0;
     if(fill)fill.style.width=p+'%';
     if(head)head.style.left=p+'%';
+    const frEl=$('#fr');
+    if(frEl&&d>0){if(origFps){const tot=origTotal>0?origTotal:Math.round(d*origFps);const cur=Math.max(0,Math.min(tot,Math.round(t*origFps)));frEl.textContent=cur+'f / '+tot+'f'}else frEl.textContent=t.toFixed(2)+' / '+d.toFixed(2)+'초'}
     const has=!!(V.ab&&V.ab.b!=null&&d>0);
     tl.classList.toggle('has-loop',has);
     const ctl=$('#hb-detail-layer .ctl');
@@ -6348,7 +6667,7 @@ function bindDetail(){paintSheets($('#hb-detail-layer'));const it=V.list[V.cur],
     }
    };
    window.hbLoopSync=syncLoop;
-   hbPresented(v,()=>{v.classList.add('rdy');msg.remove();hbApplyRate(v);if(track)hbHintTimeline(it,track,v);hbHintSeek(it,v);syncLoop()});v.src=url;box.appendChild(v);const pl=v.play();if(pl&&pl.catch)pl.catch(()=>{});
+   hbPresented(v,()=>{v.classList.add('rdy');msg.remove();hbApplyRate(v);if(track){hbMcTimeline(it,track,v);hbHintTimeline(it,track,v)}hbHintSeek(it,v);syncLoop()});v.src=url;box.appendChild(v);const pl=v.play();if(pl&&pl.catch)pl.catch(()=>{});
    const hasRVFC=typeof v.requestVideoFrameCallback==='function';
    let rewindTok=0,rewindTimer=0,rewindVfc=0;
    const cancelRewind=()=>{
@@ -6404,7 +6723,7 @@ function bindDetail(){paintSheets($('#hb-detail-layer'));const it=V.list[V.cur],
    const paint=()=>{if(!v.isConnected)return;const d=v.duration||0;
     clampLoop(v.currentTime,false);
     syncLoop();
-    const f=$('#fr');if(f)f.textContent=it.fps?Math.round(v.currentTime*it.fps)+'f / '+Math.round(d*it.fps)+'f':v.currentTime.toFixed(2)+' / '+d.toFixed(2)+'초';
+    const f=$('#fr');if(f){if(origFps){const tot=origTotal>0?origTotal:Math.round(d*origFps);const cur=Math.max(0,Math.min(tot,Math.round(v.currentTime*origFps)));f.textContent=cur+'f / '+tot+'f'}else f.textContent=v.currentTime.toFixed(2)+' / '+d.toFixed(2)+'초'}
     requestAnimationFrame(paint)};requestAnimationFrame(paint);
    if(tlBar){
     let st=null;
@@ -6763,7 +7082,7 @@ function closeDetail(){
 }
 
 // 뒤로 가기(갤럭시 뒤로 제스처): 열린 것부터 하나씩 닫고, 닫을 게 없으면 앱 종료
-function backOnce(){if($('#hb-help-layer')){hbCloseHelp();return true}if($('#hb-sort-sheet')){hbCloseSortSheet();return true}if($('#hb-motion-board-sheet')){$('#hb-motion-board-sheet').remove();return true}if($('#hb-studio-lib')){if(!studioDismiss())studioClose();return true}if($('#hb-samples')){if(sampleSession?.fullscreen)sampleFullscreen(sampleSession,false);else sampleClose();return true}if($('#app').classList.contains('hb-sheet-open')){hbCloseReason(V.list[V.cur]);return true}if($('#hb-hint-sheet:not([hidden])')){hbHintClear();return true}if($('.sheet')){document.querySelectorAll('.sheet,.dim:not(.dd)').forEach(x=>x.remove());return true}if(V.pop){V.pop='';V._kept=V.shown;render();return true}if(V.drawer){V.drawer=false;V._kept=V.shown;render();return true}if(V.stat){V.stat=false;V._kept=V.shown;render();return true}
+function backOnce(){if($('#hb-help-layer')){hbCloseHelp();return true}if($('#hb-mc-tip:not([hidden])')){hbMcHideTerm();return true}if($('#hb-sort-sheet')){hbCloseSortSheet();return true}if($('#hb-motion-board-sheet')){$('#hb-motion-board-sheet').remove();return true}if($('#hb-studio-lib')){if(!studioDismiss())studioClose();return true}if($('#hb-samples')){if(sampleSession?.fullscreen)sampleFullscreen(sampleSession,false);else sampleClose();return true}if($('#app').classList.contains('hb-sheet-open')){hbCloseReason(V.list[V.cur]);return true}if($('#hb-hint-sheet:not([hidden])')){hbHintClear();return true}if($('.sheet')){document.querySelectorAll('.sheet,.dim:not(.dd)').forEach(x=>x.remove());return true}if(V.pop){V.pop='';V._kept=V.shown;render();return true}if(V.drawer){V.drawer=false;V._kept=V.shown;render();return true}if(V.stat){V.stat=false;V._kept=V.shown;render();return true}
  if(V.view=='detail'){closeDetail();return true}if(V.selm){V.selm=false;V.sel.clear();V._kept=V.shown;render();return true}return false}
 if(!GAS){try{history.replaceState({eg:0},'');history.pushState({eg:1},'')}catch(e){}addEventListener('popstate',()=>{if(backOnce()){try{history.pushState({eg:1},'')}catch(e){}}else history.back()})}
 // ---------- 누름 처리 ----------
@@ -6815,21 +7134,22 @@ document.addEventListener('click',e=>{
  if(a=='savesearch'&&searching()){S.saved.push({name:S.tags.concat(S.not.map(t=>'−'+t),S.text?[S.text]:[]).join(' + '),tags:S.tags.slice(),not:S.not.slice(),mode:S.mode,text:S.text});save();return render()}
  if(a=='ext'&&hbActive()){const it=targets[0];const s=document.createElement('div');s.innerHTML=`<div class="dim in"></div><div class="sheet in"><h3>모션 추출을 요청할까요?</h3><p>${esc(it.name)} · ${esc(gameOf(it))}<br>HB 작업판에 추출 대기 작업을 등록합니다.</p><div class="bt"><b data-n>취소</b><b class="go" data-y>요청</b></div></div>`;$('#app').appendChild(s);
    s.onclick=ev=>{if(ev.target.closest('[data-y]'))act({type:'extract',item:it.id},'추출 요청: '+it.name);if(ev.target.closest('[data-y],[data-n],.dim'))s.remove();ev.stopPropagation()};return}
- const v=document.querySelector('#vid video'),it=V.list[V.cur],step=it&&it.fps?1/it.fps:1/30;
+ const v=document.querySelector('#vid video'),it=V.list[V.cur],origFps=hbOrigFps(it),step=origFps?1/origFps:1/30;
  if(a=='rate'){hbRateNext();if(v)hbApplyRate(v);return}
  if((a=='fb'||a=='ff')&&v){hbStepDetailFrame(a=='ff'?1:-1);return}
+ if(a=='mc-next-hit'&&v){hbJumpHitFrame(1);return}
  if(a=='motion-review'){const r=$('#hb-detail-layer .atlas-review-reason');if(r){r.hidden=!r.hidden;el.setAttribute('aria-expanded',String(!r.hidden))}return}
  if(a=='board-add-motion'&&it){n2OpenMotionSheet(it.id);return}
  if(a=='flip'){V.flip=!V.flip;$('#vid').classList.toggle('flip',V.flip);$('#vid').hbZoomRedraw?.();el.classList.toggle('on',V.flip);return}
  if(a=='ab-start'&&v&&v.duration){
   if(V.ab?.hint)hbHintClear();hbHintLoopDismiss();
-  const fps=it&&it.fps?it.fps:30,d=v.duration,maxF=Math.max(1,Math.round(d*fps)),aF=Math.min(maxF-1,Math.max(0,Math.round(v.currentTime*fps)));
+  const fps=origFps||30,d=v.duration,origTotal=hbOrigTotalFrames(it),maxF=origTotal>0?origTotal:Math.max(1,Math.round(d*fps)),aF=Math.min(maxF-1,Math.max(0,Math.round(v.currentTime*fps)));
   const bF=V.ab&&V.ab.b!=null&&V.ab.bF>aF?V.ab.bF:maxF;
   V.ab={a:aF/fps,b:bF>=maxF?d:bF/fps,aF,bF,sel:'a'};window.hbLoopSync?.();return;
  }
  if(a=='ab-end'&&v&&v.duration){
   if(V.ab?.hint)hbHintClear();hbHintLoopDismiss();
-  const fps=it&&it.fps?it.fps:30,d=v.duration,maxF=Math.max(1,Math.round(d*fps)),bF=Math.max(1,Math.min(maxF,Math.round(v.currentTime*fps)));
+  const fps=origFps||30,d=v.duration,origTotal=hbOrigTotalFrames(it),maxF=origTotal>0?origTotal:Math.max(1,Math.round(d*fps)),bF=Math.max(1,Math.min(maxF,Math.round(v.currentTime*fps)));
   const aF=V.ab&&V.ab.b!=null&&V.ab.aF<bF?V.ab.aF:0;
   V.ab={a:aF/fps,b:bF>=maxF?d:bF/fps,aF,bF,sel:'b'};window.hbLoopSync?.();return;
  }
@@ -6837,8 +7157,8 @@ document.addEventListener('click',e=>{
  if(a=='ab-desel'){if(V.ab){V.ab.sel=null;window.hbLoopSync?.()}return}
  if(a=='tl-tip-close'){hbHintLoopDismiss();return}
  if(a=='memo'&&v){
-  v.pause();const fr=Math.round(v.currentTime*(it.fps||30));
-  $('#memo').innerHTML=`<div class="memo"><span class="tg">${fr}f${it.fps?'':' (30fps 기준)'}</span>
+  v.pause();const fr=Math.round(v.currentTime*(origFps||30));
+  $('#memo').innerHTML=`<div class="memo"><span class="tg">${fr}f${origFps?'':' (30fps 기준)'}</span>
   <input id="mm" data-hb-keyboard-input inputmode="text" enterkeyhint="send" lang="ko" aria-label="프레임 메모" placeholder="프레임 메모">
   ${hbKeyboardButton('mm',true)}<button type="button" id="mm-send">저장</button></div>`;
   const memo=$('#mm'),submit=()=>{
@@ -6860,6 +7180,43 @@ document.addEventListener('click',e=>{
   else if(target==='weapons'){hbImgSearch.studioQuery.weapons=hbImgSearch.query;hbImgSearch.studioRank.weapons=new Map(hbImgSearch.byKind.weapon.map((r,i)=>[r.id,i]));hbImgSearch.studioMeta.weapons=`그림 검색 · ${hbImgSearch.byKind.weapon.length}건 (${Math.round(hbImgSearch.elapsedMs)}ms)`;studioOpen('weapons',jmp)}
   return}
 });
+// ---------- BUILD 109 (N4): 용어 ? 클릭·길게 누르기 · 분석 구간 이동 ----------
+let hbMcLpTimer=0,hbMcLpFired=false,hbMcLpPos=null;
+document.addEventListener('pointerdown',e=>{
+ const termEl=e.target.closest?.('[data-mc-term]');
+ if(!termEl||e.button>0)return;
+ clearTimeout(hbMcLpTimer);hbMcLpFired=false;
+ hbMcLpPos={x:e.clientX,y:e.clientY,el:termEl};
+ hbMcLpTimer=setTimeout(()=>{
+  hbMcLpTimer=0;
+  if(!hbMcLpPos||!termEl.isConnected)return;
+  hbMcLpFired=true;
+  hbMcShowTerm(termEl.dataset.mcTerm,true);
+ },420);
+},{passive:true});
+document.addEventListener('pointermove',e=>{
+ if(!hbMcLpTimer||!hbMcLpPos)return;
+ if(Math.hypot(e.clientX-hbMcLpPos.x,e.clientY-hbMcLpPos.y)>8){clearTimeout(hbMcLpTimer);hbMcLpTimer=0;hbMcLpPos=null}
+},{passive:true});
+for(const ev of ['pointerup','pointercancel'])document.addEventListener(ev,()=>{if(hbMcLpTimer){clearTimeout(hbMcLpTimer);hbMcLpTimer=0}hbMcLpPos=null},{passive:true});
+document.addEventListener('contextmenu',e=>{if(e.target.closest?.('[data-mc-term]'))e.preventDefault()});
+document.addEventListener('click',e=>{
+ const tipClose=e.target.closest?.('[data-mc-tip-close]');
+ if(tipClose){e.stopPropagation();hbMcHideTerm();return}
+ const termEl=e.target.closest?.('[data-mc-term]');
+ if(termEl){
+  e.stopPropagation();
+  if(hbMcLpFired){hbMcLpFired=false;return}
+  hbMcShowTerm(termEl.dataset.mcTerm,false);
+  return;
+ }
+ const seekEl=e.target.closest?.('[data-mc-seek]');
+ if(seekEl){
+  e.stopPropagation();
+  hbSeekOrigFrame(Number(seekEl.dataset.mcSeek),seekEl.dataset.mcSeekLabel||'');
+  return;
+ }
+});
 // ---------- BUILD 107: PC·덱스 키보드 단축키 + ? 단축키 도움말 ----------
 let hbLastKeyNav=false,hbHelpReturnFocus=null;
 document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')hbLastKeyNav=false},{passive:true,capture:true});
@@ -6877,7 +7234,7 @@ function hbStepDetailFrame(delta){
  if(!v||!it)return false;
  box?.classList.add('hb-inspected');
  v._hbCancelRewind?.();v.pause();
- const fps=it.fps||30,step=1/fps,d=v.duration||0,maxF=Math.max(1,Math.round(d*fps));
+ const fps=hbOrigFps(it)||30,step=1/fps,d=v.duration||0,origTotal=hbOrigTotalFrames(it),maxF=origTotal>0?origTotal:Math.max(1,Math.round(d*fps));
  if(V.ab&&V.ab.b!=null&&(V.ab.sel==='a'||V.ab.sel==='b')&&d>0){
   if(V.ab.hint){delete V.ab.hint;hbHintFocus=null}
   if(V.ab.sel==='a'){const aF=Math.max(0,Math.min((V.ab.bF??maxF)-1,(V.ab.aF??Math.round(V.ab.a*fps))+delta));V.ab.aF=aF;V.ab.a=Math.min(d*0.9999,aF/fps);v.currentTime=V.ab.a}
@@ -6909,6 +7266,7 @@ function hbOpenHelp(){
    [['Home','End'],'처음 · 끝 항목'],
    [['Space'],'영상 재생 · 멈춤'],
    [[',','.'],'한 프레임 뒤 · 앞 (영상)'],
+   [['H'],'다음 타격 프레임 이동 (Shift+H 이전 · 대검 분석)'],
    [['Esc'],'닫기']
   ])}</section>
   <section class="hb-help-sec"><h3>확대 · 축소 (사진 · 영상 영역)</h3>${rows([
@@ -6972,6 +7330,7 @@ function hbDesktopKey(e){
  const isQuestion=!e.ctrlKey&&!e.metaKey&&!e.altKey&&(key==='?'||(e.shiftKey&&code==='Slash'));
  const isComma=!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey&&(key===','||code==='Comma');
  const isPeriod=!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey&&(key==='.'||code==='Period');
+ const isKeyH=!e.ctrlKey&&!e.metaKey&&!e.altKey&&(key==='h'||key==='H'||code==='KeyH');
  const isZero=!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey&&(key==='0'||code==='Digit0'||code==='Numpad0');
 
  // 1) 도움말 창 최우선 처리
@@ -7076,6 +7435,7 @@ function hbDesktopKey(e){
   }
   if(isComma){if(hbStepDetailFrame(-1)){e.preventDefault();e.stopPropagation()}return}
   if(isPeriod){if(hbStepDetailFrame(1)){e.preventDefault();e.stopPropagation()}return}
+  if(isKeyH){if(hbMcData(V.list[V.cur])){e.preventDefault();e.stopPropagation();hbJumpHitFrame(e.shiftKey?-1:1)}return}
   if(isZero){const box=$('#vid');if(box?.hbZoomReset){e.preventDefault();e.stopPropagation();box.hbZoomReset();return}}
   return;
  }
