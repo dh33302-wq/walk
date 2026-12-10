@@ -1700,7 +1700,7 @@ const hbTypes=new Set(['pf_add','pf_remove','verify','memo','extract','hb_verdic
 // ---------- SigLIP2 그림 검색 (BUILD 76 · R2 BUILD 78 · R3 BUILD 79 · R4 BUILD 80 · R5 BUILD 81 · R6 BUILD 82 · R7 BUILD 83) ----------
 const IMG_SEARCH_ENABLED=true;
 const HB_IMG_MAX_WAIT_MS=180000;
-const HB_GAME_SHORT_NAMES={mhwilds:'몬헌 와일즈',ff7r:'FF7 리버스'};
+const HB_GAME_SHORT_NAMES={mhwilds:'몬헌 와일즈',ff7r:'FF7 리버스',khazan:'카잔'};
 const HB_CHAR_ROLES={
  player:{label:'플레이어',cls:'player'},
  npc:{label:'NPC',cls:'npc'},
@@ -6383,7 +6383,7 @@ function applyLocal(a,sign){const add=(a.type=='pf_add')==(sign>0);
  if(a.type=='memo'&&D.by[a.item]){const it=D.by[a.item],l=a.frame+'f '+a.text;if(sign>0)it.ann=(it.ann?it.ann+'\n':'')+l;else it.ann=it.ann.split('\n').filter(x=>x!=l).join('\n')}
  }
 // 새 버전 자동 적용: 켤 때·앱으로 돌아올 때·5분마다 확인 → 목록 화면에서 손 뗀 뒤 바로 새로 열림
-const BUILD=109,SHC=location.pathname.includes('/preview/')?'hb-preview-v6':'hb-shell-v6';
+const BUILD=110,SHC=location.pathname.includes('/preview/')?'hb-preview-v6':'hb-shell-v6';
 let hbReopened=false;
 let hbUpdateTimer=0;
 function hbApplyUpdate(){if(!updReady(true)){hbPullNotice('입력을 마친 뒤 새 버전을 적용합니다');return}location.replace(location.href)}
