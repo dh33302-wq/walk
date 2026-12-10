@@ -2685,7 +2685,7 @@ function hbAnchorWarning(){
 }
 function hbListTop(){
  const title=hbLabel(hbLibraryTitle());
- const chip=(label,icon,action,on)=>`<button type="button" class="hb-ui-chip" data-a="${action}" ${on==null?'':`aria-pressed="${on}"`}>${hbIcon(icon)}${label}</button>`;
+ const chip=(label,icon,action,on,tip)=>`<button type="button" class="hb-ui-chip" data-a="${action}" ${on==null?'':`aria-pressed="${on}"`}${tip?` title="${esc(tip)}" data-hb-tip="${esc(tip)}"`:''}>${hbIcon(icon)}${label}</button>`;
  const tags=[...S.tags.filter(tag=>tag!=='HB Library').map(tag=>`<button type="button" class="hb-ui-chip" data-rt="${esc(tag)}" aria-label="${hbLabel(tag)} 태그 제거" aria-pressed="true">${hbLabel(tag)}${hbIcon('x')}</button>`),
   ...S.not.map(tag=>`<button type="button" class="hb-ui-chip is-excluded" data-rn="${esc(tag)}" aria-label="${hbLabel(tag)} 제외 해제">제외 ${hbLabel(tag)}${hbIcon('x')}</button>`)].join('');
  const hasHB=Object.keys(D.cfg.hb||{}).length>0;
@@ -2698,7 +2698,7 @@ function hbListTop(){
  <button type="button" class="hb-icon-btn" data-a="sort" aria-label="필터와 정렬" aria-expanded="${V.pop==='sort'}">${hbIcon('sliders-horizontal')}</button></div>
  ${hbImgSearchBarHTML('library')}
  ${hbMotionGameFiltersHTML()}
- <div class="hb-refine" aria-label="검색 필터">${chip('태그','tag','tags',null)}${chip('1차 범위','target','scope1',!!S.scope1)}${hasHB?chip('HB 클립','video','hbfilter',S.tags.includes('HB Library')):''}${hasHB?chip('완전 통과만','check','hbfull',!!S.hbFull):''}${chip('내 메모','pencil','mynotes',!!S.myNotes)}<div id="hb-road-slot">${hbRoadSmall()}</div>${tags}</div></div>`;
+ <div class="hb-refine" aria-label="검색 필터">${chip('태그','tag','tags',null)}${chip('1차 범위','target','scope1',!!S.scope1,'지금 1차로 만드는 범위(남성 인간형·대검)만 봅니다')}${hasHB?chip('새로 뽑은 클립만','video','hbfilter',S.tags.includes('HB Library'),'옛 Eagle 자료는 빼고, HB 기준으로 새로 뽑은 모션만 봅니다'):''}${hasHB?chip('완전 통과만','check','hbfull',!!S.hbFull,'검수를 끝까지 통과한 새 클립만 봅니다'):''}${chip('내 메모','pencil','mynotes',!!S.myNotes)}<div id="hb-road-slot">${hbRoadSmall()}</div>${tags}</div></div>`;
 }
 
 const hbGrip=()=>'<span class="hb-grip" data-hb-drag aria-hidden="true"></span>';
@@ -2707,11 +2707,95 @@ function hbTagCatalog(){
  if(!D._tc){D._tc=new Map();for(const item of D.items)for(const tag of item.tags)D._tc.set(tag,(D._tc.get(tag)||0)+1)}
  return D._tc;
 }
+// 'HB 클립'을 켠 동안에는 새 클립이 가진 태그와 그 개수만 보여 준다(없는 조합으로 0건이 되지 않게).
+function hbTagCatalogView(){
+ if(!S.tags.includes('HB Library'))return hbTagCatalog();
+ if(!D._tcHb||D._tcHbFor!==D._tc){hbTagCatalog();D._tcHb=new Map();D._tcHbFor=D._tc;for(const item of D.items)if(item.hb)for(const tag of item.tags)D._tcHb.set(tag,(D._tcHb.get(tag)||0)+1)}
+ return D._tcHb;
+}
+// ---------- 비슷한 말 검색 (항목 141) ----------
+// 라이브러리·캐릭터 도감·무기 도감의 검색이 이 한 곳의 사전을 함께 쓴다(이유 검색의 hbReasonSynonyms와 같은 묶음 방식).
+// 한 줄 = [[이 말을 치면 켜지는 말, 같은 뜻의 말…], [같이 찾아 줄 더 구체적인 말…]]. 태그·이름에 실제로 있는 말만 적는다.
+const hbSynGroups=[
+ [['공격','어택','attack','atk','타격','때리기','때림','치기','베기','휘두르기','내려치기','slash','strike','swing'],[]],
+ [['콤보','연속기','연타','combo'],['2연타','3연타','4연타','다연타']],
+ [['이동','무브','move','locomotion'],['걷기','달리기','조깅','스프린트','walk','sprint','회피']],
+ [['걷기','걷다','걸음','walk','walking'],[]],
+ [['달리기','뛰기','run','running','dash'],[]],
+ [['스프린트','질주','sprint'],[]],
+ [['점프','도약','jump','낙하','착지','landing'],[]],
+ [['회피','구르기','피하기','대쉬','대시','dodge','evade','avoid','roll'],[]],
+ [['대기','idle','가만히','서있기'],[]],
+ [['피격','피해','맞기','경직','damage','dmg','hurt'],[]],
+ [['넉백','날려감','knockback','날아가기'],[]],
+ [['다운','쓰러짐'],['다운']],
+ [['사망','죽음','죽기','death','dead'],[]],
+ [['가드','막기','guard','block'],['패링']],
+ [['패링','parry'],[]],
+ [['카운터','반격','counter'],[]],
+ [['처형','마무리','피니시','finisher','execution'],[]],
+ [['잡기','메치기','그랩','grab','throw'],[]],
+ [['스킬','특수기','마법','magic','skill','ability'],[]],
+ [['발도','뽑기','draw'],[]],
+ [['납도','집어넣기','sheathe','sheath'],[]],
+ [['칼','검','도검','sword','blade','블레이드'],['대검','태도','카타나','katana','한손검','쌍검','롱소드','그레이트소드','great_sword','long_sword','dual_blades','sword_and_shield','단검','곡도','직검']],
+ [['대검','특대검','그레이트소드','great_sword','greatsword','버스터소드','buster'],[]],
+ [['태도','카타나','katana','long_sword','외날검'],[]],
+ [['한손검','sword_and_shield','직검'],[]],
+ [['쌍검','dual_blades','양날검','트윈'],[]],
+ [['도끼','액스','axe','switch_axe','charge_blade'],['슬래시 액스','차지 액스']],
+ [['창','랜스','lance','gunlance','스피어','spear'],['건랜스','도끼창','글레이브']],
+ [['활','bow','보우','석궁','crossbow','bowgun'],['헤비보우건','라이트보우건']],
+ [['망치','해머','hammer','둔기','메이스'],[]],
+ [['총','gun','소총','권총','rifle','shotgun','handgun'],['gun_arm','총기']],
+ [['피리','hunting_horn'],[]],
+ [['조충곤','insect_glaive','곤충'],[]],
+ [['방패','실드','shield'],[]],
+ [['npc','엔피씨','주민','민간인','시민'],['npc']],
+ [['적','enemy','에너미','몬스터','monster'],['enemy','일반 적']],
+ [['보스','boss'],['보스']],
+ [['주인공','플레이어','player','pc'],['플레이어','player']],
+ [['남자','남성','male','man'],['male','남성','남자']],
+ [['여자','여성','female','woman'],['female','여성','여자']],
+ [['ff7','ff7r','파판7','리버스','ff7 리버스','파이널판타지7'],['final fantasy vii','ff7r','리버스']],
+ [['와일즈','mhwilds','몬헌','몬헌와일즈','monster hunter wilds'],['mhwilds','wilds','와일즈']],
+ [['카잔','khazan','first berserker'],['khazan','카잔']],
+ [['ff16','파판16'],['final fantasy xvi','ff16']]
+];
+const hbSynNorm=s=>String(s==null?'':s).normalize('NFC').toLowerCase().trim();
+// 칸에 친 한 마디 → {lit: 친 그대로, ext: 같이 찾을 말들}
+function hbSynTerms(token){
+ const t=hbSynNorm(token),ext=new Set();if(!t)return {lit:'',ext:[]};
+ const latin=/^[a-z0-9_ ]+$/.test(t);
+ for(const [aliases,extra] of hbSynGroups){
+  const hit=aliases.some(a=>a===t||(t.length>=2&&a.length>=2&&(latin?t.startsWith(a)&&a.length>=3:a.startsWith(t)||t.startsWith(a))));
+  if(hit)for(const w of aliases.concat(extra))if(w!==t&&(w.length>=2))ext.add(w);
+ }
+ return {lit:t,ext:[...ext]};
+}
+// 짧은 영어 말(4글자 이하)은 낱말 머리에서만 맞춘다('run'이 'brunt'에 걸리지 않게, 'male'이 'female'에 걸리지 않게).
+function hbSynTest(term){
+ if(/^[a-z0-9]{1,4}$/.test(term)){const rx=new RegExp('(^|[^a-z0-9])'+term);return h=>rx.test(h)}
+ return h=>h.includes(term);
+}
+// 문장 → 판정 함수(낱말마다 '친 말 또는 비슷한 말'이 있어야 하고, 낱말 사이는 모두 있어야 함)
+function hbSearchMatcher(query){
+ const tokens=hbSynNorm(query).split(/\s+/).filter(Boolean);
+ if(!tokens.length)return null;
+ const tests=tokens.map(tok=>{const e=hbSynTerms(tok);return [h=>h.includes(e.lit),...e.ext.map(hbSynTest)]});
+ return hay=>tests.every(ts=>ts.some(f=>f(hay)));
+}
+let hbMatchQ='',hbMatchFn=null;
+function hbMatchCached(q,hay){if(q!==hbMatchQ){hbMatchQ=q;hbMatchFn=hbSearchMatcher(q)}return hbMatchFn?hbMatchFn(hay):true}
+// 라이브러리 항목의 찾는 글: 이름·게임·태그(태그 이름을 그대로 쳐도 찾히게)
+function hbItemHay(it){
+ return it._hay||(it._hay=[it.name,it.game,it.game?hbGameShort(it.game):'',it.game?studioGame(it.game):'',it.hb?.game_name,...(it.tags||[])].filter(Boolean).join(' ').toLowerCase());
+}
 
 function hbFilterSheet(){
  const sorts=[['updated','최근 반영순'],['name','이름순'],['number','번호순'],['game','게임 순서'],['dur','길이']];
  const curSort=S.sort==='dur'?'dur':hbSortGet('library');
- const tags=[...hbTagCatalog()].filter(([name])=>name!=='HB Library').sort((a,b)=>b[1]-a[1]).slice(0,12);
+ const tags=[...hbTagCatalogView()].filter(([name])=>name!=='HB Library').sort((a,b)=>b[1]-a[1]).slice(0,12);
  const selected=S.tags.filter(name=>name!=='HB Library'),excluded=S.not;
  return `<button type="button" class="hb-sheet-dim" aria-label="필터 닫기" data-a="filter-close"></button><section class="pop hb-ui-sheet" role="dialog" aria-modal="true" aria-label="필터와 정렬">
  ${hbGrip()}<header class="hb-sheet-head"><h2>필터와 정렬</h2><button type="button" class="hb-icon-btn" data-a="filter-close" aria-label="필터 닫기">${hbIcon('x')}</button></header>
@@ -5019,7 +5103,7 @@ function atlasMatches(c,except=''){
  const q=hbImgSearch.studioQuery.cards.trim().toLowerCase();
  if(!q)return true;
  const hay=[c.name,c.id,c.group,c.game,hbGameShort(c.game),c.kind,hbCharRole(c.kind).label,c.filters?.weapon,c.filters?.sex,c.filters?.category,c.filters?.body_type,...(c.elements||[])].filter(Boolean).join(' ').toLowerCase();
- return hay.includes(q);
+ return hbMatchCached(q,hay);
 }
 function atlasApplyFilter(){const root=studioStage(),countEl=root?.querySelector('[data-atlas-count]');if(!countEl)return;let count=0;root.querySelectorAll('[data-atlas-card]').forEach(el=>{const match=atlasMatches(atlasCard(el.dataset.atlasCard));el.hidden=!match;if(match)count++});countEl.textContent=count+'명';root.querySelectorAll('[data-atlas-filter]').forEach(b=>{const group=b.dataset.atlasGroup,value=b.dataset.atlasValue,selected=group==='all'?!Object.keys(atlasFilter).length:atlasFilter[group]===value;b.setAttribute('aria-pressed',String(selected));if(group!=='all'){const n=atlasCards().filter(c=>atlasMatches(c,group)&&(group==='fav'?atlas.favorites.includes(c.id):group==='folder'?(atlas.folders[value]||[]).includes(c.id):group==='game'?c.game===value:(c.filters?.[group]||'미확인')===value)).length;b.textContent=b.dataset.atlasLabel+' · '+n}})}
 function atlasFilterLabel(group,value){
@@ -5228,7 +5312,7 @@ function weaponMatches(card,except=''){
  const q=hbImgSearch.studioQuery.weapons.trim().toLowerCase();
  if(!q)return true;
  const hay=[card.name,card.series,card.type,weaponTypeLabel(card),card.game,hbGameShort(card.game),studioGame(card.game),card.id].filter(Boolean).join(' ').toLowerCase();
- return hay.includes(q);
+ return hbMatchCached(q,hay);
 }
 function weaponSelectLists(baseRows=weaponRows()){
  const byGame=baseRows.filter(x=>!weaponGame||x.game===weaponGame);
@@ -6383,7 +6467,7 @@ function applyLocal(a,sign){const add=(a.type=='pf_add')==(sign>0);
  if(a.type=='memo'&&D.by[a.item]){const it=D.by[a.item],l=a.frame+'f '+a.text;if(sign>0)it.ann=(it.ann?it.ann+'\n':'')+l;else it.ann=it.ann.split('\n').filter(x=>x!=l).join('\n')}
  }
 // 새 버전 자동 적용: 켤 때·앱으로 돌아올 때·5분마다 확인 → 목록 화면에서 손 뗀 뒤 바로 새로 열림
-const BUILD=110,SHC=location.pathname.includes('/preview/')?'hb-preview-v6':'hb-shell-v6';
+const BUILD=111,SHC=location.pathname.includes('/preview/')?'hb-preview-v6':'hb-shell-v6';
 let hbReopened=false;
 let hbUpdateTimer=0;
 function hbApplyUpdate(){if(!updReady(true)){hbPullNotice('입력을 마친 뒤 새 버전을 적용합니다');return}location.replace(location.href)}
@@ -6438,7 +6522,7 @@ function hbLibraryFiltered(applyGame=true){
  if(S.not.length)L=L.filter(it=>!S.not.some(t=>it.tags.includes(t)));
  const useImgRank=hbImgSearch.active&&S.text&&S.text===hbImgSearch.query&&hbImgSearch.byKind.motion.length>0;
  if(useImgRank){const rk=new Map(hbImgSearch.byKind.motion.map((r,i)=>[r.id,i]));L=L.filter(it=>rk.has(it.id))}
- else if(S.text){const q=S.text.toLowerCase();L=L.filter(it=>{const hay=[it.name,it.game,it.game?hbGameShort(it.game):'',it.game?studioGame(it.game):'',it.hb?.game_name].filter(Boolean).join(' ').toLowerCase();return hay.includes(q)})}
+ else if(S.text){const match=hbSearchMatcher(S.text);if(match)L=L.filter(it=>match(hbItemHay(it)))}
  if(applyGame){
   const allGames=hbOrderedGames(D.items);
   if(S.hbGame&&!allGames.includes(S.hbGame))S.hbGame='';
@@ -7170,8 +7254,8 @@ document.addEventListener('click',e=>{
  }});
 // 검색 입력: 태그 추천 (앞에 - 를 붙이면 제외)
 document.addEventListener('input',e=>{if(e.target.id!='q')return;if(hbImgSearch.scope==='all'&&(hbImgSearch.pending||hbImgSearch.active||hbImgSearch.error)){hbImgInvalidate('all');$('.hb-list-tools .hb-img-bar')?.remove();const btn=$('[data-a="img-search"]');if(btn)btn.setAttribute('aria-pressed','false')}const raw=e.target.value,neg=raw.startsWith('-'),q=raw.replace(/^-/,'').trim().toLowerCase();document.querySelectorAll('.sug').forEach(x=>x.remove());if(!q)return;
- const hit=[...hbTagCatalog()].filter(([t])=>t.toLowerCase().includes(q)&&!S.tags.includes(t)).sort((a,b)=>b[1]-a[1]).slice(0,8);const s=document.createElement('div');s.className='sug';
- s.innerHTML=hit.map(([t,n])=>`<div data-t="${esc(t)}">${neg?'제외: ':''}${hbLabel(t)}<span>${n}</span></div>`).join('')+`<div data-name="1">이름에 "${esc(raw)}" 포함<span>↵</span></div>`;$('.hb-search').appendChild(s);
+ const ex=hbSynTerms(q),tagTests=[h=>h.includes(ex.lit),...ex.ext.map(hbSynTest)];const hit=[...hbTagCatalogView()].filter(([t])=>!S.tags.includes(t)&&tagTests.some(f=>f(t.toLowerCase()))).sort((a,b)=>b[1]-a[1]).slice(0,8);const s=document.createElement('div');s.className='sug';
+ s.innerHTML=hit.map(([t,n])=>`<div data-t="${esc(t)}">${neg?'제외: ':''}${hbLabel(t)}<span>${n}</span></div>`).join('')+`<div data-name="1">이름·태그·비슷한 말로 "${esc(raw)}" 찾기<span>↵</span></div>`;$('.hb-search').appendChild(s);
  s.onclick=ev=>{const d=ev.target.closest('div[data-t],div[data-name]');if(!d)return;hbImgInvalidate('all');if(d.dataset.t)(neg?S.not:S.tags).push(d.dataset.t),S.text='';else S.text=raw;V._kept=0;save();render();ev.stopPropagation()}});
 document.addEventListener('click',e=>{
  const clr=e.target.closest('[data-img-clear]');if(clr&&!clr.closest('#hb-studio-lib')){e.preventDefault();hbImgSearchClear(clr.dataset.imgClear||'all');return}
@@ -7180,6 +7264,25 @@ document.addEventListener('click',e=>{
   else if(target==='weapons'){hbImgSearch.studioQuery.weapons=hbImgSearch.query;hbImgSearch.studioRank.weapons=new Map(hbImgSearch.byKind.weapon.map((r,i)=>[r.id,i]));hbImgSearch.studioMeta.weapons=`그림 검색 · ${hbImgSearch.byKind.weapon.length}건 (${Math.round(hbImgSearch.elapsedMs)}ms)`;studioOpen('weapons',jmp)}
   return}
 });
+// ---------- 필터 칩 한 줄 설명 (항목 141): 길게 누르면(폰) 설명이 뜨고, 마우스를 올리면 title로 보인다 ----------
+let hbTipTimer=0,hbTipFired=false,hbTipEl=null,hbTipHide=0;
+function hbTipClose(){clearTimeout(hbTipHide);hbTipEl?.remove();hbTipEl=null}
+document.addEventListener('pointerdown',e=>{
+ hbTipClose();const chipEl=e.target.closest?.('[data-hb-tip]');if(!chipEl||e.button>0)return;
+ clearTimeout(hbTipTimer);hbTipFired=false;const x0=e.clientX,y0=e.clientY;
+ const move=m=>{if(Math.hypot(m.clientX-x0,m.clientY-y0)>8){clearTimeout(hbTipTimer);cleanup()}};
+ const cleanup=()=>{document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',cleanup);document.removeEventListener('pointercancel',cleanup)};
+ document.addEventListener('pointermove',move,{passive:true});document.addEventListener('pointerup',cleanup,{once:true});document.addEventListener('pointercancel',cleanup,{once:true});
+ const r=chipEl.getBoundingClientRect(),text=chipEl.dataset.hbTip;   // 누른 순간의 자리·글을 잡아 둔다(그 사이 화면이 다시 그려져도 뜬다)
+ hbTipTimer=setTimeout(()=>{
+  hbTipFired=true;hbTipClose();
+  const tip=document.createElement('div');tip.className='hb-chip-tip';tip.setAttribute('role','status');tip.textContent=text;
+  tip.style.cssText='position:fixed;z-index:80;max-width:min(280px,calc(100vw - 24px));background:#2e2e33;color:#f3f3f5;border-radius:12px;padding:9px 13px;font-size:13px;line-height:1.45;box-shadow:0 6px 24px #0008;left:'+Math.max(12,Math.min(r.left,innerWidth-292))+'px;top:'+(r.bottom+8)+'px';
+  document.body.appendChild(tip);hbTipEl=tip;hbTipHide=setTimeout(hbTipClose,3500);
+ },450);
+},{passive:true});
+document.addEventListener('contextmenu',e=>{if(e.target.closest?.('[data-hb-tip]')&&hbTipFired)e.preventDefault()});
+document.addEventListener('click',e=>{if(hbTipFired&&e.target.closest?.('[data-hb-tip]')){e.stopPropagation();e.preventDefault();hbTipFired=false}},true);
 // ---------- BUILD 109 (N4): 용어 ? 클릭·길게 누르기 · 분석 구간 이동 ----------
 let hbMcLpTimer=0,hbMcLpFired=false,hbMcLpPos=null;
 document.addEventListener('pointerdown',e=>{
