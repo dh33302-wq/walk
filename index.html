@@ -1372,7 +1372,7 @@ const WEB=!GAS&&(location.protocol=="https:"||!!TESTB),DRV=GAS||(WEB&&!TESTB);  
 const gasUrl=()=>{if(TESTB)return TESTB;try{return localStorage.getItem('walk_gas_url')||''}catch(e){return ''}};
 const okUrl=u=>/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec/.test(u)||!!TESTB;
 const CS={async get(k){try{const c=await caches.open('eg-data'),r=await c.match('/d/'+k);return r?await r.json():null}catch(e){return null}},
- async put(k,v){try{const c=await caches.open('eg-data');await c.put('/d/'+k,new Response(JSON.stringify(v),{headers:{'Content-Type':'application/json'}}))}catch(e){}}};
+ async put(k,v){try{const c=await caches.open('eg-data');await c.put('/d/'+k,new Response(JSON.stringify(v),{headers:{'Content-Type':'application/json'}}));return true}catch(e){return false}}};
 const tick=n=>{try{navigator.vibrate&&navigator.vibrate(n||8)}catch(e){}};
 const LS={get(k,d){try{const v=localStorage.getItem('walk_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('walk_'+k,JSON.stringify(v))}catch(e){}}};
 // ---------- 드라이브 연결 ----------
@@ -1713,7 +1713,8 @@ function hbGameShort(key){
 }
 function hbCharRole(kind){
  const k=String(kind||'').trim().toLowerCase();
- return HB_CHAR_ROLES[k]||{label:'미분류',cls:'unknown'};
+ // 카잔 도감 분류값 player_outfit·enemy_human 등 '앞말_세부'는 앞말로 본다(고장 수리: 미분류로 나오던 것)
+ return HB_CHAR_ROLES[k]||HB_CHAR_ROLES[k.split(/[_\s-]/)[0]]||{label:'미분류',cls:'unknown'};
 }
 function hbCardMetaHTML(card,withRole=false){
  const game=hbGameShort(card?.game);
@@ -5095,6 +5096,7 @@ function atlasUpdateBadges(){
 function atlasUpdateDock(){const items=atlasPlan().items;studioStage()?.querySelectorAll('.atlas-dock').forEach(dock=>{dock.hidden=false;dock.querySelector('.atlas-plan-name').textContent=atlasPlan().name;dock.querySelector('.atlas-open-basket').textContent=items.length?`🧺 ${items.length}개 · `+items.map(i=>`${n2Entry(i.char_id).name}·${i.element}`).join(', '):'🧺 도감 상세에서 마음에 드는 부위를 담아 보세요'})}
 function atlasRenderChips(card,kind=atlasDetailKind){const el=$('#atlas-detail-chips');if(el)el.innerHTML=atlasChips(card,kind).map(e=>{const names=atlasMembers(card,e);return `<button type="button" data-atlas-element="${esc(e)}" aria-pressed="${atlasPlan().items.some(i=>i.char_id===card.id&&i.element===e)}">${esc(e)}${names?' ✓ '+esc(names):''}</button>`}).join('')}
 function atlasMatches(c,except=''){
+ if(!c)return false;
  const ok=Object.entries(atlasFilter).every(([group,value])=>group===except||group==='fav'&&atlas.favorites.includes(c.id)||group==='folder'&&(atlas.folders[value]||[]).includes(c.id)||group==='game'&&c.game===value||['category','sex','weapon','body_type'].includes(group)&&(c.filters?.[group]||'미확인')===value);
  if(!ok)return false;
  if(except)return true;
@@ -5248,8 +5250,15 @@ function studioOpen(tab,opener=null){
  atlasRestore();studioState.tab=tab;studioRender();
 }
 
+function studioListSig(tab){
+ const rows=tab==='cards'?studioCards():tab==='weapons'?weaponRows():tab==='combo'?(studioData().combos||[]):null;
+ if(!rows)return '';
+ let newest='';for(const r of rows){const t=String(r?.updated_at||r?.info_updated_at||r?.media_updated_at||'');if(t>newest)newest=t}
+ return tab+'|'+rows.length+'|'+newest+'|'+(rows[0]?.id||'')+'|'+(rows[rows.length-1]?.id||'');
+}
 function studioRender(){
  const root=studioStage();if(!root)return;
+ studioState.listSig=studioListSig(studioState.tab);
  studioDestroy();
  root.classList.remove('studio-compact');
  const tab=studioState.tab,content=tab==='weapons'?weaponView():tab==='cards'?studioCardView():tab==='designs'?studioDesigns():studioCombos();
@@ -5938,6 +5947,8 @@ function studioReceipt(status){
 
 function studioRefresh(){
  const root=studioStage();if(!root)return;
+ // 카드 목록(개수·최신 갱신 시각·처음/끝 id)이 그려 둔 것과 달라지면 이미 그려진 화면도 새 status로 다시 그린다(옛 저장본 화면 고착 방지)
+ if(!$('#studio-lightbox')&&!$('#studio-compose')&&['cards','weapons','combo'].includes(studioState.tab)&&studioState.listSig&&studioState.listSig!==studioListSig(studioState.tab))return studioRender();
  const warning=LS.get('atlas_save_error',null)?.message||(studioData().atlas_error?'도감 저장 실패 · '+studioData().atlas_error:'');if(warning){const el=root.querySelector('.studio-notice');if(el){el.textContent=warning;el.hidden=false}}
  if(atlasRestore()&&(studioState.tab==='cards'||studioState.tab==='weapons')){atlasRefreshList();const card=atlasDetailCard();if(card)atlasRenderChips(card,atlasDetailKind)}
  if($('#studio-lightbox')||$('#studio-compose'))return;
@@ -6467,7 +6478,7 @@ function applyLocal(a,sign){const add=(a.type=='pf_add')==(sign>0);
  if(a.type=='memo'&&D.by[a.item]){const it=D.by[a.item],l=a.frame+'f '+a.text;if(sign>0)it.ann=(it.ann?it.ann+'\n':'')+l;else it.ann=it.ann.split('\n').filter(x=>x!=l).join('\n')}
  }
 // 새 버전 자동 적용: 켤 때·앱으로 돌아올 때·5분마다 확인 → 목록 화면에서 손 뗀 뒤 바로 새로 열림
-const BUILD=112,SHC=location.pathname.includes('/preview/')?'hb-preview-v6':'hb-shell-v6';
+const BUILD=113,SHC=location.pathname.includes('/preview/')?'hb-preview-v6':'hb-shell-v6';
 let hbReopened=false;
 let hbUpdateTimer=0;
 function hbApplyUpdate(){if(!updReady(true)){hbPullNotice('입력을 마친 뒤 새 버전을 적용합니다');return}location.replace(location.href)}
@@ -7573,8 +7584,8 @@ function combineStatus(pc,relay){
 async function liveStatus(st){try{if(!DRV||!B.ids.root)return st;if(B.liveRoot!==B.ids.root||B.liveId===undefined||(!B.liveId&&Date.now()-(B.liveT||0)>120e3)){B.liveRoot=B.ids.root;B.liveT=Date.now();const f=await B.list(B.ids.root,"name='status_live.json'");B.liveId=f.length===1?f[0].id:''}
  if(B.liveId)return combineStatus(st,await B.get(B.liveId,'json'))}catch(e){B.liveId=undefined}return st}
 function hbRefreshChanges(oldIndex,newIndex,oldStatus,newStatus){const old=new Map((oldIndex?.items||[]).map(row=>[row[0],JSON.stringify(row)])),next=new Map((newIndex?.items||[]).map(row=>[row[0],JSON.stringify(row)])),changed=new Set();for(const id of new Set([...old.keys(),...next.keys()]))if(old.get(id)!==next.get(id))changed.add(id);for(const id of new Set([...Object.keys(oldIndex?.hb||{}),...Object.keys(newIndex?.hb||{})]))if(JSON.stringify(oldIndex?.hb?.[id]??null)!==JSON.stringify(newIndex?.hb?.[id]??null))changed.add(id);let count=changed.size;for(const key of new Set([...Object.keys(oldIndex||{}),...Object.keys(newIndex||{})]))if(!['time','items','hb'].includes(key)&&JSON.stringify(oldIndex?.[key]??null)!==JSON.stringify(newIndex?.[key]??null))count++;for(const key of new Set([...Object.keys(oldStatus||{}),...Object.keys(newStatus||{})]))if(!['time','scan_time','hb_time'].includes(key)&&JSON.stringify(oldStatus?.[key]??null)!==JSON.stringify(newStatus?.[key]??null))count++;return count}
-async function refresh(first,manual=false){try{const oldStatus=D.status,oldIndex=D.cfg;const pc=manual?await B.get(B.ids.status,'json'):await B.get(B.ids.status,'json').catch(()=>null);const st=await liveStatus(pc);if(manual&&!st)throw new Error('상태 없음');const newer=st&&(!D.status||st.time!=D.status.time);let fetchedIndex=null;
-  if(st){D.status=st;const dn=doneIds();sampleStatus(st);historyReceipt(st);studioReceipt(st);hbPruneHintAnswers(st);hbImgSearchSyncStatus(st);PEND=PEND.filter(a=>hbValid(a)&&!(dn.has(a.id)&&a.type.startsWith('hb_'))&&!sampleStored(st,a));LS.set('pend',PEND);D.live=true;if(WEB)LS.set('status',st)}
+async function refresh(first,manual=false){try{const oldStatus=D.status,oldIndex=D.cfg;let pc=manual?await B.get(B.ids.status,'json'):await B.get(B.ids.status,'json').catch(()=>null);if(!pc&&DRV&&!manual&&Date.now()-(B._idRetry||0)>300e3){B._idRetry=Date.now();try{await B.boot();pc=await B.get(B.ids.status,'json').catch(()=>null)}catch(e){}}let st=await liveStatus(pc);if(!pc&&st&&D.status&&Number(D.status.time)>Number(st.time))st=null;if(manual&&!st)throw new Error('상태 없음');const newer=st&&(!D.status||st.time!=D.status.time);let fetchedIndex=null;
+  if(st){D.status=st;const dn=doneIds();sampleStatus(st);historyReceipt(st);studioReceipt(st);hbPruneHintAnswers(st);hbImgSearchSyncStatus(st);PEND=PEND.filter(a=>hbValid(a)&&!(dn.has(a.id)&&a.type.startsWith('hb_'))&&!sampleStored(st,a));LS.set('pend',PEND);D.live=true;if(WEB)CS.put('status',st).then(ok=>{if(ok)try{localStorage.removeItem('walk_status')}catch(e){}})}
   D.unresponsive=!st;
   const quiet=V.view=='grid'&&!V.selm&&!V.pop&&(manual||!V.stat)&&!$('#hb-samples')&&!$('#hb-studio-lib')&&document.activeElement!==$('#q');
   if(first||!D.cfg||(newer&&st.scan_time&&st.scan_time*1>D.time-600&&quiet)){const ix=await B.get(B.ids.index,'json');fetchedIndex=ix;if(!D.cfg||ix.time!=D.time){if(WEB)CS.put('index',ix);
@@ -7592,7 +7603,7 @@ let _rw=innerWidth,_rt=0;addEventListener('resize',()=>{clearTimeout(_rt);_rt=se
   if(WEB){if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
    if(/[?&]reset\b/.test(location.search)){try{localStorage.removeItem('walk_gas_url')}catch(e){}}
    if(!okUrl(gasUrl()))return setupView('');
-   B.ids=LS.get('ids',{});D.status=LS.get('status',null);const tk=LS.get('tk',null);if(tk&&tk.t&&Date.now()-tk.at<45*60e3&&B.ids.index){B.tok=tk.t;B.tokT=tk.at}const ix=await CS.get('index');if(ix){ingest(ix);render()}      // 저장본으로 즉시 표시
+   B.ids=LS.get('ids',{});D.status=(await CS.get('status'))||LS.get('status',null);const tk=LS.get('tk',null);if(tk&&tk.t&&Date.now()-tk.at<45*60e3&&B.ids.index){B.tok=tk.t;B.tokT=tk.at}const ix=await CS.get('index');if(ix){ingest(ix);render()}      // 저장본으로 즉시 표시
    const live=async()=>{try{if(!(B.tok&&B.ids.index&&B.ids.status))await B.boot();if(!B.ids.index||!B.ids.status){if(!D.cfg)$('#load').innerHTML='<div style="padding:30px">드라이브에서 목록을 찾지 못했습니다.<br>'+esc((B.ids.problems||[]).join(' / '))+'</div>';return}await refresh(true)}
     catch(e){const m=String(e.message||e);if(m=='BRIDGE'||m=='NOURL'){B.need=true;if(D.cfg)renderTop();else{$('#load').innerHTML='<div id="setup" style="padding-top:22vh"><img src="hbl-192.png?v=107" alt=""><h1>구글 연결이 필요합니다</h1><p>아래 버튼을 누르면 연결 창이 잠깐 열렸다 닫힙니다.</p><button id="gb">구글 연결</button></div>';$('#gb').onclick=()=>B.connect()}}
      else if(!D.cfg)$('#load').innerHTML='<div style="padding:30px">불러오지 못했습니다: '+esc(m)+'</div>'}};
