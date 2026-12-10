@@ -6467,7 +6467,7 @@ function applyLocal(a,sign){const add=(a.type=='pf_add')==(sign>0);
  if(a.type=='memo'&&D.by[a.item]){const it=D.by[a.item],l=a.frame+'f '+a.text;if(sign>0)it.ann=(it.ann?it.ann+'\n':'')+l;else it.ann=it.ann.split('\n').filter(x=>x!=l).join('\n')}
  }
 // 새 버전 자동 적용: 켤 때·앱으로 돌아올 때·5분마다 확인 → 목록 화면에서 손 뗀 뒤 바로 새로 열림
-const BUILD=111,SHC=location.pathname.includes('/preview/')?'hb-preview-v6':'hb-shell-v6';
+const BUILD=112,SHC=location.pathname.includes('/preview/')?'hb-preview-v6':'hb-shell-v6';
 let hbReopened=false;
 let hbUpdateTimer=0;
 function hbApplyUpdate(){if(!updReady(true)){hbPullNotice('입력을 마친 뒤 새 버전을 적용합니다');return}location.replace(location.href)}
