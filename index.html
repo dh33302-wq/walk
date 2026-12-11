@@ -4993,11 +4993,11 @@ const weaponPhotos=card=>{
   }else if(!hasHeld&&card.held_preview?.file){
    heldFallback={id:'held_preview',view:'held_preview',label:'무기 든 대기 (검수 전)',shortLabel:'대기 · 검수 전',detailNote:'',unapproved:true,...card.held_preview,media_updated_at:card.held_preview.media_updated_at||card.media_updated_at||''};
   }
-  if(heldFallback){
-   const insertAt=list.findIndex(p=>p.view.startsWith('detail'));
-   if(insertAt<0)list.push(heldFallback);
-   else list.splice(insertAt,0,heldFallback);
-  }
+  if(heldFallback)list.unshift(heldFallback);
+  // 대표 요청 2026-12-11: 무기 도감 상세는 '무기 든 대기' 사진이 있으면 첫 장(없으면 기존 순서 그대로)
+  const heldViews=['held','idle_weapon','idle','held_preview'];
+  const heldIdx=list.findIndex(p=>heldViews.includes(p.view));
+  if(heldIdx>0){const [hp]=list.splice(heldIdx,1);list.unshift(hp);}
   return list;
  }
  const fallback=[];
@@ -6478,7 +6478,7 @@ function applyLocal(a,sign){const add=(a.type=='pf_add')==(sign>0);
  if(a.type=='memo'&&D.by[a.item]){const it=D.by[a.item],l=a.frame+'f '+a.text;if(sign>0)it.ann=(it.ann?it.ann+'\n':'')+l;else it.ann=it.ann.split('\n').filter(x=>x!=l).join('\n')}
  }
 // 새 버전 자동 적용: 켤 때·앱으로 돌아올 때·5분마다 확인 → 목록 화면에서 손 뗀 뒤 바로 새로 열림
-const BUILD=113,SHC=location.pathname.includes('/preview/')?'hb-preview-v6':'hb-shell-v6';
+const BUILD=114,SHC=location.pathname.includes('/preview/')?'hb-preview-v6':'hb-shell-v6';
 let hbReopened=false;
 let hbUpdateTimer=0;
 function hbApplyUpdate(){if(!updReady(true)){hbPullNotice('입력을 마친 뒤 새 버전을 적용합니다');return}location.replace(location.href)}
