@@ -1691,7 +1691,7 @@ function hbApplyTabSort(tab){
 let V={view:'grid',list:[],cur:-1,sel:new Set(),selm:false,pop:'',shown:0,drawer:false,ab:null,rate:1,flip:false,baseN:0,fOpen:false};
 const hbLabels={follow:'추적',fixed:'고정',original:'원본 영상',approx:'근사',unknown:'확인 필요'};
 const hbCanReview=view=>['follow','fixed','original'].includes(view);
-const hbCounts={men:'남성 도감 촬영',greatswords:'대검 준비 카드',motions:'고유 모션',playable:'재생 가능',reviewed:'대표 판정 완료',held:'대표 보류'};
+const hbCounts={men:'캐릭터 도감 촬영',greatswords:'대검 준비 카드',motions:'고유 모션',playable:'재생 가능',reviewed:'대표 판정 완료',held:'대표 보류'};
 const hbView=it=>V.hbItem===it.id?V.hbView:it.hb.default;
 const hbActive=()=>D.status?.agent==='hb-library';
 const hbTime=seconds=>seconds?new Date(seconds*1000).toLocaleString('ko-KR'):'확인된 기록 없음';
@@ -1700,7 +1700,7 @@ const hbTypes=new Set(['pf_add','pf_remove','verify','memo','extract','hb_verdic
 // ---------- SigLIP2 그림 검색 (BUILD 76 · R2 BUILD 78 · R3 BUILD 79 · R4 BUILD 80 · R5 BUILD 81 · R6 BUILD 82 · R7 BUILD 83) ----------
 const IMG_SEARCH_ENABLED=true;
 const HB_IMG_MAX_WAIT_MS=180000;
-const HB_GAME_SHORT_NAMES={mhwilds:'몬헌 와일즈',ff7r:'FF7 리버스',khazan:'카잔'};
+const HB_GAME_SHORT_NAMES={mhwilds:'몬헌 와일즈',ff7r:'FF7 리버스',khazan:'카잔',dmc5:'데메크5'};
 const HB_CHAR_ROLES={
  player:{label:'플레이어',cls:'player'},
  npc:{label:'NPC',cls:'npc'},
@@ -2761,7 +2761,8 @@ const hbSynGroups=[
  [['ff7','ff7r','파판7','리버스','ff7 리버스','파이널판타지7'],['final fantasy vii','ff7r','리버스']],
  [['와일즈','mhwilds','몬헌','몬헌와일즈','monster hunter wilds'],['mhwilds','wilds','와일즈']],
  [['카잔','khazan','first berserker'],['khazan','카잔']],
- [['ff16','파판16'],['final fantasy xvi','ff16']]
+ [['ff16','파판16'],['final fantasy xvi','ff16']],
+ [['dmc5','데메크','데메크5','데빌 메이 크라이 5','devil may cry 5'],['dmc5','데메크5','devil may cry 5']]
 ];
 const hbSynNorm=s=>String(s==null?'':s).normalize('NFC').toLowerCase().trim();
 // 칸에 친 한 마디 → {lit: 친 그대로, ext: 같이 찾을 말들}
@@ -6478,7 +6479,7 @@ function applyLocal(a,sign){const add=(a.type=='pf_add')==(sign>0);
  if(a.type=='memo'&&D.by[a.item]){const it=D.by[a.item],l=a.frame+'f '+a.text;if(sign>0)it.ann=(it.ann?it.ann+'\n':'')+l;else it.ann=it.ann.split('\n').filter(x=>x!=l).join('\n')}
  }
 // 새 버전 자동 적용: 켤 때·앱으로 돌아올 때·5분마다 확인 → 목록 화면에서 손 뗀 뒤 바로 새로 열림
-const BUILD=114,SHC=location.pathname.includes('/preview/')?'hb-preview-v6':'hb-shell-v6';
+const BUILD=115,SHC=location.pathname.includes('/preview/')?'hb-preview-v6':'hb-shell-v6';
 let hbReopened=false;
 let hbUpdateTimer=0;
 function hbApplyUpdate(){if(!updReady(true)){hbPullNotice('입력을 마친 뒤 새 버전을 적용합니다');return}location.replace(location.href)}
