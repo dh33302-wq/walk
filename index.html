@@ -218,7 +218,14 @@ input{user-select:text;-webkit-user-select:text;font:inherit;color:var(--t1)}
 #stat .hb-game{display:grid;grid-template-columns:20px minmax(0,1fr) auto 68px;gap:6px;align-items:center;text-align:left;width:100%;min-height:35px;margin:0;padding:4px 5px;background:none;border-color:transparent;border-radius:8px;color:var(--t1);font-size:12px}
 #stat .hb-game[aria-pressed=true]{background:var(--hb-gold-soft);border-color:#d4af3744}
 .hb-game-rank{font-variant-numeric:tabular-nums;color:var(--hb-muted);text-align:center}.hb-game-name{min-width:0;overflow-wrap:anywhere}
+.hb-game-badges{display:grid;gap:3px}
 .hb-game-meter{grid-column:4;display:grid;gap:3px;text-align:right;font-size:10px;color:var(--hb-muted)}
+.hb-game-stages{grid-column:2 / -1;display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.hb-stage-chip{display:inline-flex;align-items:center;padding:1px 6px;border-radius:99px;background:#252525;color:#c9c8c5;font-size:10px;line-height:1.35;white-space:nowrap}
+.hb-stage-chip.is-done{color:var(--ok);background:#14291d}
+.hb-stage-chip.is-plan{color:#e6bd55;background:#352910}
+.hb-pill.is-unowned{color:#a8a8ad;background:#262629;border:1px solid #44444a}
+#stat .hb-game.is-unowned .hb-game-name{color:var(--hb-muted)}
 .hb-dash progress{display:block;width:100%;height:5px;appearance:none;border:0;border-radius:6px;overflow:hidden;background:#343432;accent-color:var(--ac)}
 .hb-dash progress::-webkit-progress-bar{background:#343432}.hb-dash progress::-webkit-progress-value{background:var(--ac);border-radius:6px}
 .hb-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
@@ -1123,6 +1130,12 @@ html:not(.hb-keyboard-open) #hb-detail-layer:has(.hb-clip-panel) #det>#pgr{posit
 .atlas-meta-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:#c8c8ce}
 #hb-studio-lib #studio-lightbox .atlas-review-chip,#hb-detail-layer .dt button.atlas-review-chip{flex:none;width:auto;min-width:0;min-height:24px;height:24px;padding:0 8px;border-radius:999px;border:1px solid #a78031;background:#3a2f16;color:#f1cc72;font-size:11px;font-weight:700;line-height:1;white-space:nowrap;cursor:pointer}
 #hb-studio-lib #studio-lightbox .atlas-review-chip[aria-expanded="true"],#hb-detail-layer .dt button.atlas-review-chip[aria-expanded="true"]{background:#d4af37;color:#111;border-color:#d4af37}
+.atlas-src-tag{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:99px;font-size:10px;font-weight:650;vertical-align:middle;line-height:1.3}
+.atlas-src-tag.is-game{color:#9de3b4;background:#163022;border:1px solid #2b5c40}
+.atlas-src-tag.is-ai{color:#f0c975;background:#352811;border:1px solid #6b5220}
+.atlas-rerender-chip{flex:none;display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;border:1px solid #a76c31;background:#3a2414;color:#f5b782;font-size:10.5px;font-weight:700;line-height:1.2;white-space:nowrap}
+.atlas-rerender-note{color:#f5b782;font-weight:600}
+.atlas-ai-chip{flex:none;display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;border:1px solid #5a6d9c;background:#1c2538;color:#b4c8f8;font-size:10.5px;font-weight:700;line-height:1.2;white-space:nowrap}
 .atlas-review-reason[hidden]{display:none!important}
 #hb-studio-lib #studio-lightbox .atlas-review-reason,#hb-detail-layer .atlas-review-reason{white-space:normal;overflow:visible;text-overflow:clip}
 .atlas-detail-review{margin:0;padding:5px 8px;border-radius:8px;border:1px solid #8f752580;background:#2a2210;color:#f2d281;font-size:11.5px;line-height:1.35}
@@ -4607,7 +4620,7 @@ function hbRoadSmall(){
 function hbProgress(game){
  const rows=Object.entries(hbCounts).map(([key,label])=>({key,label,...game.counts?.[key]}));
  const unknown=rows.some(row=>!Number.isInteger(row.total));
- return `<div class="hb-section-head"><h3>${esc(game.name)} 진행률</h3>${unknown?'<span class="hb-pill">분모 미확인</span>':''}</div><div class="hb-metrics">${rows.map(({key,label,n,total,basis,weapons_total})=>{
+ return `<div class="hb-section-head"><h3>${esc(game.name)} 진행률</h3>${game.owned===false?`<span class="hb-pill is-unowned"${game.owned_note?` title="${esc(game.owned_note)}"`:''}>미보유</span>`:''}${unknown?'<span class="hb-pill">분모 미확인</span>':''}</div><div class="hb-metrics">${rows.map(({key,label,n,total,basis,weapons_total})=>{
   const known=Number.isInteger(total),observed=Number.isInteger(n);
   return `<div class="hb-metric"><span>${label}</span><b>${observed?hbNum(n):'—'}${key==='greatswords'&&observed?'장':''}${known?`<small> / ${hbNum(total)}</small>`:''}</b>
   ${known&&total>0&&observed?`<progress value="${n}" max="${total}" aria-label="${label}"></progress>`:''}${key==='men'&&basis==='base_pose_completed'?'<small>기본 자세 재촬영 · 검수 전</small>':key==='greatswords'&&basis==='prepared_cards'?`<small>전체 분모 확정 전<br>전체 무기 ${hbNum(weapons_total)}장 중</small>`:''}</div>`;
@@ -4972,6 +4985,31 @@ function weaponViewMeta(view,rawLabel,rawShort,detailSeq=1){
  const fb=cleaned||v||'참고';
  return {label:fb,shortLabel:explicitShort||fb.slice(0,20),detailNote:''};
 }
+const WEAPON_PRIMARY_VIEWS=new Set(['front','solo','held','held_preview','idle','idle_weapon']);
+function weaponAiRefMatch(card,item){
+ if(item?.ai_ref===true)return true;
+ if(item?.ai_ref===false)return false;
+ const view=String(item?.view||item?.id||'').trim().toLowerCase();
+ if(!view||WEAPON_PRIMARY_VIEWS.has(view))return false;
+ const refs=card?.ai_refs;
+ if(!refs||typeof refs!=='object')return false;
+ const sha=String(item?.sha256||'').trim().toLowerCase();
+ const rel=String(item?.path||'').trim().replace(/\\/g,'/').toLowerCase();
+ for(const val of Object.values(refs)){
+  const arr=Array.isArray(val)?val:[val];
+  for(const row of arr){
+   if(!row||typeof row!=='object')continue;
+   const rSha=String(row.sha256||'').trim().toLowerCase();
+   const rView=String(row.view||'').trim().toLowerCase();
+   const rPath=String(row.path||'').trim().replace(/\\/g,'/').toLowerCase();
+   if((sha&&rSha&&sha===rSha)||(rView&&rView===view)||(rel&&rPath&&rel===rPath))return true;
+  }
+ }
+ return false;
+}
+function weaponIsAiRef(card,photo){
+ return Boolean(photo?.aiRef||photo?.ai_ref===true||card?.ai_only===true||card?.audience==='ai'||card?.ai_reference===true);
+}
 const weaponPhotos=card=>{
  if(!card)return [];
  const rawDetails=Array.isArray(card.detail_images)?card.detail_images.filter(p=>p&&p.file&&!weaponCompositeView(p.view||p.id)):[];
@@ -4981,7 +5019,7 @@ const weaponPhotos=card=>{
    const view=String(item.view||item.id||'').trim().toLowerCase();
    if(view.startsWith('detail'))detSeq++;
    const meta=weaponViewMeta(view,item.label_ko||item.label,item.short_label||item.shortLabel,detSeq||1);
-   return {...item,id:item.id||view||`img:${idx}`,view,label:meta.label,shortLabel:meta.shortLabel,detailNote:meta.detailNote,media_updated_at:item.media_updated_at||card.media_updated_at||''};
+   return {...item,id:item.id||view||`img:${idx}`,view,label:meta.label,shortLabel:meta.shortLabel,detailNote:meta.detailNote,aiRef:weaponAiRefMatch(card,item),media_updated_at:item.media_updated_at||card.media_updated_at||''};
   });
   const hasFront=list.some(p=>['front','solo'].includes(p.view));
   if(!hasFront&&card.solo?.file){
@@ -5368,7 +5406,7 @@ function weaponCardLegacyImagesHTML(card){
 function weaponView(){
  const baseRows=hbSortList(weaponRows(),hbSortGet('weapons'),hbSortMetaWeapon),rank=hbImgSearch.studioRank.weapons;
  const rows=rank?baseRows.slice().sort((a,b)=>(rank.has(a.id)?rank.get(a.id):1e9)-(rank.has(b.id)?rank.get(b.id):1e9)):baseRows;
- return `${hbAtlasSearchHTML('weapon',hbImgSearch.studioQuery.weapons,'모습으로 그림 검색 (예: 황금빛, 푸른 수정)','무기 이름·시리즈 검색')}${hbImgSearchBarHTML('weapons')}${weaponFiltersHTML(baseRows)}<div class="studio-card-grid weapon-grid">${rows.map(card=>{const dt=hbResolveDate(card,'사진'),lp=weaponListPreview(card);return `<div class="atlas-card" data-weapon-card="${esc(card.id)}"><button type="button" class="atlas-card-main" data-weapon-open="${esc(card.id)}"><span class="atlas-picture">${lp?`<img class="atlas-solo weapon-list-preview" data-studio-file="${esc(lp.file)}" alt="${esc(card.name)}">`:weaponCardLegacyImagesHTML(card)}${hbFreshDot(dt.iso)}${atlasReviewDot(card)}<span class="atlas-star" hidden>★</span><span class="atlas-badge" hidden></span></span><div class="atlas-card-head"><strong>${esc(card.name)}</strong>${hbCardDateHTML(card,'사진')}</div>${hbCardMetaHTML(card,false)}</button></div>`}).join('')}</div>`;
+ return `${hbAtlasSearchHTML('weapon',hbImgSearch.studioQuery.weapons,'모습으로 그림 검색 (예: 황금빛, 푸른 수정)','무기 이름·시리즈 검색')}${hbImgSearchBarHTML('weapons')}${weaponFiltersHTML(baseRows)}<div class="studio-card-grid weapon-grid">${rows.map(card=>{const dt=hbResolveDate(card,'사진'),lp=weaponListPreview(card),aiOnly=weaponIsAiRef(card,null);return `<div class="atlas-card" data-weapon-card="${esc(card.id)}"><button type="button" class="atlas-card-main" data-weapon-open="${esc(card.id)}"><span class="atlas-picture">${lp?`<img class="atlas-solo weapon-list-preview" data-studio-file="${esc(lp.file)}" alt="${esc(card.name)}">`:weaponCardLegacyImagesHTML(card)}${hbFreshDot(dt.iso)}${atlasReviewDot(card)}<span class="atlas-star" hidden>★</span><span class="atlas-badge" hidden></span></span><div class="atlas-card-head"><strong>${esc(card.name)}</strong>${aiOnly?'<span class="atlas-ai-chip" title="AI 참고용 자료">AI 참고</span>':''}${hbCardDateHTML(card,'사진')}</div>${hbCardMetaHTML(card,false)}</button></div>`}).join('')}</div>`;
 }
 function weaponFilter(){
  const root=studioStage();if(!root)return;
@@ -5490,15 +5528,49 @@ function atlasDetailReviewInfo(card,kind){
  if(rev.passed)return {chipLabel:'',chipClass:'atlas-review-chip',bodyHTML:''};
  return {chipLabel:'일부 통과',chipClass:'atlas-review-chip',bodyHTML:`<p class="atlas-review-reason atlas-detail-review" hidden><strong>일부 통과</strong> · ${esc(rev.reason)}</p>`};
 }
+const ATLAS_SUMMARY_LABELS={world:'세계관',occupation:'직업',personality:'성격',setting:'설정',description:'설정',source:'출처',affiliation:'소속',combat_style:'전투 방식',pieces:'구성'};
+function atlasSummarySourceMeta(src){
+ const s=String(src||'').trim().toLowerCase();
+ if(s==='game_text'||s==='게임 글')return {label:'게임 글',cls:'is-game'};
+ if(s==='ai_inferred'||s==='ai 추정')return {label:'AI 추정',cls:'is-ai'};
+ return null;
+}
+function atlasCardRerenderNeeded(card){
+ return Boolean(card?.rerender_needed===true||card?.provenance?.rerender_needed===true);
+}
 function atlasDetailSummaryHTML(card,kind){
- const entries=Object.entries(card.summary||{}).filter(([,v])=>v);
- if(kind==='weapon'&&!entries.length){
-  const typeKo=weaponTypeLabel(card);
-  if(typeKo)entries.push(['종류',typeKo]);
-  if(card.series)entries.push(['시리즈',card.series]);
+ const srcMap=(card?.summary_sources&&typeof card.summary_sources==='object')?card.summary_sources:{};
+ const rows=[];
+ const seen=new Set();
+ for(const [rawKey,rawVal] of Object.entries(card?.summary||{})){
+  const val=typeof rawVal==='string'?rawVal.trim():String(rawVal||'').trim();
+  if(!val)continue;
+  const label=ATLAS_SUMMARY_LABELS[rawKey]||rawKey;
+  if(seen.has(label))continue;
+  seen.add(label);
+  rows.push({label,value:val,src:srcMap[rawKey]||srcMap[label]||''});
  }
+ if(kind==='character'&&!rows.length&&card?.sheet?.fields&&typeof card.sheet.fields==='object'){
+  for(const key of ['world','occupation','personality','setting','affiliation','combat_style','pieces']){
+   const entry=card.sheet.fields[key];
+   const val=typeof entry==='string'?entry.trim():(typeof entry?.ko==='string'?entry.ko.trim():'');
+   if(!val)continue;
+   const label=ATLAS_SUMMARY_LABELS[key]||key;
+   rows.push({label,value:val,src:typeof entry==='object'?entry.src||'':''});
+  }
+ }
+ if(kind==='weapon'&&!rows.length){
+  const typeKo=weaponTypeLabel(card);
+  if(typeKo)rows.push({label:'종류',value:typeKo,src:''});
+  if(card.series)rows.push({label:'시리즈',value:card.series,src:''});
+ }
+ const rerenderHTML=kind==='character'&&atlasCardRerenderNeeded(card)?'<p class="atlas-rerender-note">재촬영 예정</p>':'';
  const heading=kind==='weapon'?'무기 시트 · 출처':'캐릭터 시트 · 출처';
- return `<details><summary>${heading}</summary>${entries.map(([k,v])=>`<p>${esc(k)}: ${esc(v)}</p>`).join('')||'<p>확인된 정보 없음</p>'}</details>`;
+ const itemsHTML=rows.map(r=>{
+  const sm=atlasSummarySourceMeta(r.src);
+  return `<p><strong>${esc(r.label)}</strong>: ${esc(r.value)}${sm?`<span class="atlas-src-tag ${sm.cls}">${esc(sm.label)}</span>`:''}</p>`;
+ }).join('');
+ return `<details><summary>${heading}</summary>${rerenderHTML}${itemsHTML||(rerenderHTML?'':'<p>확인된 정보 없음</p>')}</details>`;
 }
 function atlasDetailView(kind,id,index=0){
  const card=atlasItem(id,kind);if(!card)return;
@@ -5512,13 +5584,15 @@ function atlasDetailView(kind,id,index=0){
  const photoUpdated=photoMedia||cardDt.iso;
  const photoStampLabel=photoMedia?'사진':(cardDt.label||'사진');
  const reviewInfo=atlasDetailReviewInfo(card,kind);
+ const rerenderChip=kind==='character'&&atlasCardRerenderNeeded(card)?'<span class="atlas-rerender-chip">재촬영 예정</span>':'';
+ const aiRefChip=kind==='weapon'&&weaponIsAiRef(card,photo)?'<span class="atlas-ai-chip" title="AI 참고용 자료">AI 참고</span>':'';
  const metaText=kind==='weapon'?(photo?.detailNote||[weaponTypeLabel(card),card.series].filter(Boolean).join(' · ')):(card.filters?.category||card.group||'미확인');
  const dotsText=photos.length<=6?photos.map((_,i)=>i===atlasImageIndex?'●':'○').join(' '):`${atlasImageIndex+1}/${photos.length}`;
  const pane=document.createElement('div');pane.id='studio-lightbox';pane.tabIndex=-1;
  pane.className=kind==='weapon'?'atlas-detail weapon-detail':'atlas-detail';
  pane.dataset.detailKind=kind;
  pane.setAttribute('role','dialog');pane.setAttribute('aria-label',card.name+' 상세');
- pane.innerHTML=`<header><button type="button" data-atlas-action="close-detail" aria-label="상세 닫기">✕</button><div class="atlas-detail-title"><strong>${esc(card.name)}</strong>${hbCardMetaHTML(card,kind==='character')}</div><button type="button" data-atlas-action="favorite" aria-label="${atlas.favorites.includes(id)?'즐겨찾기 해제':'즐겨찾기'}">${atlas.favorites.includes(id)?'★':'☆'}</button><button type="button" data-atlas-action="folders">폴더</button></header><div class="atlas-stage" data-atlas-photo-id="${esc(photo?.id||'')}" data-atlas-view="${esc(photo?.view||'')}"><img class="atlas-preview" draggable="false" alt=""><img class="atlas-original" draggable="false" ${photo?.file?`data-studio-file="${esc(atlasView(photo).file)}"`:''} alt="${esc(photo?.label||'사진 준비 중')}"><button type="button" data-sample-toggle="0" aria-label="사진 확대 및 이동"></button>${hbMediaStampHTML(photoUpdated,false,photoStampLabel)}</div><div class="atlas-navrow"><button type="button" class="atlas-nav" data-atlas-action="prev-card" aria-label="${kind==='weapon'?'이전 무기':'이전 캐릭터'}">↑</button><button type="button" data-atlas-action="prev-photo" aria-label="이전 그림">‹</button><span class="atlas-nav-center">${photo?.shortLabel?`<span class="atlas-slide-label" title="${esc(photo.label||photo.shortLabel)}">${esc(photo.shortLabel)}</span>`:''}<span class="atlas-dots" aria-label="${photos.length?atlasImageIndex+1:0} / ${photos.length}">${dotsText}</span><small class="atlas-meta-text">${esc(metaText)}</small>${reviewInfo.chipLabel?`<button type="button" class="${reviewInfo.chipClass}" data-atlas-review aria-expanded="false">${esc(reviewInfo.chipLabel)}</button>`:''}</span><button type="button" data-atlas-action="next-photo" aria-label="다음 그림">›</button><button type="button" class="atlas-nav" data-atlas-action="next-card" aria-label="${kind==='weapon'?'다음 무기':'다음 캐릭터'}">↓</button></div>${reviewInfo.bodyHTML}<div class="atlas-chips" id="atlas-detail-chips"></div><div class="hb-board-quick"><input type="text" data-atlas-quick-note maxlength="200" placeholder="한 줄 메모 (선택)" aria-label="보드 담기 한 줄 메모"><button type="button" data-atlas-action="quick-add">+ 담기</button></div>${hbDetailDatesHTML(card,'사진')}${atlasDetailSummaryHTML(card,kind)}<div class="atlas-dock"><button type="button" class="atlas-plan-name" data-atlas-action="basket"></button><button type="button" class="atlas-open-basket" data-atlas-action="basket"></button></div>`;
+ pane.innerHTML=`<header><button type="button" data-atlas-action="close-detail" aria-label="상세 닫기">✕</button><div class="atlas-detail-title"><strong>${esc(card.name)}</strong>${hbCardMetaHTML(card,kind==='character')}</div><button type="button" data-atlas-action="favorite" aria-label="${atlas.favorites.includes(id)?'즐겨찾기 해제':'즐겨찾기'}">${atlas.favorites.includes(id)?'★':'☆'}</button><button type="button" data-atlas-action="folders">폴더</button></header><div class="atlas-stage" data-atlas-photo-id="${esc(photo?.id||'')}" data-atlas-view="${esc(photo?.view||'')}"><img class="atlas-preview" draggable="false" alt=""><img class="atlas-original" draggable="false" ${photo?.file?`data-studio-file="${esc(atlasView(photo).file)}"`:''} alt="${esc(photo?.label||'사진 준비 중')}"><button type="button" data-sample-toggle="0" aria-label="사진 확대 및 이동"></button>${hbMediaStampHTML(photoUpdated,false,photoStampLabel)}</div><div class="atlas-navrow"><button type="button" class="atlas-nav" data-atlas-action="prev-card" aria-label="${kind==='weapon'?'이전 무기':'이전 캐릭터'}">↑</button><button type="button" data-atlas-action="prev-photo" aria-label="이전 그림">‹</button><span class="atlas-nav-center">${photo?.shortLabel?`<span class="atlas-slide-label" title="${esc(photo.label||photo.shortLabel)}">${esc(photo.shortLabel)}</span>`:''}${aiRefChip}<span class="atlas-dots" aria-label="${photos.length?atlasImageIndex+1:0} / ${photos.length}">${dotsText}</span><small class="atlas-meta-text">${esc(metaText)}</small>${rerenderChip}${reviewInfo.chipLabel?`<button type="button" class="${reviewInfo.chipClass}" data-atlas-review aria-expanded="false">${esc(reviewInfo.chipLabel)}</button>`:''}</span><button type="button" data-atlas-action="next-photo" aria-label="다음 그림">›</button><button type="button" class="atlas-nav" data-atlas-action="next-card" aria-label="${kind==='weapon'?'다음 무기':'다음 캐릭터'}">↓</button></div>${reviewInfo.bodyHTML}<div class="atlas-chips" id="atlas-detail-chips"></div><div class="hb-board-quick"><input type="text" data-atlas-quick-note maxlength="200" placeholder="한 줄 메모 (선택)" aria-label="보드 담기 한 줄 메모"><button type="button" data-atlas-action="quick-add">+ 담기</button></div>${hbDetailDatesHTML(card,'사진')}${atlasDetailSummaryHTML(card,kind)}<div class="atlas-dock"><button type="button" class="atlas-plan-name" data-atlas-action="basket"></button><button type="button" class="atlas-open-basket" data-atlas-action="basket"></button></div>`;
  studioStage().append(pane);atlasRenderChips(card,kind);
  const photoEl=pane.querySelector('.atlas-original'),stageEl=pane.querySelector('.atlas-stage');
  if(atlasPreview(card,photo,stageEl,pane.querySelector('.atlas-preview'),kind))stageEl.classList.add('atlas-has-preview');
@@ -6122,19 +6196,74 @@ function hbLapCard(plan,game){
  ${lines.map(([icon,title,items])=>`<div class="hb-lap-line"><b aria-hidden="true">${hbIcon(icon)}</b><span>${title}</span><ul>${(items||[]).map(item=>`<li>${esc(item)}</li>`).join('')}</ul></div>`).join('')}${studioLap(scope)}</section>${notes}`;
 }
 
+const HB_STAGE_ORDER=[['men','캐릭터'],['weapons','무기'],['gs_anim','모션'],['men_fill','캐릭터 보충'],['weapons_fill','무기 보충'],['creatures','몬스터']];
+const HB_DENOM_LABELS={confirmed:'분모 확정',draft:'분모 잠정',empty:'분모 미정'};
+function hbGameStagesHTML(g,plan){
+ const byStep=new Map();
+ const accept=(rec)=>{
+  if(!rec||typeof rec!=='object'||!rec.step)return;
+  const prev=byStep.get(rec.step);
+  if(!prev||(plan?.phase&&rec.phase===plan.phase))byStep.set(rec.step,rec);
+ };
+ if(g?.stages&&typeof g.stages==='object'){
+  for(const rec of Object.values(g.stages))accept(rec);
+ }
+ if(!byStep.size&&plan?.stage_records&&typeof plan.stage_records==='object'){
+  for(const [skey,srec] of Object.entries(plan.stage_records)){
+   const parts=String(skey).split('/');
+   if(parts.length===3&&parts[1]===g?.id&&srec&&typeof srec==='object'){
+    accept({phase:parts[0],step:parts[2],expected:srec.expected,observed:srec.observed??null,review_passed:srec.review_passed===true,denominator_status:srec.denominator_status||''});
+   }
+  }
+ }
+ if(!byStep.size)return '';
+ const chips=[];
+ for(const [step,label] of HB_STAGE_ORDER){
+  const st=byStep.get(step);
+  if(!st)continue;
+  const obs=Number.isInteger(st.observed)?st.observed:null;
+  const exp=Number.isInteger(st.expected)?st.expected:null;
+  const denom=HB_DENOM_LABELS[String(st.denominator_status||'').trim().toLowerCase()]||'';
+  const isPlanStep=step==='men_fill'||step==='weapons_fill'||step==='creatures';
+  let text='',cls='';
+  if(obs!==null&&exp!==null){
+   text=`${label} ${hbNum(obs)}/${hbNum(exp)}`;
+   cls=obs>=exp&&st.review_passed?' is-done':'';
+  }else if(obs!==null){
+   text=`${label} ${hbNum(obs)}`;
+  }else if(exp!==null){
+   if(isPlanStep||!st.review_passed){
+    text=`${label} ${hbNum(exp)} 예정${denom?' · '+denom:''}`;
+    cls=' is-plan';
+   }else{
+    text=`${label} ${hbNum(exp)}`;
+    cls=' is-done';
+   }
+  }else if(denom){
+   text=`${label} ${denom}`;
+   cls=' is-plan';
+  }
+  if(text)chips.push(`<span class="hb-stage-chip${cls}">${esc(text)}</span>`);
+ }
+ return chips.length?`<span class="hb-game-stages">${chips.join('')}</span>`:'';
+}
 function hbRoadmap(plan,game){
  if(!plan)return '<section class="hb-panel">로드맵 동기화 대기</section>';
  const names=hbNames(plan),steps=plan.phases||[plan.phase],current=steps.indexOf(plan.phase);
  const gameRows=plan.games.map((g,i)=>{
-  const isCurrent=g.id===plan.current,isNext=g.id===plan.next,active=g.id===game?.id;
+  const isCurrent=g.id===plan.current,isNext=g.id===plan.next,active=g.id===game?.id,unowned=g.owned===false;
   const {motions={},playable={}}=g.counts||{},stable=Number.isInteger(motions.total)&&Number.isInteger(motions.n);
   const n=stable?motions.n:playable.n,total=stable?motions.total:motions.n;
   const bar=Number.isInteger(n)&&Number.isInteger(total)&&total>0;
   const label=stable?'수집':'재생 가능 / 색인';
-  return `<li><button type="button" data-hb-game="${esc(g.id)}" aria-pressed="${active}" class="hb-game ${isCurrent?'is-now':''}">
+  const stagesHTML=hbGameStagesHTML(g,plan);
+  const rankBadge=isCurrent||isNext?`<span class="hb-pill ${isCurrent?'is-now':''}">${isCurrent?'현재':'다음'}</span>`:'';
+  const unownedBadge=unowned?`<span class="hb-pill is-unowned"${g.owned_note?` title="${esc(g.owned_note)}"`:''}>미보유</span>`:'';
+  return `<li><button type="button" data-hb-game="${esc(g.id)}" aria-pressed="${active}" class="hb-game ${isCurrent?'is-now':''}${unowned?' is-unowned':''}">
    <span class="hb-game-rank">${i+1}</span><span class="hb-game-name">${esc(g.name)}</span>
-   ${isCurrent||isNext?`<span class="hb-pill ${isCurrent?'is-now':''}">${isCurrent?'현재':'다음'}</span>`:''}
+   ${rankBadge&&unownedBadge?`<span class="hb-game-badges">${rankBadge}${unownedBadge}</span>`:rankBadge||unownedBadge}
    <span class="hb-game-meter">${bar?`<progress value="${n}" max="${total}" aria-label="${esc(g.name)} ${label}"></progress><small title="${label}">${stable?'수집':'재생'} ${hbNum(n)}/${hbNum(total)}</small>`:'<small>—</small>'}</span>
+   ${stagesHTML}
   </button></li>`;
  }).join('');
  return `<section class="hb-panel hb-route"><div class="hb-section-head"><h3>수집 로드맵</h3></div>
@@ -6479,7 +6608,7 @@ function applyLocal(a,sign){const add=(a.type=='pf_add')==(sign>0);
  if(a.type=='memo'&&D.by[a.item]){const it=D.by[a.item],l=a.frame+'f '+a.text;if(sign>0)it.ann=(it.ann?it.ann+'\n':'')+l;else it.ann=it.ann.split('\n').filter(x=>x!=l).join('\n')}
  }
 // 새 버전 자동 적용: 켤 때·앱으로 돌아올 때·5분마다 확인 → 목록 화면에서 손 뗀 뒤 바로 새로 열림
-const BUILD=115,SHC=location.pathname.includes('/preview/')?'hb-preview-v6':'hb-shell-v6';
+const BUILD=116,SHC=location.pathname.includes('/preview/')?'hb-preview-v6':'hb-shell-v6';
 let hbReopened=false;
 let hbUpdateTimer=0;
 function hbApplyUpdate(){if(!updReady(true)){hbPullNotice('입력을 마친 뒤 새 버전을 적용합니다');return}location.replace(location.href)}
