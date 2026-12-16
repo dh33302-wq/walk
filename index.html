@@ -7934,6 +7934,7 @@ function calcScope1(it){const T=it.tags,F=it.folders.map(path);
  return ua||!ow}
 function ingest(ix){if(D.cfg&&JSON.stringify(D.cfg.thumb)!=JSON.stringify(ix.thumb)){B.bm.clear();B._pre=0;for(const k in B.names)if(k.indexOf('thumbs')>=0)delete B.names[k]}D.time=ix.time;D._tc=null;D.tags=ix.tags;D.cfg=ix;D.fby={};D.folderPaths=new Map();D.folders=ix.folders.map(f=>({id:f[0],name:f[1],parent:f[2],kids:[],n:0}));
  D.folders.forEach(f=>D.fby[f.id]=f);D.folders.forEach(f=>{if(f.parent&&D.fby[f.parent])D.fby[f.parent].kids.push(f)});
+ if(S.folder&&S.folder!='all'&&S.folder!='need'&&S.folder!='recent'&&!D.fby[S.folder]){S.folder='all';save()}
  D.items=ix.items.map((r,idx)=>({id:r[0],name:r[1],ext:r[2],dur:r[3],w:r[4],h:r[5],added:r[6],star:r[7],tags:r[8].map(i=>ix.tags[i]),folders:r[9].map(i=>ix.folders[i][0]),ann:r[10],thumb:r[11],scrub:r[12],fps:r[13]||0,_origIdx:idx}));
  const og=$('#grid');if(og)og._cardPool=null;
  D.by={};D.hbReviewItems=[];D.items.forEach(it=>{D.by[it.id]=it;it._rel=null;it.hb=(ix.hb||{})[it.id];it.game=hbItemGame(it);if(it.hb&&hbDefault(it))D.hbReviewItems.push(it);it._s1=!!it.hb||calcScope1(it)});D.verify=ix.verify||{};markMo();
@@ -7957,7 +7958,7 @@ function applyLocal(a,sign){const add=(a.type=='pf_add')==(sign>0);
  if(a.type=='memo'&&D.by[a.item]){const it=D.by[a.item],l=a.frame+'f '+a.text;if(sign>0)it.ann=(it.ann?it.ann+'\n':'')+l;else it.ann=it.ann.split('\n').filter(x=>x!=l).join('\n')}
  }
 // 새 버전 자동 적용: 켤 때·앱으로 돌아올 때·5분마다 확인 → 목록 화면에서 손 뗀 뒤 바로 새로 열림
-const BUILD=119,SHC=location.pathname.includes('/preview/')?'hb-preview-v6':'hb-shell-v6';
+const BUILD=120,SHC=location.pathname.includes('/preview/')?'hb-preview-v6':'hb-shell-v6';
 let hbReopened=false;
 let hbUpdateTimer=0;
 function hbApplyUpdate(){if(!updReady(true)){hbPullNotice('입력을 마친 뒤 새 버전을 적용합니다');return}location.replace(location.href)}
@@ -8006,6 +8007,7 @@ const pendOf=id=>waitPend().some(a=>(a.items||[a.item]).includes(id));
 function hbLibraryFiltered(applyGame=true,skipQuery=false){
  if(!skipQuery)hbL2Changed('all');
  let L=S.myNotes?D.items.filter(historyHasNote):D.items;
+ if(S.folder&&S.folder!='all'&&S.folder!='need'&&S.folder!='recent'&&!D.fby[S.folder]){S.folder='all';if(typeof save==='function')save()}
  const ds=S.folder!='all'&&S.folder!='need'&&S.folder!='recent'?desc(S.folder):null;
  if(S.hbFull)L=L.filter(it=>it.hb&&hbMotionQuality(it).passed);
  if(ds)L=L.filter(it=>it.folders.some(f=>ds.has(f)));if(S.folder=='need')L=L.filter(it=>it.tags.some(t=>t.includes(NEED)));
